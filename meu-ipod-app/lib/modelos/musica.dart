@@ -15,6 +15,11 @@ class Musica {
 
   final String? caminhoVideo;
 
+  // ============================================================
+  // NÚMERO DA FAIXA (da etiqueta ID3, quando existe)
+  // ============================================================
+  final int faixa;
+
   Musica({
     required this.id,
     required this.titulo,
@@ -24,6 +29,7 @@ class Musica {
     required this.caminhoAudio,
     required this.caminhoCapa,
     this.caminhoVideo,
+    this.faixa = 0,
   });
 
   factory Musica.fromMap(Map<String, dynamic> map) {
@@ -65,6 +71,10 @@ class Musica {
 
       caminhoVideo:
           map['caminho_video']?.toString(),
+      faixa: int.tryParse(
+            map['faixa']?.toString() ?? '',
+          ) ??
+          0,
     );
   }
 }

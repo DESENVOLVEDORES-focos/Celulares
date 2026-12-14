@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:meu_ipod_app/controle/controlador_ipod.dart';
 import 'package:meu_ipod_app/interface/ipod/desenho/desenho_visor.dart';
 import 'package:meu_ipod_app/interface/ipod/widgets/barra_topo_ipod.dart';
-import 'package:meu_ipod_app/interface/ipod/widgets/indicador_conexao.dart';
 import 'package:meu_ipod_app/interface/ipod/widgets/view_menu_lista.dart';
 import 'package:meu_ipod_app/interface/ipod/widgets/view_tocando_vinil.dart';
 
@@ -78,23 +77,7 @@ class _VisorLcdState extends State<VisorLcd>
       // =====================================================
 
       barraTopo: !tocando
-          ? Stack(
-              children: [
-                const BarraTopoIpod(),
-
-                Positioned(
-                  top: 0,
-                  right: 8,
-                  bottom: 0,
-                  child: Center(
-                    child: IndicadorConexao(
-                      controlador:
-                          widget.controller,
-                    ),
-                  ),
-                ),
-              ],
-            )
+          ? const BarraTopoIpod()
           : null,
 
       // =====================================================

@@ -107,7 +107,7 @@ class GerenteShuffle {
     Musica b,
   ) {
     // A URL é a identidade mais segura agora,
-    // pois as músicas estão no Supabase.
+    // pois as músicas são arquivos locais do celular.
     if (a.url.isNotEmpty && b.url.isNotEmpty) {
       return a.url == b.url;
     }

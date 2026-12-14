@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:meu_ipod_app/controle/controlador_ipod.dart';
+import 'package:meu_ipod_app/interface/escolher_pasta.dart';
 import 'package:meu_ipod_app/interface/ipod/widgets/botao_shuffle.dart';
 import 'package:meu_ipod_app/interface/ipod/botoes_ipod.dart'; 
 import 'visor_lcd.dart';
@@ -35,6 +36,15 @@ class _TelaIpodCompletoState extends State<TelaIpodCompleto> {
   @override
   Widget build(BuildContext context) {
     final controller = Provider.of<ControladorIpod>(context);
+
+    // Primeira execução (ou pasta sem MP3s): escolher pasta.
+    if (controller.precisaEscolherPasta) {
+      return EscolherPasta(
+        aviso: controller.avisoPasta,
+        onEscolher: controller.definirPasta,
+      );
+    }
+
     return Scaffold(
       body: Container(
         width: double.infinity,

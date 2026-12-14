@@ -1,9 +1,18 @@
 import 'dart:math';
-import '../../../servicos/leitor_biblioteca.dart';
+
 import '../../../modelos/musica.dart';
+import '../../../servicos/leitor_local.dart';
 
 class GerenteDados {
-  final LeitorBiblioteca leitor = LeitorBiblioteca();
+  // ============================================================
+  // Leitor LOCAL: varre a pasta de música escolhida no
+  // celular (nada de Supabase / internet).
+  // ============================================================
+  final LeitorLocal leitor = LeitorLocal();
+
+  // Pasta de música definida pelo controlador antes de
+  // chamar atualizarBanco(). Null = ainda não escolhida.
+  String? pastaEscolhida;
 
   List<Musica> todasAsMusicas = [];
   List<String> artistas = [];
@@ -11,7 +20,17 @@ class GerenteDados {
   List<Musica> faixasFiltradas = [];
 
   Future<void> atualizarBanco() async {
-    todasAsMusicas = await leitor.lerBibliotecaJson();
+    final String? pasta = pastaEscolhida;
+
+    if (pasta == null || pasta.isEmpty) {
+      todasAsMusicas = [];
+      artistas = [];
+      albuns = [];
+      faixasFiltradas = [];
+      return;
+    }
+
+    todasAsMusicas = await leitor.escanearPasta(pasta);
 
     artistas = todasAsMusicas
         .map((m) => m.artista)

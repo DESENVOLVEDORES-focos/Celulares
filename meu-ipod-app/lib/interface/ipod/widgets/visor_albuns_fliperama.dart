@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import '../../../controle/controlador_ipod.dart';
 
@@ -110,8 +112,21 @@ class VisorAlbunsFliperama extends StatelessWidget {
                                   borderRadius:
                                       BorderRadius.circular(4),
                                   child: caminhoCapa.isNotEmpty
-                                      ? Image.network(
-                                          caminhoCapa,
+                                      ? Image(
+                                          image: caminhoCapa
+                                                  .startsWith(
+                                                      'http://') ||
+                                                  caminhoCapa
+                                                      .startsWith(
+                                                          'https://')
+                                              ? NetworkImage(
+                                                  caminhoCapa,
+                                                )
+                                              : FileImage(
+                                                  File(
+                                                    caminhoCapa,
+                                                  ),
+                                                ),
                                           fit: BoxFit.cover,
                                           errorBuilder:
                                               (

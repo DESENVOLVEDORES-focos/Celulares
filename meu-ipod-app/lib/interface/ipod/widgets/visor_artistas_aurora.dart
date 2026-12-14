@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import '../../../controle/controlador_ipod.dart';
@@ -199,11 +200,7 @@ class _VisorArtistasAuroraState
                 musica.caminhoCapa.trim();
 
             return musica.artista == nomeArtista &&
-                capa.isNotEmpty &&
-                (
-                  capa.startsWith('http://') ||
-                  capa.startsWith('https://')
-                );
+                capa.isNotEmpty;
           },
         )
         .map(
@@ -666,8 +663,17 @@ class _CardArtistaRotativo
                         );
                       },
 
-                      child: Image.network(
-                        capaAtual!,
+                      child: Image(
+                        image: capaAtual!.startsWith(
+                                  'http://',
+                                ) ||
+                                capaAtual!.startsWith(
+                                  'https://',
+                                )
+                            ? NetworkImage(capaAtual!)
+                            : FileImage(
+                                File(capaAtual!),
+                              ),
                         key: ValueKey(
                           capaAtual,
                         ),

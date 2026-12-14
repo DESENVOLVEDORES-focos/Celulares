@@ -1,14 +1,16 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:media_kit/media_kit.dart';
 
 import '../modelos/musica.dart';
+import '../servicos/pasta_musica.dart';
+import '../servicos/permissao_armazenamento.dart';
 import 'gerentes/gerente_navegacao.dart';
 import 'gerentes/gerente_player.dart';
 import 'gerentes/gerente_shuffle.dart';
 import 'gerentes/gerente_dados.dart';
-import 'gerentes/gerente_conexao.dart';
 
 export 'gerentes/gerente_navegacao.dart' show TelaEstado;
 
@@ -17,7 +19,6 @@ class ControladorIpod extends ChangeNotifier {
   final GerenteNavegacao _nav = GerenteNavegacao();
   final GerentePlayer _play = GerentePlayer();
   final GerenteShuffle _shuf = GerenteShuffle();
-  final GerenteConexao _conexao = GerenteConexao();
 
   Musica? musicaAtiva;
 
@@ -70,27 +71,15 @@ class ControladorIpod extends ChangeNotifier {
   String get modoShuffle => _shuf.modoShuffle;
 
   // ==========================================================
-  // CONEXÃO COM A INTERNET
+  // PASTA DE MÚSICAS (escolhida uma vez; fica guardada)
   // ==========================================================
 
-  EstadoConexao get estadoConexao => _conexao.estado;
+  /// true = ainda não há pasta válida → mostra a tela
+  /// de escolha de pasta antes do iPod.
+  bool precisaEscolherPasta = false;
 
-  int get latenciaConexaoMs => _conexao.latenciaMs;
-
-  double get velocidadeConexaoMbps =>
-      _conexao.velocidadeMbps;
-
-  String get textoConexao => _conexao.texto;
-
-  bool get conexaoOnline => _conexao.estaOnline;
-
-  bool get conexaoBoa => _conexao.estaBoa;
-
-  bool get conexaoLenta => _conexao.estaLenta;
-
-  bool get conexaoOffline => _conexao.estaOffline;
-
-  GerenteConexao get gerenteConexao => _conexao;
+  /// Mensagem para exibir na tela de escolha (se houver).
+  String? avisoPasta;
 
   // ==========================================================
   // CONSTRUTOR
@@ -111,9 +100,27 @@ class ControladorIpod extends ChangeNotifier {
 
     _escutasNativas.clear();
 
-    await _dados.atualizarBanco();
+    // Pasta de músicas: escolhida na 1ª execução; depois
+    // reaberta sozinha e re-escaneada (pega MP3s novos).
+    final String? pastaSalva = await PastaMusica.ler();
 
-    _nav.estadoAtual = TelaEstado.listaArtistas;
+    if (pastaSalva == null) {
+      precisaEscolherPasta = true;
+      avisoPasta = null;
+    } else {
+      final bool carregou =
+          await _carregarBiblioteca(pastaSalva);
+
+      if (!carregou) {
+        precisaEscolherPasta = true;
+      }
+    }
+
+    if (!precisaEscolherPasta) {
+      _nav.estadoAtual = TelaEstado.listaArtistas;
+    } else {
+      _nav.estadoAtual = TelaEstado.carregando;
+    }
 
     _nav.sincronizarIndice(
       _dados.artistas.length,
@@ -163,6 +170,68 @@ class ControladorIpod extends ChangeNotifier {
     );
 
     notifyListeners();
+  }
+
+  // ==========================================================
+  // BIBLIOTECA LOCAL (pasta escolhida)
+  // ==========================================================
+
+  /// Carrega a pasta no leitor local. Retorna false se a
+  /// permissão foi negada ou se não houver nenhum MP3.
+  Future<bool> _carregarBiblioteca(String pasta) async {
+    avisoPasta = null;
+
+    // Permissão de áudio (Android 13+ / anteriores).
+    final bool temPermissao =
+        await PermissaoArmazenamento.solicitarAudio();
+
+    if (!temPermissao) {
+      avisoPasta =
+          'Permissão de áudio negada. Libere nas '
+          'configurações do celular e tente de novo.';
+      _dados.pastaEscolhida = null;
+      await _dados.atualizarBanco();
+      return false;
+    }
+
+    // Bolinha de carregamento durante a varredura.
+    _nav.estadoAtual = TelaEstado.carregando;
+    notifyListeners();
+
+    _dados.pastaEscolhida = pasta;
+    await _dados.atualizarBanco();
+
+    if (_dados.todasAsMusicas.isEmpty) {
+      avisoPasta =
+          'Nenhum MP3 encontrado na pasta:\n$pasta';
+      return false;
+    }
+
+    print(
+      '✅ [iPod] ${_dados.todasAsMusicas.length} MP3(s) '
+      'em $pasta — ${_dados.artistas.length} artista(s), '
+      '${_dados.albuns.length} álbum(ns).',
+    );
+
+    return true;
+  }
+
+  /// Chamada pela tela de escolha de pasta.
+  Future<bool> definirPasta(String pasta) async {
+    final bool carregou = await _carregarBiblioteca(pasta);
+
+    if (carregou) {
+      await PastaMusica.salvar(pasta);
+
+      precisaEscolherPasta = false;
+      avisoPasta = null;
+
+      _nav.estadoAtual = TelaEstado.listaArtistas;
+      _nav.sincronizarIndice(_dados.artistas.length);
+    }
+
+    notifyListeners();
+    return carregou;
   }
 
   // ==========================================================
@@ -365,7 +434,7 @@ class ControladorIpod extends ChangeNotifier {
   }
 
   // ==========================================================
-  // SUPABASE / MEDIA_KIT
+  // ARQUIVO LOCAL / MEDIA_KIT
   // ==========================================================
 
   String _obterRotaMediaKit(Musica musica) {
@@ -373,21 +442,24 @@ class ControladorIpod extends ChangeNotifier {
 
     if (url.isEmpty) {
       print(
-        "❌ URL vazia para a música: ${musica.titulo}",
+        "❌ Caminho vazio para a música: ${musica.titulo}",
       );
       return "";
     }
 
-    if (!url.startsWith('http://') &&
-        !url.startsWith('https://')) {
-      print(
-        "❌ URL inválida para a música: ${musica.titulo}",
-      );
-      print("   URL recebida: $url");
-      return "";
+    // Compatibilidade com URLs remotas antigas.
+    if (url.startsWith('http://') ||
+        url.startsWith('https://')) {
+      return url;
     }
 
-    return url;
+    // Arquivo local (o jeito agora): precisa existir.
+    if (File(url).existsSync()) {
+      return url;
+    }
+
+    print("❌ Arquivo não encontrado: $url");
+    return "";
   }
 
   // ==========================================================
@@ -707,8 +779,6 @@ class ControladorIpod extends ChangeNotifier {
     _escutasNativas.clear();
 
     _play.fecharPlayer();
-
-    _conexao.dispose();
 
     super.dispose();
   }

@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import '../../../controle/controlador_ipod.dart';
 
@@ -33,8 +35,14 @@ class VisorMusicasVinil extends StatelessWidget {
       bool circular = false,
     }) {
       final Widget imagem = imagemCapaMusicas.isNotEmpty
-          ? Image.network(
-              imagemCapaMusicas,
+          ? Image(
+              image: imagemCapaMusicas
+                      .startsWith('http://') ||
+                  imagemCapaMusicas.startsWith('https://')
+                  ? NetworkImage(imagemCapaMusicas)
+                  : FileImage(
+                      File(imagemCapaMusicas),
+                    ),
               fit: fit,
               errorBuilder: (context, error, stackTrace) {
                 return Container(

@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 
 class CapaAlbum extends StatelessWidget {
@@ -38,8 +40,11 @@ class CapaAlbum extends StatelessWidget {
                   size: 28,
                 ),
               )
-            : Image.network(
-                caminho,
+            : Image(
+                image: caminho.startsWith('http://') ||
+                        caminho.startsWith('https://')
+                    ? NetworkImage(caminho)
+                    : FileImage(File(caminho)),
                 fit: BoxFit.cover,
                 errorBuilder: (context, error, stackTrace) {
                   print('❌ Erro ao carregar capa: $caminho');

@@ -43,3 +43,13 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Android (extras locais)
+android/local.properties
+android/key.properties
+android/.gradle/
+android/.kotlin/
+android/app/.cxx/
+
+# Plugins gerados
+.flutter-plugins
