@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "titulo": "An Innocent Man",
+    "artista": "Billy Joel",
+    "album": "An_Innocent_Man",
+    "url": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Billy_Joel/albuns/An_Innocent_Man/An%20Innocent%20Man.mp3",
+    "capa": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Billy_Joel/albuns/An_Innocent_Man/An_Innocent_Man.png",
+    "path": "Billy_Joel/albuns/An_Innocent_Man/An Innocent Man.mp3"
+  },
+  {
+    "id": 2,
+    "titulo": "Piano Man",
+    "artista": "Billy Joel",
+    "album": "Piano_Man",
+    "url": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Billy_Joel/albuns/Piano_Man/Piano%20Man.mp3",
+    "capa": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Billy_Joel/albuns/Piano_Man/Piano_Man.png",
+    "path": "Billy_Joel/albuns/Piano_Man/Piano Man.mp3"
+  }
+]

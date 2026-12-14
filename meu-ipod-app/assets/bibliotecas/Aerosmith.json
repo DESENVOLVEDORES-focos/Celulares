@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "titulo": "Angel",
+    "artista": "Aerosmith",
+    "album": "Permanent_Vacation",
+    "url": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Aerosmith/albuns/Permanent_Vacation/Angel.mp3",
+    "capa": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Aerosmith/albuns/Permanent_Vacation/Permanent_Vacation.png",
+    "path": "Aerosmith/albuns/Permanent_Vacation/Angel.mp3"
+  },
+  {
+    "id": 2,
+    "titulo": "Dude (Looks Like A Lady)",
+    "artista": "Aerosmith",
+    "album": "Permanent_Vacation",
+    "url": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Aerosmith/albuns/Permanent_Vacation/Dude%20(Looks%20Like%20A%20Lady).mp3",
+    "capa": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Aerosmith/albuns/Permanent_Vacation/Permanent_Vacation.png",
+    "path": "Aerosmith/albuns/Permanent_Vacation/Dude (Looks Like A Lady).mp3"
+  },
+  {
+    "id": 3,
+    "titulo": "Rag Doll",
+    "artista": "Aerosmith",
+    "album": "Permanent_Vacation",
+    "url": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Aerosmith/albuns/Permanent_Vacation/Rag%20Doll.mp3",
+    "capa": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Aerosmith/albuns/Permanent_Vacation/Permanent_Vacation.png",
+    "path": "Aerosmith/albuns/Permanent_Vacation/Rag Doll.mp3"
+  },
+  {
+    "id": 4,
+    "titulo": "Love In An Elevator",
+    "artista": "Aerosmith",
+    "album": "Pump",
+    "url": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Aerosmith/albuns/Pump/Love%20In%20An%20Elevator.mp3",
+    "capa": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Aerosmith/albuns/Pump/Pump.png",
+    "path": "Aerosmith/albuns/Pump/Love In An Elevator.mp3"
+  }
+]

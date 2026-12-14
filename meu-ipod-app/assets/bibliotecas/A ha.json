@@ -1,0 +1,47 @@
+[
+  {
+    "id": 1,
+    "titulo": "Hunting High and Low",
+    "artista": "A ha",
+    "album": "Hunting_High_and_Low",
+    "url": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/A_ha/albuns/Hunting_High_and_Low/Hunting%20High%20and%20Low.mp3",
+    "capa": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/A_ha/albuns/Hunting_High_and_Low/Hunting_High_and_Low.png",
+    "path": "A_ha/albuns/Hunting_High_and_Low/Hunting High and Low.mp3"
+  },
+  {
+    "id": 2,
+    "titulo": "Take on Me",
+    "artista": "A ha",
+    "album": "Hunting_High_and_Low",
+    "url": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/A_ha/albuns/Hunting_High_and_Low/Take%20on%20Me.mp3",
+    "capa": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/A_ha/albuns/Hunting_High_and_Low/Hunting_High_and_Low.png",
+    "path": "A_ha/albuns/Hunting_High_and_Low/Take on Me.mp3"
+  },
+  {
+    "id": 3,
+    "titulo": "The Sun Always Shines on T.V.",
+    "artista": "A ha",
+    "album": "Hunting_High_and_Low",
+    "url": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/A_ha/albuns/Hunting_High_and_Low/The%20Sun%20Always%20Shines%20on%20T.V..mp3",
+    "capa": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/A_ha/albuns/Hunting_High_and_Low/Hunting_High_and_Low.png",
+    "path": "A_ha/albuns/Hunting_High_and_Low/The Sun Always Shines on T.V..mp3"
+  },
+  {
+    "id": 4,
+    "titulo": "Cry Wolf",
+    "artista": "A ha",
+    "album": "Scoundrel_Days",
+    "url": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/A_ha/albuns/Scoundrel_Days/Cry%20Wolf.mp3",
+    "capa": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/A_ha/albuns/Scoundrel_Days/Scoundrel_Days.png",
+    "path": "A_ha/albuns/Scoundrel_Days/Cry Wolf.mp3"
+  },
+  {
+    "id": 5,
+    "titulo": "I've Been Losing You",
+    "artista": "A ha",
+    "album": "Scoundrel_Days",
+    "url": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/A_ha/albuns/Scoundrel_Days/I've%20Been%20Losing%20You.mp3",
+    "capa": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/A_ha/albuns/Scoundrel_Days/Scoundrel_Days.png",
+    "path": "A_ha/albuns/Scoundrel_Days/I've Been Losing You.mp3"
+  }
+]

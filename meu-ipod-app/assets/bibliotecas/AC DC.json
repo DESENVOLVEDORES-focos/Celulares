@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "titulo": "Back In Black",
+    "artista": "AC DC",
+    "album": "Back_in_Black",
+    "url": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/AC_DC/albuns/Back_in_Black/Back%20In%20Black.mp3",
+    "capa": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/AC_DC/albuns/Back_in_Black/Back_in_Black.png",
+    "path": "AC_DC/albuns/Back_in_Black/Back In Black.mp3"
+  },
+  {
+    "id": 2,
+    "titulo": "Hells Bells",
+    "artista": "AC DC",
+    "album": "Back_in_Black",
+    "url": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/AC_DC/albuns/Back_in_Black/Hells%20Bells.mp3",
+    "capa": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/AC_DC/albuns/Back_in_Black/Back_in_Black.png",
+    "path": "AC_DC/albuns/Back_in_Black/Hells Bells.mp3"
+  },
+  {
+    "id": 3,
+    "titulo": "Rock and Roll Ain't Noise Pollution",
+    "artista": "AC DC",
+    "album": "Back_in_Black",
+    "url": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/AC_DC/albuns/Back_in_Black/Rock%20and%20Roll%20Ain't%20Noise%20Pollution.mp3",
+    "capa": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/AC_DC/albuns/Back_in_Black/Back_in_Black.png",
+    "path": "AC_DC/albuns/Back_in_Black/Rock and Roll Ain't Noise Pollution.mp3"
+  },
+  {
+    "id": 4,
+    "titulo": "Shoot to Thrill",
+    "artista": "AC DC",
+    "album": "Back_in_Black",
+    "url": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/AC_DC/albuns/Back_in_Black/Shoot%20to%20Thrill.mp3",
+    "capa": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/AC_DC/albuns/Back_in_Black/Back_in_Black.png",
+    "path": "AC_DC/albuns/Back_in_Black/Shoot to Thrill.mp3"
+  },
+  {
+    "id": 5,
+    "titulo": "You Shook Me All Night Long",
+    "artista": "AC DC",
+    "album": "Back_in_Black",
+    "url": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/AC_DC/albuns/Back_in_Black/You%20Shook%20Me%20All%20Night%20Long.mp3",
+    "capa": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/AC_DC/albuns/Back_in_Black/Back_in_Black.png",
+    "path": "AC_DC/albuns/Back_in_Black/You Shook Me All Night Long.mp3"
+  },
+  {
+    "id": 6,
+    "titulo": "T.N.T.",
+    "artista": "AC DC",
+    "album": "High_Voltage",
+    "url": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/AC_DC/albuns/High_Voltage/T.N.T..mp3",
+    "capa": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/AC_DC/albuns/High_Voltage/High_Voltage.png",
+    "path": "AC_DC/albuns/High_Voltage/T.N.T..mp3"
+  },
+  {
+    "id": 7,
+    "titulo": "Highway to Hell",
+    "artista": "AC DC",
+    "album": "Highway_to_Hell",
+    "url": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/AC_DC/albuns/Highway_to_Hell/Highway%20to%20Hell.mp3",
+    "capa": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/AC_DC/albuns/Highway_to_Hell/Highway_to_Hell.png",
+    "path": "AC_DC/albuns/Highway_to_Hell/Highway to Hell.mp3"
+  },
+  {
+    "id": 8,
+    "titulo": "Thunderstruck",
+    "artista": "AC DC",
+    "album": "The_Razors_Edge",
+    "url": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/AC_DC/albuns/The_Razors_Edge/Thunderstruck.mp3",
+    "capa": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/AC_DC/albuns/The_Razors_Edge/The_Razors_Edge.png",
+    "path": "AC_DC/albuns/The_Razors_Edge/Thunderstruck.mp3"
+  }
+]

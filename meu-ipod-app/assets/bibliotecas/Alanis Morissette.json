@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "titulo": "Hand In My Pocket",
+    "artista": "Alanis Morissette",
+    "album": "Jagged_Little_Pain",
+    "url": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Alanis_Morissette/albuns/Jagged_Little_Pain/Hand%20In%20My%20Pocket.mp3",
+    "capa": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Alanis_Morissette/albuns/Jagged_Little_Pain/Jagged_Little_Pain.png",
+    "path": "Alanis_Morissette/albuns/Jagged_Little_Pain/Hand In My Pocket.mp3"
+  },
+  {
+    "id": 2,
+    "titulo": "Head Over Feet",
+    "artista": "Alanis Morissette",
+    "album": "Jagged_Little_Pain",
+    "url": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Alanis_Morissette/albuns/Jagged_Little_Pain/Head%20Over%20Feet.mp3",
+    "capa": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Alanis_Morissette/albuns/Jagged_Little_Pain/Jagged_Little_Pain.png",
+    "path": "Alanis_Morissette/albuns/Jagged_Little_Pain/Head Over Feet.mp3"
+  },
+  {
+    "id": 3,
+    "titulo": "Ironic",
+    "artista": "Alanis Morissette",
+    "album": "Jagged_Little_Pain",
+    "url": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Alanis_Morissette/albuns/Jagged_Little_Pain/Ironic.mp3",
+    "capa": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Alanis_Morissette/albuns/Jagged_Little_Pain/Jagged_Little_Pain.png",
+    "path": "Alanis_Morissette/albuns/Jagged_Little_Pain/Ironic.mp3"
+  },
+  {
+    "id": 4,
+    "titulo": "You Oughta Know",
+    "artista": "Alanis Morissette",
+    "album": "Jagged_Little_Pain",
+    "url": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Alanis_Morissette/albuns/Jagged_Little_Pain/You%20Oughta%20Know.mp3",
+    "capa": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Alanis_Morissette/albuns/Jagged_Little_Pain/Jagged_Little_Pain.png",
+    "path": "Alanis_Morissette/albuns/Jagged_Little_Pain/You Oughta Know.mp3"
+  }
+]

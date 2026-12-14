@@ -1,0 +1,29 @@
+[
+  {
+    "id": 1,
+    "titulo": "Livin' On A Prayer",
+    "artista": "Bon Jovi",
+    "album": "Slippery_When_Wet",
+    "url": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Bon_Jovi/albuns/Slippery_When_Wet/Livin'%20On%20A%20Prayer.mp3",
+    "capa": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Bon_Jovi/albuns/Slippery_When_Wet/Slippery_When_Wet.png",
+    "path": "Bon_Jovi/albuns/Slippery_When_Wet/Livin' On A Prayer.mp3"
+  },
+  {
+    "id": 2,
+    "titulo": "Wanted Dead Or Alive",
+    "artista": "Bon Jovi",
+    "album": "Slippery_When_Wet",
+    "url": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Bon_Jovi/albuns/Slippery_When_Wet/Wanted%20Dead%20Or%20Alive.mp3",
+    "capa": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Bon_Jovi/albuns/Slippery_When_Wet/Slippery_When_Wet.png",
+    "path": "Bon_Jovi/albuns/Slippery_When_Wet/Wanted Dead Or Alive.mp3"
+  },
+  {
+    "id": 3,
+    "titulo": "You Give Love A Bad Name",
+    "artista": "Bon Jovi",
+    "album": "Slippery_When_Wet",
+    "url": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Bon_Jovi/albuns/Slippery_When_Wet/You%20Give%20Love%20A%20Bad%20Name.mp3",
+    "capa": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Bon_Jovi/albuns/Slippery_When_Wet/Slippery_When_Wet.png",
+    "path": "Bon_Jovi/albuns/Slippery_When_Wet/You Give Love A Bad Name.mp3"
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "titulo": "Holding Out For A Hero",
+    "artista": "Bonnie Tyler",
+    "album": "Singles",
+    "url": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Bonnie_Tyler/singles/Holding%20Out%20For%20A%20Hero.mp3",
+    "capa": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Bonnie_Tyler/singles/Holding%20Out%20For%20A%20Hero.png",
+    "path": "Bonnie_Tyler/singles/Holding Out For A Hero.mp3"
+  },
+  {
+    "id": 2,
+    "titulo": "Total Eclipse of the Heart",
+    "artista": "Bonnie Tyler",
+    "album": "Singles",
+    "url": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Bonnie_Tyler/singles/Total%20Eclipse%20of%20the%20Heart.mp3",
+    "capa": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Bonnie_Tyler/singles/Total%20Eclipse%20of%20the%20Heart.png",
+    "path": "Bonnie_Tyler/singles/Total Eclipse of the Heart.mp3"
+  }
+]

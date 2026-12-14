@@ -1,0 +1,11 @@
+[
+  {
+    "id": 1,
+    "titulo": "Hooked On A Feeling",
+    "artista": "Blue Swede",
+    "album": "Singles",
+    "url": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Blue_Swede/singles/Hooked%20On%20A%20Feeling.mp3",
+    "capa": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Blue_Swede/singles/Hooked%20On%20A%20Feeling.png",
+    "path": "Blue_Swede/singles/Hooked On A Feeling.mp3"
+  }
+]

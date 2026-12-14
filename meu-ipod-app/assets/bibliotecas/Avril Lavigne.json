@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "titulo": "Complicated",
+    "artista": "Avril Lavigne",
+    "album": "Let_Go",
+    "url": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Avril_Lavigne/albuns/Let_Go/Complicated.mp3",
+    "capa": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Avril_Lavigne/albuns/Let_Go/Let_Go.png",
+    "path": "Avril_Lavigne/albuns/Let_Go/Complicated.mp3"
+  },
+  {
+    "id": 2,
+    "titulo": "I'm With You",
+    "artista": "Avril Lavigne",
+    "album": "Let_Go",
+    "url": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Avril_Lavigne/albuns/Let_Go/I'm%20With%20You.mp3",
+    "capa": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Avril_Lavigne/albuns/Let_Go/Let_Go.png",
+    "path": "Avril_Lavigne/albuns/Let_Go/I'm With You.mp3"
+  },
+  {
+    "id": 3,
+    "titulo": "Losing Grip",
+    "artista": "Avril Lavigne",
+    "album": "Let_Go",
+    "url": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Avril_Lavigne/albuns/Let_Go/Losing%20Grip.mp3",
+    "capa": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Avril_Lavigne/albuns/Let_Go/Let_Go.png",
+    "path": "Avril_Lavigne/albuns/Let_Go/Losing Grip.mp3"
+  },
+  {
+    "id": 4,
+    "titulo": "Sk8er Boi",
+    "artista": "Avril Lavigne",
+    "album": "Let_Go",
+    "url": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Avril_Lavigne/albuns/Let_Go/Sk8er%20Boi.mp3",
+    "capa": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Avril_Lavigne/albuns/Let_Go/Let_Go.png",
+    "path": "Avril_Lavigne/albuns/Let_Go/Sk8er Boi.mp3"
+  },
+  {
+    "id": 5,
+    "titulo": "Girlfriend",
+    "artista": "Avril Lavigne",
+    "album": "The_Best_Damn_Thing",
+    "url": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Avril_Lavigne/albuns/The_Best_Damn_Thing/Girlfriend.mp3",
+    "capa": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Avril_Lavigne/albuns/The_Best_Damn_Thing/The_Best_Damn_Thing.png",
+    "path": "Avril_Lavigne/albuns/The_Best_Damn_Thing/Girlfriend.mp3"
+  },
+  {
+    "id": 6,
+    "titulo": "When You're Gone",
+    "artista": "Avril Lavigne",
+    "album": "The_Best_Damn_Thing",
+    "url": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Avril_Lavigne/albuns/The_Best_Damn_Thing/When%20You're%20Gone.mp3",
+    "capa": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Avril_Lavigne/albuns/The_Best_Damn_Thing/The_Best_Damn_Thing.png",
+    "path": "Avril_Lavigne/albuns/The_Best_Damn_Thing/When You're Gone.mp3"
+  },
+  {
+    "id": 7,
+    "titulo": "Don't Tell Me",
+    "artista": "Avril Lavigne",
+    "album": "Under_My_Skin",
+    "url": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Avril_Lavigne/albuns/Under_My_Skin/Don't%20Tell%20Me.mp3",
+    "capa": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Avril_Lavigne/albuns/Under_My_Skin/Under_My_Skin.png",
+    "path": "Avril_Lavigne/albuns/Under_My_Skin/Don't Tell Me.mp3"
+  },
+  {
+    "id": 8,
+    "titulo": "My Happy Ending",
+    "artista": "Avril Lavigne",
+    "album": "Under_My_Skin",
+    "url": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Avril_Lavigne/albuns/Under_My_Skin/My%20Happy%20Ending.mp3",
+    "capa": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Avril_Lavigne/albuns/Under_My_Skin/Under_My_Skin.png",
+    "path": "Avril_Lavigne/albuns/Under_My_Skin/My Happy Ending.mp3"
+  }
+]

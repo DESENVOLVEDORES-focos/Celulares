@@ -1,0 +1,11 @@
+[
+  {
+    "id": 1,
+    "titulo": "Back to Black",
+    "artista": "Bianca Stucker",
+    "album": "Singles",
+    "url": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Bianca_Stucker/singles/Back%20to%20Black.mp3",
+    "capa": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Bianca_Stucker/singles/Back%20to%20Black.png",
+    "path": "Bianca_Stucker/singles/Back to Black.mp3"
+  }
+]

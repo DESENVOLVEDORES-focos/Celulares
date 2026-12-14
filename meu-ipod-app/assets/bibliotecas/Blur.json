@@ -1,0 +1,29 @@
+[
+  {
+    "id": 1,
+    "titulo": "Beetlebum",
+    "artista": "Blur",
+    "album": "Blur",
+    "url": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Blur/albuns/Blur/Beetlebum.mp3",
+    "capa": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Blur/albuns/Blur/Blur.png",
+    "path": "Blur/albuns/Blur/Beetlebum.mp3"
+  },
+  {
+    "id": 2,
+    "titulo": "On Your Own",
+    "artista": "Blur",
+    "album": "Blur",
+    "url": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Blur/albuns/Blur/On%20Your%20Own.mp3",
+    "capa": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Blur/albuns/Blur/Blur.png",
+    "path": "Blur/albuns/Blur/On Your Own.mp3"
+  },
+  {
+    "id": 3,
+    "titulo": "Song 2",
+    "artista": "Blur",
+    "album": "Blur",
+    "url": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Blur/albuns/Blur/Song%202.mp3",
+    "capa": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Blur/albuns/Blur/Blur.png",
+    "path": "Blur/albuns/Blur/Song 2.mp3"
+  }
+]

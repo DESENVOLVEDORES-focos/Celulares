@@ -1,0 +1,56 @@
+[
+  {
+    "id": 1,
+    "titulo": "BIRDS OF A FEATHER",
+    "artista": "Billie Eilish",
+    "album": "Hit_Me_Hard_and_Soft",
+    "url": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Billie_Eilish/albuns/Hit_Me_Hard_and_Soft/BIRDS%20OF%20A%20FEATHER.mp3",
+    "capa": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Billie_Eilish/albuns/Hit_Me_Hard_and_Soft/Hit_Me_Hard_and_Soft.png",
+    "path": "Billie_Eilish/albuns/Hit_Me_Hard_and_Soft/BIRDS OF A FEATHER.mp3"
+  },
+  {
+    "id": 2,
+    "titulo": "CHIHIRO",
+    "artista": "Billie Eilish",
+    "album": "Hit_Me_Hard_and_Soft",
+    "url": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Billie_Eilish/albuns/Hit_Me_Hard_and_Soft/CHIHIRO.mp3",
+    "capa": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Billie_Eilish/albuns/Hit_Me_Hard_and_Soft/Hit_Me_Hard_and_Soft.png",
+    "path": "Billie_Eilish/albuns/Hit_Me_Hard_and_Soft/CHIHIRO.mp3"
+  },
+  {
+    "id": 3,
+    "titulo": "LUNCH",
+    "artista": "Billie Eilish",
+    "album": "Hit_Me_Hard_and_Soft",
+    "url": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Billie_Eilish/albuns/Hit_Me_Hard_and_Soft/LUNCH.mp3",
+    "capa": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Billie_Eilish/albuns/Hit_Me_Hard_and_Soft/Hit_Me_Hard_and_Soft.png",
+    "path": "Billie_Eilish/albuns/Hit_Me_Hard_and_Soft/LUNCH.mp3"
+  },
+  {
+    "id": 4,
+    "titulo": "bad guy",
+    "artista": "Billie Eilish",
+    "album": "When_We_All_Fall_Asleep",
+    "url": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Billie_Eilish/albuns/When_We_All_Fall_Asleep/bad%20guy.mp3",
+    "capa": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Billie_Eilish/albuns/When_We_All_Fall_Asleep/When_We_All_Fall_Asleep.png",
+    "path": "Billie_Eilish/albuns/When_We_All_Fall_Asleep/bad guy.mp3"
+  },
+  {
+    "id": 5,
+    "titulo": "bury a friend",
+    "artista": "Billie Eilish",
+    "album": "When_We_All_Fall_Asleep",
+    "url": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Billie_Eilish/albuns/When_We_All_Fall_Asleep/bury%20a%20friend.mp3",
+    "capa": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Billie_Eilish/albuns/When_We_All_Fall_Asleep/When_We_All_Fall_Asleep.png",
+    "path": "Billie_Eilish/albuns/When_We_All_Fall_Asleep/bury a friend.mp3"
+  },
+  {
+    "id": 6,
+    "titulo": "when the party's over",
+    "artista": "Billie Eilish",
+    "album": "When_We_All_Fall_Asleep",
+    "url": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Billie_Eilish/albuns/When_We_All_Fall_Asleep/when%20the%20party's%20over.mp3",
+    "capa": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Billie_Eilish/albuns/When_We_All_Fall_Asleep/When_We_All_Fall_Asleep.png",
+    "path": "Billie_Eilish/albuns/When_We_All_Fall_Asleep/when the party's over.mp3"
+  }
+]

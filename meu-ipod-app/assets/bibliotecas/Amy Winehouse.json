@@ -1,0 +1,92 @@
+[
+  {
+    "id": 1,
+    "titulo": "Back To Black",
+    "artista": "Amy Winehouse",
+    "album": "Back_To_Black",
+    "url": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Amy_Winehouse/albuns/Back_To_Black/Back%20To%20Black.mp3",
+    "capa": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Amy_Winehouse/albuns/Back_To_Black/Back_To_Black.png",
+    "path": "Amy_Winehouse/albuns/Back_To_Black/Back To Black.mp3"
+  },
+  {
+    "id": 2,
+    "titulo": "Love Is A Losing Game",
+    "artista": "Amy Winehouse",
+    "album": "Back_To_Black",
+    "url": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Amy_Winehouse/albuns/Back_To_Black/Love%20Is%20A%20Losing%20Game.mp3",
+    "capa": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Amy_Winehouse/albuns/Back_To_Black/Back_To_Black.png",
+    "path": "Amy_Winehouse/albuns/Back_To_Black/Love Is A Losing Game.mp3"
+  },
+  {
+    "id": 3,
+    "titulo": "Rehab",
+    "artista": "Amy Winehouse",
+    "album": "Back_To_Black",
+    "url": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Amy_Winehouse/albuns/Back_To_Black/Rehab.mp3",
+    "capa": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Amy_Winehouse/albuns/Back_To_Black/Back_To_Black.png",
+    "path": "Amy_Winehouse/albuns/Back_To_Black/Rehab.mp3"
+  },
+  {
+    "id": 4,
+    "titulo": "Tears Dry On Their Own",
+    "artista": "Amy Winehouse",
+    "album": "Back_To_Black",
+    "url": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Amy_Winehouse/albuns/Back_To_Black/Tears%20Dry%20On%20Their%20Own.mp3",
+    "capa": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Amy_Winehouse/albuns/Back_To_Black/Back_To_Black.png",
+    "path": "Amy_Winehouse/albuns/Back_To_Black/Tears Dry On Their Own.mp3"
+  },
+  {
+    "id": 5,
+    "titulo": "You Know I'm No Good",
+    "artista": "Amy Winehouse",
+    "album": "Back_To_Black",
+    "url": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Amy_Winehouse/albuns/Back_To_Black/You%20Know%20I'm%20No%20Good.mp3",
+    "capa": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Amy_Winehouse/albuns/Back_To_Black/Back_To_Black.png",
+    "path": "Amy_Winehouse/albuns/Back_To_Black/You Know I'm No Good.mp3"
+  },
+  {
+    "id": 6,
+    "titulo": "Fuck Me Pumps",
+    "artista": "Amy Winehouse",
+    "album": "Frank",
+    "url": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Amy_Winehouse/albuns/Frank/Fuck%20Me%20Pumps.mp3",
+    "capa": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Amy_Winehouse/albuns/Frank/Frank.png",
+    "path": "Amy_Winehouse/albuns/Frank/Fuck Me Pumps.mp3"
+  },
+  {
+    "id": 7,
+    "titulo": "In My Bed",
+    "artista": "Amy Winehouse",
+    "album": "Frank",
+    "url": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Amy_Winehouse/albuns/Frank/In%20My%20Bed.mp3",
+    "capa": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Amy_Winehouse/albuns/Frank/Frank.png",
+    "path": "Amy_Winehouse/albuns/Frank/In My Bed.mp3"
+  },
+  {
+    "id": 8,
+    "titulo": "Stronger Than Me",
+    "artista": "Amy Winehouse",
+    "album": "Frank",
+    "url": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Amy_Winehouse/albuns/Frank/Stronger%20Than%20Me.mp3",
+    "capa": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Amy_Winehouse/albuns/Frank/Frank.png",
+    "path": "Amy_Winehouse/albuns/Frank/Stronger Than Me.mp3"
+  },
+  {
+    "id": 9,
+    "titulo": "Body and Soul",
+    "artista": "Amy Winehouse",
+    "album": "Singles",
+    "url": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Amy_Winehouse/singles/Body%20and%20Soul.mp3",
+    "capa": null,
+    "path": "Amy_Winehouse/singles/Body and Soul.mp3"
+  },
+  {
+    "id": 10,
+    "titulo": "Valerie",
+    "artista": "Amy Winehouse",
+    "album": "Singles",
+    "url": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Amy_Winehouse/singles/Valerie.mp3",
+    "capa": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Amy_Winehouse/singles/Valerie.png",
+    "path": "Amy_Winehouse/singles/Valerie.mp3"
+  }
+]

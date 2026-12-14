@@ -1,0 +1,92 @@
+[
+  {
+    "id": 1,
+    "titulo": "Billion Dollar Babies",
+    "artista": "Alice Cooper",
+    "album": "Billion_Dollar_Babies",
+    "url": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Alice_Cooper/albuns/Billion_Dollar_Babies/Billion%20Dollar%20Babies.mp3",
+    "capa": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Alice_Cooper/albuns/Billion_Dollar_Babies/Billion_Dollar_Babies.png",
+    "path": "Alice_Cooper/albuns/Billion_Dollar_Babies/Billion Dollar Babies.mp3"
+  },
+  {
+    "id": 2,
+    "titulo": "Elected",
+    "artista": "Alice Cooper",
+    "album": "Billion_Dollar_Babies",
+    "url": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Alice_Cooper/albuns/Billion_Dollar_Babies/Elected.mp3",
+    "capa": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Alice_Cooper/albuns/Billion_Dollar_Babies/Billion_Dollar_Babies.png",
+    "path": "Alice_Cooper/albuns/Billion_Dollar_Babies/Elected.mp3"
+  },
+  {
+    "id": 3,
+    "titulo": "No More Mr. Nice Guy",
+    "artista": "Alice Cooper",
+    "album": "Billion_Dollar_Babies",
+    "url": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Alice_Cooper/albuns/Billion_Dollar_Babies/No%20More%20Mr.%20Nice%20Guy.mp3",
+    "capa": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Alice_Cooper/albuns/Billion_Dollar_Babies/Billion_Dollar_Babies.png",
+    "path": "Alice_Cooper/albuns/Billion_Dollar_Babies/No More Mr. Nice Guy.mp3"
+  },
+  {
+    "id": 4,
+    "titulo": "I'm Eighteen",
+    "artista": "Alice Cooper",
+    "album": "Love_It_to_Death",
+    "url": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Alice_Cooper/albuns/Love_It_to_Death/I'm%20Eighteen.mp3",
+    "capa": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Alice_Cooper/albuns/Love_It_to_Death/Love_It_to_Death.png",
+    "path": "Alice_Cooper/albuns/Love_It_to_Death/I'm Eighteen.mp3"
+  },
+  {
+    "id": 5,
+    "titulo": "Is It My Body",
+    "artista": "Alice Cooper",
+    "album": "Love_It_to_Death",
+    "url": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Alice_Cooper/albuns/Love_It_to_Death/Is%20It%20My%20Body.mp3",
+    "capa": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Alice_Cooper/albuns/Love_It_to_Death/Love_It_to_Death.png",
+    "path": "Alice_Cooper/albuns/Love_It_to_Death/Is It My Body.mp3"
+  },
+  {
+    "id": 6,
+    "titulo": "Bed of Nails",
+    "artista": "Alice Cooper",
+    "album": "Trash",
+    "url": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Alice_Cooper/albuns/Trash/Bed%20of%20Nails.mp3",
+    "capa": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Alice_Cooper/albuns/Trash/Trash.png",
+    "path": "Alice_Cooper/albuns/Trash/Bed of Nails.mp3"
+  },
+  {
+    "id": 7,
+    "titulo": "House of Fire",
+    "artista": "Alice Cooper",
+    "album": "Trash",
+    "url": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Alice_Cooper/albuns/Trash/House%20of%20Fire.mp3",
+    "capa": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Alice_Cooper/albuns/Trash/Trash.png",
+    "path": "Alice_Cooper/albuns/Trash/House of Fire.mp3"
+  },
+  {
+    "id": 8,
+    "titulo": "Poison",
+    "artista": "Alice Cooper",
+    "album": "Trash",
+    "url": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Alice_Cooper/albuns/Trash/Poison.mp3",
+    "capa": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Alice_Cooper/albuns/Trash/Trash.png",
+    "path": "Alice_Cooper/albuns/Trash/Poison.mp3"
+  },
+  {
+    "id": 9,
+    "titulo": "Only Women Bleed",
+    "artista": "Alice Cooper",
+    "album": "Welcome_to_My_Nightmare",
+    "url": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Alice_Cooper/albuns/Welcome_to_My_Nightmare/Only%20Women%20Bleed.mp3",
+    "capa": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Alice_Cooper/albuns/Welcome_to_My_Nightmare/Welcome_to_My_Nightmare.png",
+    "path": "Alice_Cooper/albuns/Welcome_to_My_Nightmare/Only Women Bleed.mp3"
+  },
+  {
+    "id": 10,
+    "titulo": "Welcome to My Nightmare",
+    "artista": "Alice Cooper",
+    "album": "Welcome_to_My_Nightmare",
+    "url": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Alice_Cooper/albuns/Welcome_to_My_Nightmare/Welcome%20to%20My%20Nightmare.mp3",
+    "capa": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Alice_Cooper/albuns/Welcome_to_My_Nightmare/Welcome_to_My_Nightmare.png",
+    "path": "Alice_Cooper/albuns/Welcome_to_My_Nightmare/Welcome to My Nightmare.mp3"
+  }
+]

@@ -1,0 +1,56 @@
+[
+  {
+    "id": 1,
+    "titulo": "Jive Talkin'",
+    "artista": "Bee Gees",
+    "album": "Main_Course",
+    "url": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Bee_Gees/albuns/Main_Course/Jive%20Talkin'.mp3",
+    "capa": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Bee_Gees/albuns/Main_Course/Main_Course.png",
+    "path": "Bee_Gees/albuns/Main_Course/Jive Talkin'.mp3"
+  },
+  {
+    "id": 2,
+    "titulo": "Nights On Broadway",
+    "artista": "Bee Gees",
+    "album": "Main_Course",
+    "url": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Bee_Gees/albuns/Main_Course/Nights%20On%20Broadway.mp3",
+    "capa": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Bee_Gees/albuns/Main_Course/Main_Course.png",
+    "path": "Bee_Gees/albuns/Main_Course/Nights On Broadway.mp3"
+  },
+  {
+    "id": 3,
+    "titulo": "How Deep Is Your Love",
+    "artista": "Bee Gees",
+    "album": "Saturday_Night_Street",
+    "url": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Bee_Gees/albuns/Saturday_Night_Street/How%20Deep%20Is%20Your%20Love.mp3",
+    "capa": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Bee_Gees/albuns/Saturday_Night_Street/Saturday_Night_Street.png",
+    "path": "Bee_Gees/albuns/Saturday_Night_Street/How Deep Is Your Love.mp3"
+  },
+  {
+    "id": 4,
+    "titulo": "More Than A Woman",
+    "artista": "Bee Gees",
+    "album": "Saturday_Night_Street",
+    "url": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Bee_Gees/albuns/Saturday_Night_Street/More%20Than%20A%20Woman.mp3",
+    "capa": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Bee_Gees/albuns/Saturday_Night_Street/Saturday_Night_Street.png",
+    "path": "Bee_Gees/albuns/Saturday_Night_Street/More Than A Woman.mp3"
+  },
+  {
+    "id": 5,
+    "titulo": "Night Fever",
+    "artista": "Bee Gees",
+    "album": "Saturday_Night_Street",
+    "url": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Bee_Gees/albuns/Saturday_Night_Street/Night%20Fever.mp3",
+    "capa": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Bee_Gees/albuns/Saturday_Night_Street/Saturday_Night_Street.png",
+    "path": "Bee_Gees/albuns/Saturday_Night_Street/Night Fever.mp3"
+  },
+  {
+    "id": 6,
+    "titulo": "Stayin' Alive",
+    "artista": "Bee Gees",
+    "album": "Saturday_Night_Street",
+    "url": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Bee_Gees/albuns/Saturday_Night_Street/Stayin'%20Alive.mp3",
+    "capa": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Bee_Gees/albuns/Saturday_Night_Street/Saturday_Night_Street.png",
+    "path": "Bee_Gees/albuns/Saturday_Night_Street/Stayin' Alive.mp3"
+  }
+]

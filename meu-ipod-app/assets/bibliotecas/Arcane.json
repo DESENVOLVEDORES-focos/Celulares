@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "titulo": "Our Love",
+    "artista": "Arcane",
+    "album": "Arcane_Season_1",
+    "url": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Arcane/albuns/Arcane_Season_1/Our%20Love.mp3",
+    "capa": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Arcane/albuns/Arcane_Season_1/Arcane_Season_1.png",
+    "path": "Arcane/albuns/Arcane_Season_1/Our Love.mp3"
+  },
+  {
+    "id": 2,
+    "titulo": "Ma Meilleure Ennemie",
+    "artista": "Arcane",
+    "album": "Arcane_Season_2",
+    "url": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Arcane/albuns/Arcane_Season_2/Ma%20Meilleure%20Ennemie.mp3",
+    "capa": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Arcane/albuns/Arcane_Season_2/Arcane_Season_2.png",
+    "path": "Arcane/albuns/Arcane_Season_2/Ma Meilleure Ennemie.mp3"
+  },
+  {
+    "id": 3,
+    "titulo": "Paint The Town Blue",
+    "artista": "Arcane",
+    "album": "Arcane_Season_2",
+    "url": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Arcane/albuns/Arcane_Season_2/Paint%20The%20Town%20Blue.mp3",
+    "capa": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Arcane/albuns/Arcane_Season_2/Arcane_Season_2.png",
+    "path": "Arcane/albuns/Arcane_Season_2/Paint The Town Blue.mp3"
+  },
+  {
+    "id": 4,
+    "titulo": "To Ashes and Blood",
+    "artista": "Arcane",
+    "album": "Arcane_Season_2",
+    "url": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Arcane/albuns/Arcane_Season_2/To%20Ashes%20and%20Blood.mp3",
+    "capa": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Arcane/albuns/Arcane_Season_2/Arcane_Season_2.png",
+    "path": "Arcane/albuns/Arcane_Season_2/To Ashes and Blood.mp3"
+  }
+]

@@ -1,0 +1,11 @@
+[
+  {
+    "id": 1,
+    "titulo": "Poison",
+    "artista": "Bell Biv DeVoe",
+    "album": "Singles",
+    "url": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Bell_Biv_DeVoe/singles/Poison.mp3",
+    "capa": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Bell_Biv_DeVoe/singles/Poison.png",
+    "path": "Bell_Biv_DeVoe/singles/Poison.mp3"
+  }
+]

@@ -1,0 +1,29 @@
+[
+  {
+    "id": 1,
+    "titulo": "Eyes Without A Face",
+    "artista": "Billy Idol",
+    "album": "Rebel_Yell",
+    "url": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Billy_Idol/albuns/Rebel_Yell/Eyes%20Without%20A%20Face.mp3",
+    "capa": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Billy_Idol/albuns/Rebel_Yell/Rebel_Yell.png",
+    "path": "Billy_Idol/albuns/Rebel_Yell/Eyes Without A Face.mp3"
+  },
+  {
+    "id": 2,
+    "titulo": "Flesh For Fantasy",
+    "artista": "Billy Idol",
+    "album": "Rebel_Yell",
+    "url": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Billy_Idol/albuns/Rebel_Yell/Flesh%20For%20Fantasy.mp3",
+    "capa": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Billy_Idol/albuns/Rebel_Yell/Rebel_Yell.png",
+    "path": "Billy_Idol/albuns/Rebel_Yell/Flesh For Fantasy.mp3"
+  },
+  {
+    "id": 3,
+    "titulo": "Rebel Yell",
+    "artista": "Billy Idol",
+    "album": "Rebel_Yell",
+    "url": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Billy_Idol/albuns/Rebel_Yell/Rebel%20Yell.mp3",
+    "capa": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Billy_Idol/albuns/Rebel_Yell/Rebel_Yell.png",
+    "path": "Billy_Idol/albuns/Rebel_Yell/Rebel Yell.mp3"
+  }
+]

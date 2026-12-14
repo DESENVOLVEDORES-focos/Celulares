@@ -1,0 +1,47 @@
+[
+  {
+    "id": 1,
+    "titulo": "Beautiful Things",
+    "artista": "Benson Boone",
+    "album": "Fireworks_and_Rollerblades",
+    "url": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Benson_Boone/albuns/Fireworks_and_Rollerblades/Beautiful%20Things.mp3",
+    "capa": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Benson_Boone/albuns/Fireworks_and_Rollerblades/Fireworks_and_Rollerblades.png",
+    "path": "Benson_Boone/albuns/Fireworks_and_Rollerblades/Beautiful Things.mp3"
+  },
+  {
+    "id": 2,
+    "titulo": "In The Stars",
+    "artista": "Benson Boone",
+    "album": "Fireworks_and_Rollerblades",
+    "url": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Benson_Boone/albuns/Fireworks_and_Rollerblades/In%20The%20Stars.mp3",
+    "capa": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Benson_Boone/albuns/Fireworks_and_Rollerblades/Fireworks_and_Rollerblades.png",
+    "path": "Benson_Boone/albuns/Fireworks_and_Rollerblades/In The Stars.mp3"
+  },
+  {
+    "id": 3,
+    "titulo": "Slow It Down",
+    "artista": "Benson Boone",
+    "album": "Fireworks_and_Rollerblades",
+    "url": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Benson_Boone/albuns/Fireworks_and_Rollerblades/Slow%20It%20Down.mp3",
+    "capa": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Benson_Boone/albuns/Fireworks_and_Rollerblades/Fireworks_and_Rollerblades.png",
+    "path": "Benson_Boone/albuns/Fireworks_and_Rollerblades/Slow It Down.mp3"
+  },
+  {
+    "id": 4,
+    "titulo": "Mystical Magical",
+    "artista": "Benson Boone",
+    "album": "Next_Era",
+    "url": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Benson_Boone/albuns/Next_Era/Mystical%20Magical.mp3",
+    "capa": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Benson_Boone/albuns/Next_Era/Next_Era.png",
+    "path": "Benson_Boone/albuns/Next_Era/Mystical Magical.mp3"
+  },
+  {
+    "id": 5,
+    "titulo": "Sorry I'm Here For Someone Else",
+    "artista": "Benson Boone",
+    "album": "Next_Era",
+    "url": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Benson_Boone/albuns/Next_Era/Sorry%20I'm%20Here%20For%20Someone%20Else.mp3",
+    "capa": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Benson_Boone/albuns/Next_Era/Next_Era.png",
+    "path": "Benson_Boone/albuns/Next_Era/Sorry I'm Here For Someone Else.mp3"
+  }
+]

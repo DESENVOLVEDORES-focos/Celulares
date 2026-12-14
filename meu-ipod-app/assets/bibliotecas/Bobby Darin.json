@@ -1,0 +1,11 @@
+[
+  {
+    "id": 1,
+    "titulo": "Beyond the Sea",
+    "artista": "Bobby Darin",
+    "album": "Singles",
+    "url": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Bobby_Darin/singles/Beyond%20the%20Sea.mp3",
+    "capa": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Bobby_Darin/singles/Beyond%20the%20Sea.png",
+    "path": "Bobby_Darin/singles/Beyond the Sea.mp3"
+  }
+]

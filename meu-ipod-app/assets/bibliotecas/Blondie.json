@@ -1,0 +1,29 @@
+[
+  {
+    "id": 1,
+    "titulo": "Call Me",
+    "artista": "Blondie",
+    "album": "Parallel_Lines",
+    "url": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Blondie/albuns/Parallel_Lines/Call%20Me.mp3",
+    "capa": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Blondie/albuns/Parallel_Lines/Parallel_Lines.png",
+    "path": "Blondie/albuns/Parallel_Lines/Call Me.mp3"
+  },
+  {
+    "id": 2,
+    "titulo": "Heart Of Glass",
+    "artista": "Blondie",
+    "album": "Parallel_Lines",
+    "url": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Blondie/albuns/Parallel_Lines/Heart%20Of%20Glass.mp3",
+    "capa": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Blondie/albuns/Parallel_Lines/Parallel_Lines.png",
+    "path": "Blondie/albuns/Parallel_Lines/Heart Of Glass.mp3"
+  },
+  {
+    "id": 3,
+    "titulo": "One Way Or Another",
+    "artista": "Blondie",
+    "album": "Parallel_Lines",
+    "url": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Blondie/albuns/Parallel_Lines/One%20Way%20Or%20Another.mp3",
+    "capa": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Blondie/albuns/Parallel_Lines/Parallel_Lines.png",
+    "path": "Blondie/albuns/Parallel_Lines/One Way Or Another.mp3"
+  }
+]

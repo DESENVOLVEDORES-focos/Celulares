@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "titulo": "Dancing Queen",
+    "artista": "ABBA",
+    "album": "Arrival",
+    "url": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/ABBA/albuns/Arrival/Dancing%20Queen.mp3",
+    "capa": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/ABBA/albuns/Arrival/Arrival.png",
+    "path": "ABBA/albuns/Arrival/Dancing Queen.mp3"
+  },
+  {
+    "id": 2,
+    "titulo": "Knowing Me, Knowing You",
+    "artista": "ABBA",
+    "album": "Arrival",
+    "url": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/ABBA/albuns/Arrival/Knowing%20Me%2C%20Knowing%20You.mp3",
+    "capa": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/ABBA/albuns/Arrival/Arrival.png",
+    "path": "ABBA/albuns/Arrival/Knowing Me, Knowing You.mp3"
+  },
+  {
+    "id": 3,
+    "titulo": "Money, Money, Money",
+    "artista": "ABBA",
+    "album": "Arrival",
+    "url": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/ABBA/albuns/Arrival/Money%2C%20Money%2C%20Money.mp3",
+    "capa": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/ABBA/albuns/Arrival/Arrival.png",
+    "path": "ABBA/albuns/Arrival/Money, Money, Money.mp3"
+  },
+  {
+    "id": 4,
+    "titulo": "Super Trouper",
+    "artista": "ABBA",
+    "album": "Super_Trouper",
+    "url": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/ABBA/albuns/Super_Trouper/Super%20Trouper.mp3",
+    "capa": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/ABBA/albuns/Super_Trouper/Super_Trouper.png",
+    "path": "ABBA/albuns/Super_Trouper/Super Trouper.mp3"
+  },
+  {
+    "id": 5,
+    "titulo": "The Winner Takes It All",
+    "artista": "ABBA",
+    "album": "Super_Trouper",
+    "url": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/ABBA/albuns/Super_Trouper/The%20Winner%20Takes%20It%20All.mp3",
+    "capa": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/ABBA/albuns/Super_Trouper/Super_Trouper.png",
+    "path": "ABBA/albuns/Super_Trouper/The Winner Takes It All.mp3"
+  },
+  {
+    "id": 6,
+    "titulo": "Chiquitita",
+    "artista": "ABBA",
+    "album": "Voulez_Vous",
+    "url": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/ABBA/albuns/Voulez_Vous/Chiquitita.mp3",
+    "capa": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/ABBA/albuns/Voulez_Vous/Voulez_Vous.png",
+    "path": "ABBA/albuns/Voulez_Vous/Chiquitita.mp3"
+  },
+  {
+    "id": 7,
+    "titulo": "Gimme! Gimme! Gimme! (A Man After Midnight)",
+    "artista": "ABBA",
+    "album": "Voulez_Vous",
+    "url": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/ABBA/albuns/Voulez_Vous/Gimme!%20Gimme!%20Gimme!%20(A%20Man%20After%20Midnight).mp3",
+    "capa": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/ABBA/albuns/Voulez_Vous/Voulez_Vous.png",
+    "path": "ABBA/albuns/Voulez_Vous/Gimme! Gimme! Gimme! (A Man After Midnight).mp3"
+  },
+  {
+    "id": 8,
+    "titulo": "Voulez-Vous",
+    "artista": "ABBA",
+    "album": "Voulez_Vous",
+    "url": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/ABBA/albuns/Voulez_Vous/Voulez-Vous.mp3",
+    "capa": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/ABBA/albuns/Voulez_Vous/Voulez_Vous.png",
+    "path": "ABBA/albuns/Voulez_Vous/Voulez-Vous.mp3"
+  }
+]

@@ -1,0 +1,29 @@
+[
+  {
+    "id": 1,
+    "titulo": "Take on Me",
+    "artista": "Ashley Johnson",
+    "album": "singles",
+    "url": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Ashley_Johnson/albuns/singles/Take%20on%20Me.mp3",
+    "capa": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Ashley_Johnson/albuns/singles/Take%20on%20Me.png",
+    "path": "Ashley_Johnson/albuns/singles/Take on Me.mp3"
+  },
+  {
+    "id": 2,
+    "titulo": "Through the Valley",
+    "artista": "Ashley Johnson",
+    "album": "singles",
+    "url": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Ashley_Johnson/albuns/singles/Through%20the%20Valley.mp3",
+    "capa": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Ashley_Johnson/albuns/singles/Take%20on%20Me.png",
+    "path": "Ashley_Johnson/albuns/singles/Through the Valley.mp3"
+  },
+  {
+    "id": 3,
+    "titulo": "True Faith",
+    "artista": "Ashley Johnson",
+    "album": "singles",
+    "url": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Ashley_Johnson/albuns/singles/True%20Faith.mp3",
+    "capa": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Ashley_Johnson/albuns/singles/Take%20on%20Me.png",
+    "path": "Ashley_Johnson/albuns/singles/True Faith.mp3"
+  }
+]

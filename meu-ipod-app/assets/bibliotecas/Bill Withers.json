@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "titulo": "Ain't No Sunshine",
+    "artista": "Bill Withers",
+    "album": "Just_as_I_M",
+    "url": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Bill_Withers/albuns/Just_as_I_M/Ain't%20No%20Sunshine.mp3",
+    "capa": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Bill_Withers/albuns/Just_as_I_M/Just_as_I_M.png",
+    "path": "Bill_Withers/albuns/Just_as_I_M/Ain't No Sunshine.mp3"
+  },
+  {
+    "id": 2,
+    "titulo": "Lovely Day",
+    "artista": "Bill Withers",
+    "album": "Menagerie",
+    "url": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Bill_Withers/albuns/Menagerie/Lovely%20Day.mp3",
+    "capa": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Bill_Withers/albuns/Menagerie/Menagerie.png",
+    "path": "Bill_Withers/albuns/Menagerie/Lovely Day.mp3"
+  }
+]

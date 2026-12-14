@@ -1,0 +1,29 @@
+[
+  {
+    "id": 1,
+    "titulo": "Iron Man",
+    "artista": "Black Sabbath",
+    "album": "Paranoid",
+    "url": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Black_Sabbath/albuns/Paranoid/Iron%20Man.mp3",
+    "capa": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Black_Sabbath/albuns/Paranoid/Paranoid.png",
+    "path": "Black_Sabbath/albuns/Paranoid/Iron Man.mp3"
+  },
+  {
+    "id": 2,
+    "titulo": "Paranoid",
+    "artista": "Black Sabbath",
+    "album": "Paranoid",
+    "url": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Black_Sabbath/albuns/Paranoid/Paranoid.mp3",
+    "capa": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Black_Sabbath/albuns/Paranoid/Paranoid.png",
+    "path": "Black_Sabbath/albuns/Paranoid/Paranoid.mp3"
+  },
+  {
+    "id": 3,
+    "titulo": "War Pigs",
+    "artista": "Black Sabbath",
+    "album": "Paranoid",
+    "url": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Black_Sabbath/albuns/Paranoid/War%20Pigs.mp3",
+    "capa": "https://ngduvqkciaoceqoilhon.supabase.co/storage/v1/object/public/LetraB/Black_Sabbath/albuns/Paranoid/Paranoid.png",
+    "path": "Black_Sabbath/albuns/Paranoid/War Pigs.mp3"
+  }
+]

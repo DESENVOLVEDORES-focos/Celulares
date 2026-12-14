@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "titulo": "Down In A Hole",
+    "artista": "Alice in Chains",
+    "album": "Dirt",
+    "url": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Alice_in_Chains/albuns/Dirt/Down%20In%20A%20Hole.mp3",
+    "capa": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Alice_in_Chains/albuns/Dirt/Dirt.png",
+    "path": "Alice_in_Chains/albuns/Dirt/Down In A Hole.mp3"
+  },
+  {
+    "id": 2,
+    "titulo": "Rooster",
+    "artista": "Alice in Chains",
+    "album": "Dirt",
+    "url": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Alice_in_Chains/albuns/Dirt/Rooster.mp3",
+    "capa": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Alice_in_Chains/albuns/Dirt/Dirt.png",
+    "path": "Alice_in_Chains/albuns/Dirt/Rooster.mp3"
+  },
+  {
+    "id": 3,
+    "titulo": "Would",
+    "artista": "Alice in Chains",
+    "album": "Dirt",
+    "url": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Alice_in_Chains/albuns/Dirt/Would.mp3",
+    "capa": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Alice_in_Chains/albuns/Dirt/Dirt.png",
+    "path": "Alice_in_Chains/albuns/Dirt/Would.mp3"
+  },
+  {
+    "id": 4,
+    "titulo": "Man in the Box",
+    "artista": "Alice in Chains",
+    "album": "Facelift",
+    "url": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Alice_in_Chains/albuns/Facelift/Man%20in%20the%20Box.mp3",
+    "capa": "https://xtkzuopbqmmgcavmcfsy.supabase.co/storage/v1/object/public/letraA2/Alice_in_Chains/albuns/Facelift/Facelift.png",
+    "path": "Alice_in_Chains/albuns/Facelift/Man in the Box.mp3"
+  }
+]

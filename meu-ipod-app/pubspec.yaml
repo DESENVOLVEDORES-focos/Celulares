@@ -1,0 +1,79 @@
+name: meu_ipod_app
+description: "iPod Virtual"
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.12.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+  provider: ^6.1.2
+
+  media_kit: ^1.2.0
+  media_kit_video: ^2.0.0
+  media_kit_libs_video: ^1.0.7
+
+  path_provider: ^2.1.5
+  http: ^1.6.0
+
+  just_audio: ^0.9.43
+  cached_network_image: ^3.4.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+  flutter_launcher_icons: ^0.13.1
+  flutter_native_splash: ^2.4.0
+
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "assets/icone_ipod.png"
+  min_sdk_android: 21
+  adaptive_icon_background: "#000000"
+  adaptive_icon_foreground: "assets/icone_ipod.png"
+
+flutter_native_splash:
+  color: "#000000"
+  android: true
+  ios: false
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/bibliotecas/A ha.json
+    - assets/bibliotecas/ABBA.json
+    - assets/bibliotecas/AC DC.json
+    - assets/bibliotecas/Aerosmith.json
+    - assets/bibliotecas/Al Green.json
+    - assets/bibliotecas/Alanis Morissette.json
+    - assets/bibliotecas/Alice Cooper.json
+    - assets/bibliotecas/Alice in Chains.json
+    - assets/bibliotecas/Amy Winehouse.json
+    - assets/bibliotecas/Arcane.json
+    - assets/bibliotecas/Ashley Johnson.json
+    - assets/bibliotecas/Avril Lavigne.json
+    - assets/bibliotecas/Bee Gees.json
+    - assets/bibliotecas/Bell Biv DeVoe.json
+    - assets/bibliotecas/Ben Howard.json
+    - assets/bibliotecas/Benson Boone.json
+    - assets/bibliotecas/Bianca Stucker.json
+    - assets/bibliotecas/Bill Withers.json
+    - assets/bibliotecas/Billie Eilish.json
+    - assets/bibliotecas/Billy Idol.json
+    - assets/bibliotecas/Billy Joel.json
+    - assets/bibliotecas/Black Sabbath.json
+    - assets/bibliotecas/Blondie.json
+    - assets/bibliotecas/Blue Oyster Cult.json
+    - assets/bibliotecas/Blue Swede.json
+    - assets/bibliotecas/Blur.json
+    - assets/bibliotecas/Bob Dylan.json
+    - assets/bibliotecas/Bobby Darin.json
+    - assets/bibliotecas/Bon Jovi.json
+    - assets/bibliotecas/Bonnie Tyler.json
