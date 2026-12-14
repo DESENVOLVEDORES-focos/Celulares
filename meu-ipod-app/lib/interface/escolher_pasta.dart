@@ -26,13 +26,52 @@ class EscolherPasta extends StatefulWidget {
 }
 
 class _EscolherPastaState extends State<EscolherPasta> {
-  // Raízes possíveis do armazenamento no Android.
-  static const List<String> _raizes = [
-    '/storage/emulated/0',
-    '/sdcard',
-    '/storage/self/primary',
-    '/mnt/sdcard',
-  ];
+  // Raízes possíveis conforme o sistema.
+  List<String> _raizesPlataforma() {
+    // --------------------------------------------------------
+    // Windows: começa na pasta Músicas do usuário (onde
+    // geralmente estão os MP3s) e oferece os drives.
+    // --------------------------------------------------------
+    if (Platform.isWindows) {
+      final List<String> raizes = <String>[];
+
+      final String? userProfile =
+          Platform.environment['USERPROFILE'];
+
+      if (userProfile != null) {
+        final String musicas = '$userProfile\\Music';
+
+        if (Directory(musicas).existsSync()) {
+          raizes.add(musicas);
+        }
+      }
+
+      for (int i = 0; i < 26; i++) {
+        final String drive =
+            '${String.fromCharCode(65 + i)}:\\';
+
+        if (Directory(drive).existsSync()) {
+          raizes.add(drive);
+        }
+      }
+
+      if (raizes.isEmpty) {
+        raizes.add('C:\\');
+      }
+
+      return raizes;
+    }
+
+    // --------------------------------------------------------
+    // Android (celular).
+    // --------------------------------------------------------
+    return const <String>[
+      '/storage/emulated/0',
+      '/sdcard',
+      '/storage/self/primary',
+      '/mnt/sdcard',
+    ];
+  }
 
   final List<String> _historico = [];
 
@@ -72,7 +111,8 @@ class _EscolherPastaState extends State<EscolherPasta> {
 
     String? raiz;
 
-    for (final String candidata in _raizes) {
+    for (final String candidata
+        in _raizesPlataforma()) {
       try {
         final Directory dir = Directory(candidata);
 
@@ -158,7 +198,35 @@ class _EscolherPastaState extends State<EscolherPasta> {
 
   void _entrarNaPasta(String nome) {
     _historico.add(_atual);
-    _listar('${_atual}/$nome');
+
+    final String base =
+        (_atual.endsWith('/') ||
+            _atual.endsWith('\\'))
+        ? _atual
+        : _atual + Platform.pathSeparator;
+
+    _listar(base + nome);
+  }
+
+  bool _temPastaPai() {
+    if (_atual.isEmpty) return false;
+
+    final String pai =
+        Directory(_atual).parent.path;
+
+    if (pai.isEmpty) return false;
+
+    return pai.toLowerCase() != _atual.toLowerCase();
+  }
+
+  void _irParaPastaPai() {
+    if (!_temPastaPai()) return;
+
+    final String pai =
+        Directory(_atual).parent.path;
+
+    _historico.add(_atual);
+    _listar(pai);
   }
 
   void _voltar() {
@@ -371,11 +439,32 @@ class _EscolherPastaState extends State<EscolherPasta> {
       );
     }
 
+    final bool temPai = _temPastaPai();
+
     return ListView.builder(
       padding: const EdgeInsets.only(bottom: 12),
-      itemCount: _subpastas.length,
+      itemCount:
+          _subpastas.length + (temPai ? 1 : 0),
       itemBuilder: (context, i) {
-        final String nome = _subpastas[i];
+        // Primeiro item: subir para a pasta anterior.
+        if (temPai && i == 0) {
+          return ListTile(
+            leading: const Icon(
+              Icons.arrow_upward,
+              color: Colors.white54,
+            ),
+            title: const Text(
+              '.. (pasta anterior)',
+              style: TextStyle(
+                color: Colors.white70,
+              ),
+            ),
+            onTap: _irParaPastaPai,
+          );
+        }
+
+        final String nome =
+            _subpastas[temPai ? i - 1 : i];
 
         return ListTile(
           leading: const Icon(

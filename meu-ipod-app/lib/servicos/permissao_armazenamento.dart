@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io' show Platform;
 
 import 'package:flutter/services.dart';
 
@@ -14,6 +15,10 @@ class PermissaoArmazenamento {
       MethodChannel('meu_ipod_app/permissao');
 
   static Future<bool> solicitarAudio() async {
+    // Só o Android tem permissão de mídia. No Windows
+    // (e nas outras plataformas) segue direto.
+    if (!Platform.isAndroid) return true;
+
     try {
       final bool? concedida = await _canal
           .invokeMethod<bool>('solicitarAudio')
