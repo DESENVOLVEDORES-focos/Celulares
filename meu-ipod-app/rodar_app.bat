@@ -1,87 +1,43 @@
 @echo off
-title iPod - Gerador e Inicializador
-
+title iPod - Rodar App (Local)
 cd /d "%~dp0"
 
 echo.
 echo =====================================
-echo       CONFIGURANDO BUCKETS
+echo        RODANDO O IPOD LOCAL
 echo =====================================
 echo.
-
-call dart run ferramentas\buckets.dart
-
-if errorlevel 1 (
-    echo.
-    echo ERRO NA CONFIGURACAO DOS BUCKETS.
-    pause
-    exit /b 1
-)
-
-echo.
-echo =====================================
-echo       ESCANEANDO E GERANDO JSON
-echo =====================================
-echo.
-
-call dart run ferramentas\gerar_bibliotecas.dart
-
-if errorlevel 1 (
-    echo.
-    echo ERRO AO GERAR AS BIBLIOTECAS.
-    pause
-    exit /b 1
-)
-
-echo.
-echo =====================================
-echo       ATUALIZANDO ASSETS
-echo =====================================
-echo.
-
-call dart run ferramentas\atualizar_assets.dart
-
-if errorlevel 1 (
-    echo.
-    echo ERRO AO ATUALIZAR OS ASSETS.
-    pause
-    exit /b 1
-)
-
-echo.
-echo =====================================
-echo        INICIANDO FAXINA DO IPOD
-echo =====================================
-echo.
-
-echo Executando: flutter clean...
-call flutter clean
-
-if errorlevel 1 (
-    echo.
-    echo ERRO NO FLUTTER CLEAN.
-    pause
-    exit /b 1
-)
-
-echo.
-echo Executando: flutter pub get...
+echo Instalando dependencias...
 call flutter pub get
 
 if errorlevel 1 (
     echo.
-    echo ERRO NO FLUTTER PUB GET.
+    echo ERRO NO PUB GET.
     pause
     exit /b 1
 )
 
 echo.
-echo =====================================
-echo       LANCANDO APP NO DISPOSITIVO
-echo =====================================
+echo Dispositivos disponiveis:
+call flutter devices
 echo.
-
-echo Iniciando o streaming online do iPod...
+echo -------------------------------------
+echo  Quando o Flutter perguntar, escolha:
+echo    ^> O celular (LG K10) - recomendado
+echo.
+echo  IMPORTANTE no celular:
+echo    1. Ative as Opcoes do Desenvolvedor
+echo       (Ajustes ^> Sobre o telefone ^>
+echo        Numero da compilacao - 7x)
+echo    2. Ative a Depuracao USB
+echo    3. Conecte o cabo e aceite a
+echo       autorizacao na tela do celular
+echo.
+echo  Obs: Windows e Chrome nao funcionam
+echo  bem pra este app (ele ler as pastas
+echo  de musica do Android).
+echo -------------------------------------
+echo.
 call flutter run
 
 pause
