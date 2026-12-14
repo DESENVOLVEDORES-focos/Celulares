@@ -19,6 +19,16 @@ echo   ^> Nao encontrado no PATH.
 echo.
 
 echo [2] Procurando em pastas comuns de instalacao...
+
+REM Procura no Desktop\FLUTTER (qualquer versao).
+for /d %%D in ("%USERPROFILE%\Desktop\FLUTTER\flutter_*") do (
+    if exist "%%~D\bin\flutter.bat" (
+        echo   ^> ENCONTRADO no Desktop: %%~D
+        set "FLUTTERCMD=%%~D\bin\flutter.bat"
+        goto TESTAR
+    )
+)
+
 for %%D in (
     "C:\flutter"
     "C:\src\flutter"
