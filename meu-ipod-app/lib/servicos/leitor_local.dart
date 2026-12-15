@@ -202,8 +202,9 @@ class LeitorLocal {
     }
 
     // Já existe de uma rodada anterior?
-    final String caminho =
-        '${dirCapas.path}/${_hash(chave)}.png';
+    final String caminho = dirCapas.path +
+        Platform.pathSeparator +
+        '${_hash(chave)}.png';
 
     if (await File(caminho).exists()) {
       cache[chave] = caminho;
@@ -240,7 +241,7 @@ class LeitorLocal {
         await getApplicationDocumentsDirectory();
 
     final Directory capas = Directory(
-      '${docs.path}/capas',
+      '${docs.path}${Platform.pathSeparator}capas',
     );
 
     if (!await capas.exists()) {
@@ -259,8 +260,15 @@ class LeitorLocal {
       final List<FileSystemEntity> arquivos =
           await dirCapas.list().toList();
 
+      // Compara só pelo NOME do arquivo: os caminhos em `usadas`
+      // podem ter "/" e o Windows devolve "\" — comparando o
+      // caminho inteiro, ele apagava as capas recém-salvas.
+      final Set<String> nomesUsados =
+          usadas.map(_ultimoSegmento).toSet();
+
       for (final FileSystemEntity item in arquivos) {
-        if (item is File && !usadas.contains(item.path)) {
+        if (item is File &&
+            !nomesUsados.contains(_ultimoSegmento(item.path))) {
           try {
             await item.delete();
           } catch (_) {
