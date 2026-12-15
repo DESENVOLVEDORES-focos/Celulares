@@ -325,6 +325,19 @@ class _TelaIpodCompletoState extends State<TelaIpodCompleto> {
                   ),
                 ),
 
+              // ---------- PAINEL DE VOLUME ----------
+              // Direto na tela, ACIMA da barreira e da barra,
+              // pra receber o toque do slider.
+              if (_volumeAberto)
+                Positioned(
+                  bottom: 88,
+                  right: 20,
+                  child: PainelVolume(
+                    controller: c,
+                    audioMudo: c.audioMudo,
+                  ),
+                ),
+
               // ---------- BARRA DE VIDRO ----------
               Positioned(
                 left: 16,
@@ -337,7 +350,6 @@ class _TelaIpodCompletoState extends State<TelaIpodCompleto> {
                     ),
                     child: BarraReproducao(
                       controller: c,
-                      volumeAberto: _volumeAberto,
                       audioMudo: c.audioMudo,
                       aoClicarVolume: () =>
                           _cliqueVolume(c),

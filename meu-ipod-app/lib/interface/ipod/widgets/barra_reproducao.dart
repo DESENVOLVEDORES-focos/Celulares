@@ -12,12 +12,85 @@ import 'capa_album.dart';
 // progresso arrastável no meio, shuffle e volume à direita.
 // ==========================================================
 
+// ==========================================================
+// PAINEL DE VOLUME — flutua acima da barra. É filho direto
+// da tela (não da barra) porque fica FORA do retângulo da
+// barra e precisa receber o toque do slider.
+// ==========================================================
+
+class PainelVolume extends StatelessWidget {
+  // Azul = áudio ligado; cinza = mutado.
+  static const Color _azulAudio = Color(0xFF4C8DFF);
+
+  final ControladorIpod controller;
+  final bool audioMudo;
+
+  const PainelVolume({
+    super.key,
+    required this.controller,
+    required this.audioMudo,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(24),
+      child: BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: 22, sigmaY: 22),
+        child: Container(
+          padding: const EdgeInsets.symmetric(
+            horizontal: 14,
+            vertical: 8,
+          ),
+          decoration: BoxDecoration(
+            color: Colors.white.withOpacity(0.16),
+            borderRadius: BorderRadius.circular(24),
+            border: Border.all(
+              color: Colors.white.withOpacity(0.22),
+            ),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(
+                Icons.volume_down_rounded,
+                color: Colors.white70,
+                size: 18,
+              ),
+              SizedBox(
+                width: 140,
+                height: 34,
+                child: Slider(
+                  value: controller.volume
+                      .clamp(0.0, 1.0)
+                      .toDouble(),
+                  onChanged: controller.definirVolume,
+                  activeColor: audioMudo
+                      ? Colors.white38
+                      : _azulAudio,
+                  inactiveColor: Colors.white30,
+                  min: 0.0,
+                  max: 1.0,
+                ),
+              ),
+              const Icon(
+                Icons.volume_up_rounded,
+                color: Colors.white70,
+                size: 18,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class BarraReproducao extends StatelessWidget {
   // Azul = áudio ligado; cinza = mutado.
   static const Color _azulAudio = Color(0xFF4C8DFF);
 
   final ControladorIpod controller;
-  final bool volumeAberto;
   final bool audioMudo;
   final VoidCallback aoClicarVolume;
 
@@ -28,7 +101,6 @@ class BarraReproducao extends StatelessWidget {
   const BarraReproducao({
     super.key,
     required this.controller,
-    required this.volumeAberto,
     required this.audioMudo,
     required this.aoClicarVolume,
     this.aoCentralizarMusica,
@@ -61,66 +133,6 @@ class BarraReproducao extends StatelessWidget {
     return Stack(
       clipBehavior: Clip.none,
       children: [
-        // ---------- PAINEL DE VOLUME ----------
-        if (volumeAberto)
-          Positioned(
-            bottom: 74,
-            right: 4,
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(24),
-              child: BackdropFilter(
-                filter: ImageFilter.blur(
-                  sigmaX: 22,
-                  sigmaY: 22,
-                ),
-                child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 14,
-                    vertical: 8,
-                  ),
-                  decoration: BoxDecoration(
-                    color: Colors.white.withOpacity(0.16),
-                    borderRadius: BorderRadius.circular(24),
-                    border: Border.all(
-                      color: Colors.white.withOpacity(0.22),
-                    ),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      const Icon(
-                        Icons.volume_down_rounded,
-                        color: Colors.white70,
-                        size: 18,
-                      ),
-                      SizedBox(
-                        width: 140,
-                        height: 34,
-                        child: Slider(
-                          value: controller.volume
-                              .clamp(0.0, 1.0)
-                              .toDouble(),
-                          onChanged: controller.definirVolume,
-                          activeColor: audioMudo
-                              ? Colors.white38
-                              : _azulAudio,
-                          inactiveColor: Colors.white30,
-                          min: 0.0,
-                          max: 1.0,
-                        ),
-                      ),
-                      const Icon(
-                        Icons.volume_up_rounded,
-                        color: Colors.white70,
-                        size: 18,
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ),
-
         // ---------- A BARRA ----------
         ClipRRect(
           borderRadius: BorderRadius.circular(32),
