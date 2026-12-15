@@ -402,7 +402,31 @@ class _VisorArtistasAuroraState
             quantidadeItens) %
         quantidadeItens;
 
-    return Stack(
+    // Arrasto com o dedo/mouse: passa os artistas
+    // no carrossel (substitui a roda).
+    double arrasto = 0.0;
+
+    return GestureDetector(
+      onHorizontalDragUpdate: (d) {
+        arrasto += d.delta.dx;
+
+        if (arrasto > 55) {
+          arrasto = 0;
+          if (widget.index < quantidadeItens - 1) {
+            widget.controller.selecionarItem(
+              widget.index + 1,
+            );
+          }
+        } else if (arrasto < -55) {
+          arrasto = 0;
+          if (widget.index > 0) {
+            widget.controller.selecionarItem(
+              widget.index - 1,
+            );
+          }
+        }
+      },
+      child: Stack(
       children: [
         widget.construirFundoMetal(),
 
@@ -561,6 +585,7 @@ class _VisorArtistasAuroraState
           ],
         ),
       ],
+      ),
     );
   }
 

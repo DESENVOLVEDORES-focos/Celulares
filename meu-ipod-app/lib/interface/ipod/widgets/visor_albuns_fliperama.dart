@@ -21,170 +21,191 @@ class VisorAlbunsFliperama extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Stack(
-      children: [
-        construirFundoMetal(),
-        Column(
-          children: [
-            Expanded(
-              child: LayoutBuilder(
-                builder: (context, constraints) {
-                  final alturaCentro =
-                      constraints.maxHeight / 2;
+    // Arrasto com o dedo/mouse: passa os álbuns
+    // na fila (substitui a roda).
+    double arrasto = 0.0;
 
-                  return Stack(
-                    alignment: Alignment.center,
-                    clipBehavior: Clip.none,
-                    children: List.generate(itensMenu.length, (i) {
-                      final bool ehOAtivo = i == index;
-                      final String nomeAlbum = itensMenu[i];
+    return GestureDetector(
+      onVerticalDragUpdate: (d) {
+        arrasto += d.delta.dy;
 
-                      final musicaDoAlbum =
-                          controller.todasAsMusicas.firstWhere(
-                        (m) =>
-                            m.artista ==
-                                controller.artistaEscolhido &&
-                            m.album == nomeAlbum,
-                      );
+        if (arrasto > 55) {
+          arrasto = 0;
+          if (index < itensMenu.length - 1) {
+            controller.selecionarItem(index + 1);
+          }
+        } else if (arrasto < -55) {
+          arrasto = 0;
+          if (index > 0) {
+            controller.selecionarItem(index - 1);
+          }
+        }
+      },
+      child: Stack(
+        children: [
+          construirFundoMetal(),
+          Column(
+            children: [
+              Expanded(
+                child: LayoutBuilder(
+                  builder: (context, constraints) {
+                    final alturaCentro =
+                        constraints.maxHeight / 2;
 
-                      final String caminhoCapa =
-                          musicaDoAlbum.caminhoCapa;
+                    return Stack(
+                      alignment: Alignment.center,
+                      clipBehavior: Clip.none,
+                      children: List.generate(itensMenu.length, (i) {
+                        final bool ehOAtivo = i == index;
+                        final String nomeAlbum = itensMenu[i];
 
-                      final int distanciaVertical = i - index;
+                        final musicaDoAlbum =
+                            controller.todasAsMusicas.firstWhere(
+                          (m) =>
+                              m.artista ==
+                                  controller.artistaEscolhido &&
+                              m.album == nomeAlbum,
+                        );
 
-                      return AnimatedPositioned(
-                        duration:
-                            const Duration(milliseconds: 220),
-                        curve: Curves.easeOutBack,
-                        top: (alturaCentro - 50) +
-                            (distanciaVertical * 82.0),
-                        child: AnimatedScale(
-                          scale: ehOAtivo ? 1.0 : 0.76,
+                        final String caminhoCapa =
+                            musicaDoAlbum.caminhoCapa;
+
+                        final int distanciaVertical = i - index;
+
+                        return AnimatedPositioned(
                           duration:
                               const Duration(milliseconds: 220),
-                          child: AnimatedOpacity(
-                            opacity: ehOAtivo
-                                ? 1.0
-                                : (distanciaVertical.abs() > 1
-                                    ? 0.0
-                                    : 0.35),
+                          curve: Curves.easeOutBack,
+                          top: (alturaCentro - 50) +
+                              (distanciaVertical * 82.0),
+                          child: AnimatedScale(
+                            scale: ehOAtivo ? 1.0 : 0.76,
                             duration:
                                 const Duration(milliseconds: 220),
-                            child: IgnorePointer(
-                              // Capas fora da área visível não
-                              // podem pegar o toque.
-                              ignoring: distanciaVertical
-                                      .abs() >
-                                  1,
-                              child: GestureDetector(
-                                behavior:
-                                    HitTestBehavior.opaque,
-                                onTap: () {
-                                  // 1º toque = girar a capa
-                                  // até o centro (seleção).
-                                  // 2º toque na capa do centro =
-                                  // entrar no álbum.
-                                  if (ehOAtivo) {
-                                    controller.tocarItem(i);
-                                  } else {
-                                    controller.selecionarItem(i);
-                                  }
-                                },
-                                child: Transform(
-                                  alignment: Alignment.center,
-                                  transform: Matrix4.identity()
-                                    ..setEntry(3, 2, 0.0025)
-                                    ..rotateX(
-                                      distanciaVertical < 0
-                                          ? 0.45
-                                          : (distanciaVertical > 0
-                                              ? -0.45
-                                              : 0.0),
-                                    ),
-                                  child: Container(
-                                    width: 100,
-                                    height: 100,
-                                    decoration: BoxDecoration(
-                                      borderRadius:
-                                          BorderRadius.circular(
-                                              6),
-                                      border: Border.all(
-                                        color: ehOAtivo
-                                            ? const Color(
-                                                0xFF2196F3)
-                                            : Colors.black87,
-                                        width:
-                                            ehOAtivo ? 2.5 : 1.0,
+                            child: AnimatedOpacity(
+                              opacity: ehOAtivo
+                                  ? 1.0
+                                  : (distanciaVertical.abs() > 1
+                                      ? 0.0
+                                      : 0.35),
+                              duration:
+                                  const Duration(milliseconds: 220),
+                              child: IgnorePointer(
+                                // Capas fora da área visível não
+                                // podem pegar o toque.
+                                ignoring: distanciaVertical
+                                        .abs() >
+                                    1,
+                                child: GestureDetector(
+                                  behavior:
+                                      HitTestBehavior.opaque,
+                                  onTap: () {
+                                    // 1º toque = girar a capa
+                                    // até o centro (seleção).
+                                    // 2º toque na capa do centro =
+                                    // entrar no álbum.
+                                    if (ehOAtivo) {
+                                      controller.tocarItem(i);
+                                    } else {
+                                      controller.selecionarItem(i);
+                                    }
+                                  },
+                                  child: Transform(
+                                    alignment: Alignment.center,
+                                    transform: Matrix4.identity()
+                                      ..setEntry(3, 2, 0.0025)
+                                      ..rotateX(
+                                        distanciaVertical < 0
+                                            ? 0.45
+                                            : (distanciaVertical > 0
+                                                ? -0.45
+                                                : 0.0),
                                       ),
-                                      boxShadow: [
-                                        BoxShadow(
+                                    child: Container(
+                                      width: 100,
+                                      height: 100,
+                                      decoration: BoxDecoration(
+                                        borderRadius:
+                                            BorderRadius.circular(
+                                                6),
+                                        border: Border.all(
                                           color: ehOAtivo
                                               ? const Color(
-                                                      0xFF2196F3)
-                                                  .withOpacity(0.3)
-                                              : Colors.black38,
-                                          blurRadius:
-                                              ehOAtivo ? 12 : 6,
-                                          offset: const Offset(
-                                              0, 4),
+                                                  0xFF2196F3)
+                                              : Colors.black87,
+                                          width:
+                                              ehOAtivo ? 2.5 : 1.0,
                                         ),
-                                      ],
-                                    ),
-                                    child: ClipRRect(
-                                      borderRadius:
-                                          BorderRadius.circular(
-                                              4),
-                                      child: caminhoCapa.isNotEmpty
-                                          ? Image(
-                                              image: caminhoCapa
-                                                          .startsWith(
-                                                              'http://') ||
-                                                      caminhoCapa
-                                                          .startsWith(
-                                                              'https://')
-                                                  ? NetworkImage(
-                                                      caminhoCapa,
-                                                    )
-                                                  : FileImage(
-                                                      File(
+                                        boxShadow: [
+                                          BoxShadow(
+                                            color: ehOAtivo
+                                                ? const Color(
+                                                        0xFF2196F3)
+                                                    .withOpacity(0.3)
+                                                : Colors.black38,
+                                            blurRadius:
+                                                ehOAtivo ? 12 : 6,
+                                            offset: const Offset(
+                                                0, 4),
+                                          ),
+                                        ],
+                                      ),
+                                      child: ClipRRect(
+                                        borderRadius:
+                                            BorderRadius.circular(
+                                                4),
+                                        child: caminhoCapa.isNotEmpty
+                                            ? Image(
+                                                image: caminhoCapa
+                                                            .startsWith(
+                                                                'http://') ||
+                                                        caminhoCapa
+                                                            .startsWith(
+                                                                'https://')
+                                                    ? NetworkImage(
                                                         caminhoCapa,
+                                                      )
+                                                    : FileImage(
+                                                        File(
+                                                          caminhoCapa,
+                                                        ),
                                                       ),
-                                                    ),
-                                              fit: BoxFit.cover,
-                                              errorBuilder:
-                                                  (
-                                                context,
-                                                error,
-                                                stackTrace,
-                                              ) {
-                                                return Container(
-                                                  color: Colors
-                                                      .grey
-                                                      .shade900,
-                                                );
-                                              },
-                                            )
-                                          : Container(
-                                              color: Colors
-                                                  .grey.shade900,
-                                            ),
+                                                fit: BoxFit.cover,
+                                                errorBuilder:
+                                                    (
+                                                  context,
+                                                  error,
+                                                  stackTrace,
+                                                ) {
+                                                  return Container(
+                                                    color: Colors
+                                                        .grey
+                                                        .shade900,
+                                                  );
+                                                },
+                                              )
+                                            : Container(
+                                                color: Colors
+                                                    .grey.shade900,
+                                              ),
+                                      ),
                                     ),
                                   ),
                                 ),
                               ),
                             ),
                           ),
-                        ),
-                      );
-                    }),
-                  );
-                },
+                        );
+                      }),
+                    );
+                  },
+                ),
               ),
-            ),
-            construirRodape(itensMenu[index]),
-          ],
-        ),
-      ],
+              construirRodape(itensMenu[index]),
+            ],
+          ),
+        ],
+      ),
     );
   }
 }
