@@ -2,6 +2,7 @@ import 'dart:io';
 import 'dart:math' as math;
 import 'dart:ui' show ImageFilter;
 
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
 // Item de uma posição do carrossel.
@@ -262,7 +263,7 @@ class _CarrosselCapasState extends State<CarrosselCapas>
             ignoring: opacidade <= 0.05,
             child: Transform(
               alignment: Alignment.center,
-              matrix: m,
+              transform: m,
               child: _construirCartao(
                 widget.itens[i],
                 i,
@@ -281,7 +282,9 @@ class _CarrosselCapasState extends State<CarrosselCapas>
       onPanEnd: (_) => _encerrarArrasto(),
       onPanCancel: () => _arrastando = false,
       child: Listener(
-        onPointerScroll: _aoRolar,
+        onPointerSignal: (e) {
+          if (e is PointerScrollEvent) _aoRolar(e);
+        },
         child: Stack(
           clipBehavior: Clip.none,
           alignment: Alignment.center,

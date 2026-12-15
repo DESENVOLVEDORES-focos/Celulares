@@ -71,7 +71,7 @@ class CorAmbiente {
 
       // Deixa a cor mais viva (fundo parece iluminado
       // pela capa, igual a referência).
-      final ui.HSLColor base = ui.HSLColor.fromColor(
+      final HSLColor base = HSLColor.fromColor(
         Color.fromARGB(255, r, g, b),
       );
 
