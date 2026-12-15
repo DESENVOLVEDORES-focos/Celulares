@@ -61,7 +61,7 @@ class LeitorLocal {
       TagsMp3 tags = const TagsMp3();
 
       try {
-        tags = await LeitorId3.ler(arquivo);
+        tags = await LeitorId3().ler(arquivo);
       } catch (erro) {
         print('⚠️ [Local] Tags falharam em $arquivo: $erro');
       }

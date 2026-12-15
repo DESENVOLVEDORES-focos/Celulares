@@ -492,7 +492,7 @@ class LeitorId3 {
         targetWidth: 600,
       );
 
-      final ui.Frame quadro =
+      final quadro =
           await codec.getNextFrame();
 
       final ByteData? dados = await quadro.image.toByteData(
