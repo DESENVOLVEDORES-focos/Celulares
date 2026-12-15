@@ -64,7 +64,7 @@ class _VisorLcdState extends State<VisorLcd>
         TelaEstado.carregando) {
       return const Center(
         child: CircularProgressIndicator(
-          color: Colors.black,
+          color: Colors.white,
         ),
       );
     }

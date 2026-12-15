@@ -4,8 +4,9 @@ import 'package:flutter/services.dart';
 import '../../../controle/controlador_ipod.dart';
 
 // ==========================================================
-// BARRA DE TOPO DO VISOR — no lugar dos botãozinhos:
-// seta de voltar, play/pause e atalho pra tela do player.
+// BARRA DE CONTROLE — sem cara de iPod (sem "iPod" cinza).
+// Fica no toque: voltar, título da tela, play/pause e
+// atalho pra tela do player. Os botões ficam na tela.
 // ==========================================================
 
 class BarraTopoIpod extends StatelessWidget {
@@ -15,6 +16,19 @@ class BarraTopoIpod extends StatelessWidget {
     super.key,
     required this.controller,
   });
+
+  String get _titulo {
+    switch (controller.estadoAtual) {
+      case TelaEstado.listaArtistas:
+        return 'Artistas';
+      case TelaEstado.listaAlbuns:
+        return 'Álbuns';
+      case TelaEstado.listaFaixas:
+        return 'Faixas';
+      default:
+        return '';
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -26,8 +40,8 @@ class BarraTopoIpod extends StatelessWidget {
 
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.symmetric(vertical: 2, horizontal: 6),
-      color: Colors.grey.shade400,
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+      color: const Color(0xFF161616),
       child: Row(
         children: [
           if (podeVoltar)
@@ -37,22 +51,25 @@ class BarraTopoIpod extends StatelessWidget {
                 controller.pressionarBotaoMenu();
               },
               child: const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+                padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 child: Icon(
                   Icons.arrow_back,
-                  size: 16,
-                  color: Colors.black87,
+                  size: 20,
+                  color: Colors.white70,
                 ),
               ),
             ),
-          const SizedBox(width: 4),
-          const Expanded(
+          const SizedBox(width: 6),
+          Expanded(
             child: Text(
-              "iPod",
-              style: TextStyle(
-                fontWeight: FontWeight.bold,
-                color: Colors.black87,
-                fontSize: 12,
+              _titulo,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(
+                color: Colors.white70,
+                fontSize: 13,
+                fontWeight: FontWeight.w700,
+                letterSpacing: 0.5,
               ),
             ),
           ),
@@ -64,15 +81,15 @@ class BarraTopoIpod extends StatelessWidget {
               },
               child: Padding(
                 padding: const EdgeInsets.symmetric(
-                  horizontal: 6,
+                  horizontal: 8,
                   vertical: 4,
                 ),
                 child: Icon(
                   controller.estaTocando
                       ? Icons.pause_rounded
                       : Icons.play_arrow_rounded,
-                  size: 16,
-                  color: Colors.black87,
+                  size: 20,
+                  color: Colors.white,
                 ),
               ),
             ),
@@ -83,11 +100,11 @@ class BarraTopoIpod extends StatelessWidget {
                 controller.pressionarBotaoMenuLongo();
               },
               child: const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+                padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 child: Icon(
                   Icons.album_rounded,
-                  size: 16,
-                  color: Colors.black87,
+                  size: 20,
+                  color: Colors.white,
                 ),
               ),
             ),

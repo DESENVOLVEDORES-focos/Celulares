@@ -1,5 +1,11 @@
 import 'package:flutter/material.dart';
 
+// ==========================================================
+// ORGANIZAÇÃO DO CONTEÚDO — sem carcaça de iPod:
+// nada de moldura cinza, borda preta ou margem de
+// "visorzinho". O conteúdo ocupa a tela toda.
+// ==========================================================
+
 class DesenhoVisor extends StatelessWidget {
   final Widget conteudoInterno;
   final Widget? barraTopo;
@@ -14,26 +20,16 @@ class DesenhoVisor extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return SizedBox(
       width: double.infinity,
       height: double.infinity,
-      margin: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: const Color(0xFFE6E6E6), // Cinza LCD clássico do iPod
-        border: Border.all(color: Colors.black, width: 3),
-        borderRadius: BorderRadius.circular(12),
-      ),
       child: estaTocando
-          ? Center(
-              child: conteudoInterno, // 🎯 Centralização absoluta preservada
-            )
+          ? Center(child: conteudoInterno)
           : Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 if (barraTopo != null) barraTopo!,
-                Expanded(
-                  child: conteudoInterno,
-                ),
+                Expanded(child: conteudoInterno),
               ],
             ),
     );
