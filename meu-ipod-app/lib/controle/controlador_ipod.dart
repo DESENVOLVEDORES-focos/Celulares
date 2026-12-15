@@ -261,6 +261,11 @@ class ControladorIpod extends ChangeNotifier {
       return faixasFiltradas.length;
     }
 
+    if (estadoAtual == TelaEstado.tocandoPlayer) {
+      // Tocando: a tela continua mostrando as músicas.
+      return faixasFiltradas.length;
+    }
+
     return 0;
   }
 
@@ -800,6 +805,15 @@ class ControladorIpod extends ChangeNotifier {
     }
 
     _nav.indexSelecionado = indice;
+
+    // Tocando: a tela continua mostrando as músicas —
+    // volta pro estado de lista só pra entrar no fluxo
+    // normal de troca de faixa (o final volta a ser
+    // tocandoPlayer, a interface não muda de nível).
+    if (estadoAtual == TelaEstado.tocandoPlayer) {
+      _nav.estadoAtual = TelaEstado.listaFaixas;
+    }
+
     practionarBotaoCentral();
   }
 
