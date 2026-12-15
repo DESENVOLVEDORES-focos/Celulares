@@ -35,6 +35,15 @@ class GerentePlayer {
     }
   }
 
+  // ==========================================================
+  // VOLUME DIRETO (slider do player — substitui o giro da roda)
+  // ==========================================================
+
+  void definirVolume(double nivel) {
+    volume = nivel.clamp(0.0, 1.0).toDouble();
+    player.setVolume(volume * 100);
+  }
+
   void avancarSegundos(int segundos) {
     if (duracaoTotal.inMilliseconds > 0) {
       final novaPosicao =

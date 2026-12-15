@@ -265,12 +265,14 @@ class ControladorIpod extends ChangeNotifier {
   }
 
   // ==========================================================
-  // NAVEGAÇÃO / VOLUME
+  // NAVEGAÇÃO PELA RODA
+  // (na tela do player o giro avança/retrocede a música;
+  //  o volume agora é o slider do próprio player)
   // ==========================================================
 
-  void moverParaBaixoOuAumentarVolume() {
+  void girarRodaHorario() {
     if (estadoAtual == TelaEstado.tocandoPlayer) {
-      _play.aumentarVolume();
+      _play.avancarSegundos(5);
     } else if (estadoAtual == TelaEstado.listaAlbuns) {
       _sincronizarIndiceAtual();
 
@@ -294,9 +296,9 @@ class ControladorIpod extends ChangeNotifier {
     notifyListeners();
   }
 
-  void moverParaCimaOuDiminuirVolume() {
+  void girarRodaAntiHorario() {
     if (estadoAtual == TelaEstado.tocandoPlayer) {
-      _play.diminuirVolume();
+      _play.voltarSegundos(5);
     } else if (estadoAtual == TelaEstado.listaAlbuns) {
       _sincronizarIndiceAtual();
 
@@ -763,6 +765,28 @@ class ControladorIpod extends ChangeNotifier {
           TelaEstado.tocandoPlayer;
     }
 
+    notifyListeners();
+  }
+
+  // ==========================================================
+  // SELEÇÃO DIRETA (toque nas capas/linhas do visor)
+  // ==========================================================
+
+  void selecionarItem(int indice) {
+    if (indice < 0 || indice >= quantityItensAtuais) {
+      return;
+    }
+
+    _nav.indexSelecionado = indice;
+    notifyListeners();
+  }
+
+  // ==========================================================
+  // VOLUME DIRETO (slider do player)
+  // ==========================================================
+
+  void definirVolume(double nivel) {
+    _play.definirVolume(nivel);
     notifyListeners();
   }
 
