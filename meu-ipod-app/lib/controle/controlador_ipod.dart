@@ -767,6 +767,63 @@ class ControladorIpod extends ChangeNotifier {
   }
 
   // ==========================================================
+  // INTERAÇÃO DIRETA (interface moderna: tocar na linha)
+  // ==========================================================
+
+  void tocarItem(int indice) {
+    if (indice < 0 || indice >= quantityItensAtuais) {
+      return;
+    }
+
+    _nav.indexSelecionado = indice;
+    practionarBotaoCentral();
+  }
+
+  // ==========================================================
+  // PLAYER COMPLETO: seek absoluto e faixa anterior
+  // ==========================================================
+
+  void posicionarEm(Duration alvo) {
+    _play.posicionar(alvo);
+  }
+
+  Future<void> tocarAnteriorDaFila() async {
+    final anterior = _shuf.obterMusicaAnterior();
+
+    if (anterior != null) {
+      final String rotaPronta =
+          _obterRotaMediaKit(anterior);
+
+      if (rotaPronta.isNotEmpty) {
+        final int geracaoAtual =
+            ++_geracaoReproducao;
+
+        musicaAtiva = anterior;
+
+        await _play.player.open(
+          Media(rotaPronta),
+          play: true,
+        );
+
+        if (geracaoAtual != _geracaoReproducao) {
+          return;
+        }
+      }
+    }
+
+    notifyListeners();
+  }
+
+  // ==========================================================
+  // TROCAR PASTA DE MÚSICAS
+  // ==========================================================
+
+  void trocarPasta() {
+    precisaEscolherPasta = true;
+    notifyListeners();
+  }
+
+  // ==========================================================
   // DISPOSE
   // ==========================================================
 

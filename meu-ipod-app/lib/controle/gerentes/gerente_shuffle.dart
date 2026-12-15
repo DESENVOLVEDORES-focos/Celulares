@@ -147,6 +147,30 @@ class GerenteShuffle {
   }
 
   // ==========================================================
+  // FAIXA ANTERIOR DA FILA
+  // ==========================================================
+
+  Musica? obterMusicaAnterior() {
+    if (filaReproducao.isEmpty) {
+      return null;
+    }
+
+    // No início da fila: reabre a primeira (reinicia).
+    if (indiceFilaAtual > 0) {
+      indiceFilaAtual--;
+    }
+
+    final Musica anterior = filaReproducao[indiceFilaAtual];
+
+    print(
+      "⏮️ Anterior do shuffle: "
+      "${anterior.artista} - ${anterior.titulo}",
+    );
+
+    return anterior;
+  }
+
+  // ==========================================================
   // LIMPAR SHUFFLE
   // ==========================================================
 

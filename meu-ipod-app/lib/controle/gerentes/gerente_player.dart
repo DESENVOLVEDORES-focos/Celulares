@@ -65,6 +65,14 @@ class GerentePlayer {
     player.playOrPause();
   }
 
+  // ==========================================================
+  // POSIÇÃO ABSOLUTA (barra de progresso do player moderno)
+  // ==========================================================
+
+  void posicionar(Duration destino) {
+    player.seek(destino);
+  }
+
   void fecharPlayer() {
     player.dispose();
   }
