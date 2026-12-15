@@ -29,16 +29,23 @@ class VisorAlbunsFliperama extends StatelessWidget {
       onVerticalDragUpdate: (d) {
         arrasto += d.delta.dy;
 
+        // Arrastou pra baixo = anterior; pra cima =
+        // próximo. Chegou no fim, volta ao começo
+        // (carrossel infinito).
+        final int qtd = itensMenu.length;
+
+        if (qtd == 0) return;
+
         if (arrasto > 55) {
           arrasto = 0;
-          if (index < itensMenu.length - 1) {
-            controller.selecionarItem(index + 1);
-          }
+          controller.selecionarItem(
+            (index - 1 + qtd) % qtd,
+          );
         } else if (arrasto < -55) {
           arrasto = 0;
-          if (index > 0) {
-            controller.selecionarItem(index - 1);
-          }
+          controller.selecionarItem(
+            (index + 1) % qtd,
+          );
         }
       },
       child: Stack(

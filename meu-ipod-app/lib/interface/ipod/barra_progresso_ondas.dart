@@ -67,8 +67,8 @@ class BarraProgressoOndas extends StatelessWidget {
           _posicionarNoToque(d.globalPosition, context),
       onTapUp: (d) => _posicionarNoToque(d.globalPosition, context),
       child: Container(
-        width: 250,
-        padding: const EdgeInsets.symmetric(vertical: 4),
+        width: double.infinity,
+        padding: const EdgeInsets.symmetric(vertical: 6),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [

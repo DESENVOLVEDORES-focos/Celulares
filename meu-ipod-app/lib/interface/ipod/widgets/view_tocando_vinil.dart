@@ -6,10 +6,11 @@ import 'package:meu_ipod_app/interface/ipod/widgets/capa_album.dart';
 import '../../../controle/controlador_ipod.dart';
 
 // ==========================================================
-// TELA "TOCANDO" — o vinil girando de antes, agora com
-// controles no toque: voltar, anterior/play/próxima,
-// shuffle e o VOLUME NOVO (slider — o giro da roda não
-// faz mais volume).
+// TELA "TOCANDO" — feita pro DEDO:
+// botões de faixa GIGANTES (anterior/play/próxima),
+// volume VERTICAL no lado direito, e a barra da música
+// embaixo, larga e arrastável (vai direto pro momento
+// que você quiser).
 // ==========================================================
 
 class ViewTocandoVinil extends StatelessWidget {
@@ -62,14 +63,14 @@ class ViewTocandoVinil extends StatelessWidget {
             ),
           ),
 
-          // VOLTAR (antes era o botão MENU da roda)
+          // VOLTAR (dedo consegue apertar)
           Positioned(
             top: 4,
             left: 4,
             child: IconButton(
               constraints: const BoxConstraints(
-                minWidth: 32,
-                minHeight: 32,
+                minWidth: 44,
+                minHeight: 44,
               ),
               padding: EdgeInsets.zero,
               onPressed: () {
@@ -79,15 +80,63 @@ class ViewTocandoVinil extends StatelessWidget {
               icon: const Icon(
                 Icons.arrow_back,
                 color: Colors.white54,
-                size: 20,
+                size: 26,
               ),
               tooltip: 'Voltar',
             ),
           ),
 
-          // Camada do Layout Principal
+          // VOLUME VERTICAL NO LADO DIREITO
+          Positioned(
+            right: 2,
+            top: 84,
+            bottom: 150,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const Icon(
+                  Icons.volume_up_rounded,
+                  size: 16,
+                  color: Colors.white38,
+                ),
+                Expanded(
+                  child: Center(
+                    child: RotatedBox(
+                      // Slider deitado vira na vertical:
+                      // embaixo = menos, em cima = mais.
+                      quarterTurns: 3,
+                      child: SizedBox(
+                        width: 130,
+                        height: 44,
+                        child: Slider(
+                          value: controller.volume
+                              .clamp(0.0, 1.0)
+                              .toDouble(),
+                          onChanged: controller.definirVolume,
+                          activeColor: const Color(0xFF2196F3),
+                          inactiveColor: Colors.white24,
+                          min: 0.0,
+                          max: 1.0,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                const Icon(
+                  Icons.volume_down_rounded,
+                  size: 16,
+                  color: Colors.white38,
+                ),
+              ],
+            ),
+          ),
+
+          // Layout principal
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            padding: const EdgeInsets.symmetric(
+              horizontal: 16,
+              vertical: 8,
+            ),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               crossAxisAlignment: CrossAxisAlignment.center,
@@ -95,7 +144,7 @@ class ViewTocandoVinil extends StatelessWidget {
                 // 1. Metadados da Música
                 Column(
                   children: [
-                    const SizedBox(height: 14),
+                    const SizedBox(height: 16),
                     Text(
                       musica.titulo,
                       style: const TextStyle(
@@ -116,7 +165,6 @@ class ViewTocandoVinil extends StatelessWidget {
                     ),
                     const SizedBox(height: 5),
 
-                    // Caixinha de destaque do artista
                     Container(
                       padding: const EdgeInsets.symmetric(
                         horizontal: 10,
@@ -153,7 +201,7 @@ class ViewTocandoVinil extends StatelessWidget {
                   ],
                 ),
 
-                // 2. O VINIL COM ARO CROMADO DE LUXO
+                // 2. O VINIL GIRANDO
                 Container(
                   padding: const EdgeInsets.all(3.0),
                   decoration: BoxDecoration(
@@ -190,7 +238,7 @@ class ViewTocandoVinil extends StatelessWidget {
                         child: ClipOval(
                           child: CapaAlbum(
                             caminhoCapa: musica.caminhoCapa,
-                            tamanho: 130,
+                            tamanho: 126,
                           ),
                         ),
                       ),
@@ -198,17 +246,17 @@ class ViewTocandoVinil extends StatelessWidget {
                   ),
                 ),
 
-                // 3. CONTROLES + VOLUME NOVO + PROGRESSO
+                // 3. BOTÕES GIGANTES + BARRA DA MÚSICA
                 Column(
                   children: [
-                    // Controles de faixa no toque (antes: botãozinhos)
+                    // Faixa: tamanho de DEDO
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         IconButton(
                           constraints: const BoxConstraints(
-                            minWidth: 34,
-                            minHeight: 34,
+                            minWidth: 56,
+                            minHeight: 56,
                           ),
                           padding: EdgeInsets.zero,
                           onPressed: () {
@@ -218,35 +266,41 @@ class ViewTocandoVinil extends StatelessWidget {
                           icon: const Icon(
                             Icons.skip_previous_rounded,
                             color: Colors.white70,
-                            size: 26,
+                            size: 44,
                           ),
                           tooltip: 'Anterior',
                         ),
-                        const SizedBox(width: 12),
-                        IconButton(
-                          constraints: const BoxConstraints(
-                            minWidth: 40,
-                            minHeight: 40,
+                        const SizedBox(width: 14),
+                        Container(
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: Colors.white.withOpacity(0.06),
                           ),
-                          padding: EdgeInsets.zero,
-                          onPressed: () {
-                            HapticFeedback.mediumImpact();
-                            controller.alternarPlayPause();
-                          },
-                          icon: Icon(
-                            controller.estaTocando
-                                ? Icons.pause_rounded
-                                : Icons.play_arrow_rounded,
-                            color: Colors.white,
-                            size: 34,
+                          child: IconButton(
+                            constraints: const BoxConstraints(
+                              minWidth: 68,
+                              minHeight: 68,
+                            ),
+                            padding: EdgeInsets.zero,
+                            onPressed: () {
+                              HapticFeedback.mediumImpact();
+                              controller.alternarPlayPause();
+                            },
+                            icon: Icon(
+                              controller.estaTocando
+                                  ? Icons.pause_rounded
+                                  : Icons.play_arrow_rounded,
+                              color: Colors.white,
+                              size: 54,
+                            ),
+                            tooltip: 'Tocar/pausar',
                           ),
-                          tooltip: 'Tocar/pausar',
                         ),
-                        const SizedBox(width: 12),
+                        const SizedBox(width: 14),
                         IconButton(
                           constraints: const BoxConstraints(
-                            minWidth: 34,
-                            minHeight: 34,
+                            minWidth: 56,
+                            minHeight: 56,
                           ),
                           padding: EdgeInsets.zero,
                           onPressed: () {
@@ -256,15 +310,15 @@ class ViewTocandoVinil extends StatelessWidget {
                           icon: const Icon(
                             Icons.skip_next_rounded,
                             color: Colors.white70,
-                            size: 26,
+                            size: 44,
                           ),
                           tooltip: 'Próxima',
                         ),
-                        const SizedBox(width: 16),
+                        const SizedBox(width: 18),
                         IconButton(
                           constraints: const BoxConstraints(
-                            minWidth: 34,
-                            minHeight: 34,
+                            minWidth: 44,
+                            minHeight: 44,
                           ),
                           padding: EdgeInsets.zero,
                           onPressed: () {
@@ -277,8 +331,9 @@ class ViewTocandoVinil extends StatelessWidget {
                           },
                           icon: Icon(
                             Icons.shuffle_rounded,
-                            size: 20,
-                            color: controller.modoShuffle != 'Desativado'
+                            size: 26,
+                            color: controller.modoShuffle !=
+                                    'Desativado'
                                 ? const Color(0xFF2196F3)
                                 : Colors.white38,
                           ),
@@ -287,38 +342,9 @@ class ViewTocandoVinil extends StatelessWidget {
                       ],
                     ),
 
-                    // VOLUME NOVO — slider no lugar do giro da roda
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        const Icon(
-                          Icons.volume_down_rounded,
-                          color: Colors.white24,
-                          size: 14,
-                        ),
-                        SizedBox(
-                          width: 150,
-                          height: 26,
-                          child: Slider(
-                            value: controller.volume
-                                .clamp(0.0, 1.0)
-                                .toDouble(),
-                            onChanged: controller.definirVolume,
-                            activeColor: const Color(0xFF2196F3),
-                            inactiveColor: Colors.white24,
-                            min: 0.0,
-                            max: 1.0,
-                          ),
-                        ),
-                        const Icon(
-                          Icons.volume_up_rounded,
-                          color: Colors.white24,
-                          size: 14,
-                        ),
-                      ],
-                    ),
+                    const SizedBox(height: 4),
 
-                    // BARRA DE PROGRESSO COM ONDAS (arrastável)
+                    // Barra da música: LARGA e arrastável
                     Padding(
                       padding: const EdgeInsets.only(bottom: 2),
                       child: BarraProgressoOndas(

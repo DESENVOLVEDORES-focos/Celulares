@@ -410,20 +410,20 @@ class _VisorArtistasAuroraState
       onHorizontalDragUpdate: (d) {
         arrasto += d.delta.dx;
 
+        // Arrastou pra direita = anterior; pra
+        // esquerda = próximo. Chegou no fim, volta
+        // ao começo (carrossel infinito).
         if (arrasto > 55) {
           arrasto = 0;
-          if (widget.index < quantidadeItens - 1) {
-            widget.controller.selecionarItem(
-              widget.index + 1,
-            );
-          }
+          widget.controller.selecionarItem(
+            (widget.index - 1 + quantidadeItens) %
+                quantidadeItens,
+          );
         } else if (arrasto < -55) {
           arrasto = 0;
-          if (widget.index > 0) {
-            widget.controller.selecionarItem(
-              widget.index - 1,
-            );
-          }
+          widget.controller.selecionarItem(
+            (widget.index + 1) % quantidadeItens,
+          );
         }
       },
       child: Stack(
