@@ -64,8 +64,10 @@ class _CarrosselCapasState extends State<CarrosselCapas>
   double _posicaoArrasto = 0;
   double _arrastoAcumulado = 0;
 
+  // Quadrado: a maioria das capas gravadas dentro do
+  // MP3 é quadrada, então a altura acompanha a largura.
   static const double _larguraCartao = 220;
-  static const double _alturaCartao = 272;
+  static const double _alturaCartao = _larguraCartao;
   static const double _sensibilidade = 150;
 
   // ===== ESPAÇAMENTO HORIZONTAL DAS CAPAS =====

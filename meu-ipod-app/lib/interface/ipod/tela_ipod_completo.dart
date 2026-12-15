@@ -294,6 +294,21 @@ class _TelaIpodCompletoState extends State<TelaIpodCompleto> {
                   ),
                 ),
 
+              // ---------- FECHA O VOLUME AO TOCAR FORA ----------
+              // Fica ABAIXO da barra: a barra e o painel de
+              // volume continuam clicáveis; só o que está
+              // fora deles fecha o painel.
+              if (_volumeAberto)
+                Positioned.fill(
+                  child: GestureDetector(
+                    onTap: () => setState(
+                      () => _volumeAberto = false,
+                    ),
+                    behavior: HitTestBehavior.opaque,
+                    child: const SizedBox.expand(),
+                  ),
+                ),
+
               // ---------- BARRA DE VIDRO ----------
               Positioned(
                 left: 16,
@@ -319,19 +334,6 @@ class _TelaIpodCompletoState extends State<TelaIpodCompleto> {
                   ),
                 ),
               ),
-
-              // ---------- FECHA O VOLUME AO TOCAR FORA ----------
-              if (_volumeAberto)
-                Positioned.fill(
-                  child: GestureDetector(
-                    onTap: () => setState(
-                      () => _volumeAberto = false,
-                    ),
-                    behavior:
-                        HitTestBehavior.translucent,
-                    child: const SizedBox.expand(),
-                  ),
-                ),
             ],
           ),
         ),

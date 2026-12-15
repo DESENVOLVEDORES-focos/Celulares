@@ -270,7 +270,7 @@ class BarraReproducao extends StatelessWidget {
       },
       behavior: HitTestBehavior.opaque,
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 6),
+        padding: const EdgeInsets.symmetric(vertical: 4),
         child: Row(
           children: [
             if (musica != null) ...[
@@ -307,7 +307,7 @@ class BarraReproducao extends StatelessWidget {
                         fontWeight: FontWeight.w500,
                       ),
                     ),
-                    const SizedBox(height: 5),
+                    const SizedBox(height: 3),
 
                     // Progresso fino (arrastável).
                     GestureDetector(

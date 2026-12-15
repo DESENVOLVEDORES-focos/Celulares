@@ -42,6 +42,9 @@ class CorAmbiente {
       final data = await frame.image.toByteData(
         format: ui.ImageByteFormat.rawRgba,
       );
+      // Libera a imagem decodificada (evita vazamento e
+      // problema de textura no fim do app).
+      frame.image.dispose();
 
       if (data == null) {
         _cache[caminho] = const Color(0xFF6E5A44);
