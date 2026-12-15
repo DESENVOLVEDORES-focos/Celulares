@@ -10,7 +10,7 @@ REM ==========================================================
 if "%Puxou%"=="1" goto DEPOIS
 set "Puxou=1"
 echo Atualizando codigo (git pull)...
-git pull --ff-only & call "%~f0" & exit /b
+git -c gc.auto=0 pull --ff-only & call "%~f0" & exit /b
 
 :DEPOIS
 set "Puxou="
