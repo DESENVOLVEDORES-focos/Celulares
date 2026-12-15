@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 
 import '../servicos/permissao_armazenamento.dart';
@@ -83,9 +84,70 @@ class _EscolherPastaState extends State<EscolherPasta> {
   bool _semPermissao = false;
   String? _erro;
 
+  // No Windows usamos o dialogo nativo do Explorador
+  // (mostra Este Computador, drives e pen drives).
+  bool _nativo = Platform.isWindows;
+  bool _abrindo = false;
+
   @override
   void initState() {
     super.initState();
+
+    if (_nativo) {
+      _abrirDialogoNativo();
+    } else {
+      _preparar();
+    }
+  }
+
+  // --------------------------------------------------------
+  // WINDOWS: dialogo nativo "Escolher pasta"
+  // --------------------------------------------------------
+  Future<void> _abrirDialogoNativo() async {
+    if (_abrindo || _salvando) return;
+    _abrindo = true;
+
+    String? pasta;
+
+    try {
+      final Uri? uri = await FilePicker.pickDirectory(
+        dialogTitle: 'Escolher pasta com as músicas',
+      );
+
+      if (uri != null) pasta = uri.toFilePath();
+    } catch (erro) {
+      print('⚠️ [Escolher] Seletor nativo falhou: $erro');
+      pasta = null;
+    }
+
+    if (!mounted) return;
+    setState(() => _abrindo = false);
+
+    // Usuario cancelou: fica na tela com o botao.
+    if (pasta == null || pasta.isEmpty) return;
+
+    setState(() => _salvando = true);
+
+    final bool ok = await widget.onEscolher(pasta);
+
+    if (!mounted) return;
+
+    // Sem MP3s: o controlador ja mostrou o aviso;
+    // liberamos o botao pra escolher outra pasta.
+    if (!ok) {
+      setState(() => _salvando = false);
+    }
+  }
+
+  // Entra no navegador de pastas embutido no app.
+  void _usarNavegadorInterno() {
+    setState(() {
+      _nativo = false;
+      _carregando = true;
+      _erro = null;
+      _semPermissao = false;
+    });
+
     _preparar();
   }
 
@@ -345,6 +407,74 @@ class _EscolherPastaState extends State<EscolherPasta> {
   }
 
   Widget _corpo() {
+    // -------------------------------------------------------
+    // WINDOWS: seletor nativo do Explorador
+    // -------------------------------------------------------
+    if (_nativo) {
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(
+                Icons.folder_open,
+                color: Color(0xFFFFC94D),
+                size: 64,
+              ),
+              const SizedBox(height: 16),
+              const Text(
+                'Escolha a pasta onde estão\n'
+                'as suas músicas.\n'
+                '(PC, pen drive, qualquer lugar)',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: Colors.white70,
+                  fontSize: 15,
+                ),
+              ),
+              const SizedBox(height: 20),
+              SizedBox(
+                width: 260,
+                height: 52,
+                child: ElevatedButton.icon(
+                  onPressed: (_abrindo || _salvando)
+                      ? null
+                      : _abrirDialogoNativo,
+                  icon: (_abrindo || _salvando)
+                      ? const SizedBox(
+                          width: 18,
+                          height: 18,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: Colors.white,
+                          ),
+                        )
+                      : const Icon(Icons.folder),
+                  label: Text(
+                    _salvando
+                        ? 'Procurando MP3s...'
+                        : (_abrindo
+                            ? 'Abrindo...'
+                            : 'Escolher pasta'),
+                  ),
+                ),
+              ),
+              TextButton(
+                onPressed: (_abrindo || _salvando)
+                    ? null
+                    : _usarNavegadorInterno,
+                child: const Text(
+                  'Navegar manualmente aqui no app',
+                  style: TextStyle(color: Colors.white54),
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+
     // -------------------------------------------------------
     // Sem permissão
     // -------------------------------------------------------
