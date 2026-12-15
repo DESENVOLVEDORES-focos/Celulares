@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/material.dart';
@@ -30,6 +32,36 @@ class TelaIpodCompleto extends StatefulWidget {
 class _TelaIpodCompletoState extends State<TelaIpodCompleto> {
   bool _volumeAberto = false;
   String _corSolicitada = '';
+
+  // Fecha a barra de volume sozinha depois de parar de
+  // usá-la. Ajuste aqui o tempo (em segundos).
+  static const int _segundosEsconderVolume = 7;
+  Timer? _timerVolume;
+
+  void _agendarEsconderVolume() {
+    _timerVolume?.cancel();
+    _timerVolume = Timer(
+      Duration(seconds: _segundosEsconderVolume),
+      () {
+        if (mounted) {
+          setState(() => _volumeAberto = false);
+        }
+      },
+    );
+  }
+
+  void _fecharVolumeAgora() {
+    _timerVolume?.cancel();
+    if (_volumeAberto) {
+      setState(() => _volumeAberto = false);
+    }
+  }
+
+  @override
+  void dispose() {
+    _timerVolume?.cancel();
+    super.dispose();
+  }
 
   // -------------------------------------------------------
   // NÍVEL ATUAL (conteúdo do carrossel)
@@ -107,7 +139,7 @@ class _TelaIpodCompletoState extends State<TelaIpodCompleto> {
   // VOLTAR (artistas → álbuns → músicas)
   // -------------------------------------------------------
   void _voltar(ControladorIpod c) {
-    setState(() => _volumeAberto = false);
+    _fecharVolumeAgora();
 
     if (c.estadoAtual == TelaEstado.tocandoPlayer) {
       // Tocando: a tela já está nas músicas — volta
@@ -141,11 +173,17 @@ class _TelaIpodCompletoState extends State<TelaIpodCompleto> {
   // -------------------------------------------------------
   void _cliqueVolume(ControladorIpod c) {
     if (c.audioMudo) {
+      // Reativa e mostra a barra de novo.
       c.desmutarAudio();
+      setState(() => _volumeAberto = true);
+      _agendarEsconderVolume();
     } else if (!_volumeAberto) {
       setState(() => _volumeAberto = true);
+      _agendarEsconderVolume();
     } else {
+      // Mutar é interação: reinicia o relógio.
       c.mutarAudio();
+      _agendarEsconderVolume();
     }
   }
 
@@ -317,9 +355,7 @@ class _TelaIpodCompletoState extends State<TelaIpodCompleto> {
               if (_volumeAberto)
                 Positioned.fill(
                   child: GestureDetector(
-                    onTap: () => setState(
-                      () => _volumeAberto = false,
-                    ),
+                    onTap: _fecharVolumeAgora,
                     behavior: HitTestBehavior.opaque,
                     child: const SizedBox.expand(),
                   ),
@@ -335,6 +371,7 @@ class _TelaIpodCompletoState extends State<TelaIpodCompleto> {
                   child: PainelVolume(
                     controller: c,
                     audioMudo: c.audioMudo,
+                    aoInteragir: _agendarEsconderVolume,
                   ),
                 ),
 
