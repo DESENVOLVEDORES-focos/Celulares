@@ -358,8 +358,9 @@ class _BarraProgressoState extends State<BarraProgresso> {
         '${s.toString().padLeft(2, '0')}';
   }
 
-  double get _durMs =>
-      widget.controller.durationTotal.inMilliseconds;
+  double get _durMs => widget.controller.durationTotal
+      .inMilliseconds
+      .toDouble();
 
   // Fração REAL da reprodução — fonte: o player.
   // Zera sozinha ao trocar de música e avança sozinha
@@ -378,7 +379,7 @@ class _BarraProgressoState extends State<BarraProgresso> {
     final RenderBox? box = _chaveTrilho.currentContext
         ?.findRenderObject() as RenderBox?;
     if (box == null || !box.hasSize || box.size.width <= 0) {
-      return -1;
+      return -1.0;
     }
     return (box.globalToLocal(global).dx / box.size.width)
         .clamp(0.0, 1.0)
