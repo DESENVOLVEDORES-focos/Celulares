@@ -13,9 +13,13 @@ import 'capa_album.dart';
 // ==========================================================
 
 class BarraReproducao extends StatelessWidget {
+  // Azul = áudio ligado; cinza = mutado.
+  static const Color _azulAudio = Color(0xFF4C8DFF);
+
   final ControladorIpod controller;
   final bool volumeAberto;
-  final VoidCallback aoAlternarVolume;
+  final bool audioMudo;
+  final VoidCallback aoClicarVolume;
 
   // Toca no mini-player: centraliza a música que está
   // tocando no carrossel (quando estiver vendo as músicas).
@@ -25,7 +29,8 @@ class BarraReproducao extends StatelessWidget {
     super.key,
     required this.controller,
     required this.volumeAberto,
-    required this.aoAlternarVolume,
+    required this.audioMudo,
+    required this.aoClicarVolume,
     this.aoCentralizarMusica,
   });
 
@@ -96,7 +101,9 @@ class BarraReproducao extends StatelessWidget {
                               .clamp(0.0, 1.0)
                               .toDouble(),
                           onChanged: controller.definirVolume,
-                          activeColor: Colors.white,
+                          activeColor: audioMudo
+                              ? Colors.white38
+                              : _azulAudio,
                           inactiveColor: Colors.white30,
                           min: 0.0,
                           max: 1.0,
@@ -231,16 +238,16 @@ class BarraReproducao extends StatelessWidget {
                     padding: EdgeInsets.zero,
                     onPressed: () {
                       HapticFeedback.lightImpact();
-                      aoAlternarVolume();
+                      aoClicarVolume();
                     },
                     icon: Icon(
-                      volumeAberto
-                          ? Icons.volume_up_rounded
-                          : Icons.volume_off_rounded,
+                      audioMudo
+                          ? Icons.volume_off_rounded
+                          : Icons.volume_up_rounded,
                       size: 22,
-                      color: volumeAberto
-                          ? const Color(0xFF7DDCFF)
-                          : Colors.white70,
+                      color: audioMudo
+                          ? Colors.white38
+                          : _azulAudio,
                     ),
                     tooltip: 'Volume',
                   ),

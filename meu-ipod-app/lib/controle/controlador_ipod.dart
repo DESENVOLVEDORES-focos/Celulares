@@ -787,11 +787,38 @@ class ControladorIpod extends ChangeNotifier {
   }
 
   // ==========================================================
-  // VOLUME DIRETO (slider do player)
+  // VOLUME DIRETO (slider do player) + MUDO
   // ==========================================================
+
+  // Áudio ligado por padrão. Quando muta, guarda o volume
+  // anterior pra restaurar quando reativar.
+  bool _audioMudo = false;
+  double _volumeSalvo = 0.7;
+
+  bool get audioMudo => _audioMudo;
+
+  // Silencia o player de verdade (volume → 0) preservando
+  // o nível anterior.
+  void mutarAudio() {
+    if (_audioMudo) return;
+    _volumeSalvo = _play.volume;
+    _play.definirVolume(0.0);
+    _audioMudo = true;
+    notifyListeners();
+  }
+
+  // Reativa e devolve o volume salvo ao player.
+  void desmutarAudio() {
+    if (!_audioMudo) return;
+    _play.definirVolume(_volumeSalvo);
+    _audioMudo = false;
+    notifyListeners();
+  }
 
   void definirVolume(double nivel) {
     _play.definirVolume(nivel);
+    // Ajuste manual no slider = áudio ativo de novo.
+    _audioMudo = false;
     notifyListeners();
   }
 

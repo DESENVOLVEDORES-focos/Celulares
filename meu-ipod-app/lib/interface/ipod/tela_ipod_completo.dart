@@ -133,6 +133,22 @@ class _TelaIpodCompletoState extends State<TelaIpodCompleto> {
     c.selecionarItem(indice);
   }
 
+  // -------------------------------------------------------
+  // BOTÃO DE VOLUME (uma tecla, três funções):
+  // 1) ligado + barra fechada → abre a barra;
+  // 2) ligado + barra aberta → silencia (guarda o volume);
+  // 3) mutado → reativa e restaura o volume anterior.
+  // -------------------------------------------------------
+  void _cliqueVolume(ControladorIpod c) {
+    if (c.audioMudo) {
+      c.desmutarAudio();
+    } else if (!_volumeAberto) {
+      setState(() => _volumeAberto = true);
+    } else {
+      c.mutarAudio();
+    }
+  }
+
   void _centralizarMusicaTocando(ControladorIpod c) {
     final musica = c.musicaAtiva;
     if (musica == null) return;
@@ -322,12 +338,9 @@ class _TelaIpodCompletoState extends State<TelaIpodCompleto> {
                     child: BarraReproducao(
                       controller: c,
                       volumeAberto: _volumeAberto,
-                      aoAlternarVolume: () {
-                        HapticFeedback.lightImpact();
-                        setState(() {
-                          _volumeAberto = !_volumeAberto;
-                        });
-                      },
+                      audioMudo: c.audioMudo,
+                      aoClicarVolume: () =>
+                          _cliqueVolume(c),
                       aoCentralizarMusica: () =>
                           _centralizarMusicaTocando(c),
                     ),
