@@ -4,6 +4,7 @@ import 'package:media_kit/media_kit.dart';
 import 'package:provider/provider.dart';
 import 'package:meu_ipod_app/controle/controlador_ipod.dart';
 import 'package:meu_ipod_app/interface/ipod/tela_ipod_completo.dart';
+import 'package:meu_ipod_app/servicos/config_app.dart';
 
 void main() async {
   // Garante a inicialização correta dos bindings do Flutter e do MediaKit
@@ -16,8 +17,12 @@ void main() async {
   ]);
 
   runApp(
-    ChangeNotifierProvider(
-      create: (_) => ControladorIpod(),
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => ControladorIpod()),
+        // Configurações do app (modo de animação etc.).
+        ChangeNotifierProvider.value(value: ConfigApp.instancia),
+      ],
       child: const AppLifecycleManager( // 🛡️ Envolvido em um gerenciador de ciclo de vida
         child: MaterialApp(
           debugShowCheckedModeBanner: false,

@@ -396,48 +396,91 @@ class ControladorIpod extends ChangeNotifier {
   }
 
   // ==========================================================
-  // SHUFFLE GERAL
+  // SHUFFLE DO ÁLBUM ATUAL (clique normal no botão)
   // ==========================================================
 
-  void ativarsuffleGeral() async {
-    await _dados.atualizarBanco();
-
-    if (todasAsMusicas.isEmpty) return;
-
-    if (_shuf.modoShuffle == "Geral") {
-      _shuf.modoShuffle = "Desativado";
-
-      _shuf.filaReproducao = List.from(
-        faixasFiltradas.isNotEmpty
-            ? faixasFiltradas
-            : todasAsMusicas,
-      );
-
-      _shuf.indiceFilaAtual =
-          _shuf.filaReproducao.indexWhere(
-        (m) => m.id == (musicaAtiva?.id ?? ""),
-      );
-
-      if (_shuf.indiceFilaAtual == -1) {
-        _shuf.indiceFilaAtual = 0;
-      }
-
-      print("🛑 Shuffle Geral Desativado.");
-    } else {
-      final listaEquilibrada =
-          _dados.misturarBibliotecaDeFormaEquilibrada();
-
-      _shuf.configurarShuffleGeral(
-        musicaAtiva,
-        listaEquilibrada,
-      );
-
-      print(
-        "🔀 Smart Shuffle Geral Ativado via Round-Robin.",
-      );
+  Future<String> ativarShuffleAlbum() async {
+    if (todasAsMusicas.isEmpty) {
+      return "Biblioteca vazia";
     }
 
+    await _dados.atualizarBanco();
+
+    // Clique de novo no mesmo modo = desliga.
+    if (_shuf.modoShuffle == "Album") {
+      _restaurarFilaAlbum();
+      print("🛑 Shuffle do álbum desativado.");
+      notifyListeners();
+      return "Modo aleatório desativado";
+    }
+
+    // Faixas do álbum aberto/selecionado (senão, o álbum
+    // da música que está tocando).
+    List<Musica> album = List<Musica>.from(faixasFiltradas);
+
+    if (album.isEmpty && musicaAtiva != null) {
+      album = todasAsMusicas
+          .where((m) => m.album == musicaAtiva!.album)
+          .toList();
+    }
+
+    if (album.isEmpty) {
+      return "Abra um álbum primeiro";
+    }
+
+    _shuf.configurarShuffleAlbum(album, musicaAtiva);
+
     notifyListeners();
+    return "Modo aleatório ativado neste álbum";
+  }
+
+  // ==========================================================
+  // SHUFFLE GERAL / BIBLIOTECA INTEIRA (clique prolongado)
+  // ==========================================================
+
+  Future<String> ativarsuffleGeral() async {
+    if (todasAsMusicas.isEmpty) {
+      return "Biblioteca vazia";
+    }
+
+    await _dados.atualizarBanco();
+
+    if (_shuf.modoShuffle == "Geral") {
+      _restaurarFilaAlbum();
+      print("🛑 Shuffle Geral Desativado.");
+      notifyListeners();
+      return "Modo aleatório desativado";
+    }
+
+    final listaEquilibrada =
+        _dados.misturarBibliotecaDeFormaEquilibrada();
+
+    _shuf.configurarShuffleGeral(
+      musicaAtiva,
+      listaEquilibrada,
+    );
+
+    notifyListeners();
+    return "Modo aleatório ativado para toda a biblioteca";
+  }
+
+  // Volta a fila pra ordem normal do álbum aberto.
+  void _restaurarFilaAlbum() {
+    _shuf.modoShuffle = "Desativado";
+
+    _shuf.filaReproducao = List.from(
+      faixasFiltradas.isNotEmpty
+          ? faixasFiltradas
+          : todasAsMusicas,
+    );
+
+    _shuf.indiceFilaAtual = _shuf.filaReproducao.indexWhere(
+      (m) => m.id == (musicaAtiva?.id ?? ""),
+    );
+
+    if (_shuf.indiceFilaAtual == -1) {
+      _shuf.indiceFilaAtual = 0;
+    }
   }
 
   // ==========================================================

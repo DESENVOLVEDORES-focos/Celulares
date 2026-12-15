@@ -1,10 +1,9 @@
-import 'dart:ui' show ImageFilter;
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'package:meu_ipod_app/controle/controlador_ipod.dart';
 import 'capa_album.dart';
+import 'vidro.dart';
 
 // ==========================================================
 // BARRA DE VIDRO FLUTUANTE (igual a referência):
@@ -38,23 +37,17 @@ class PainelVolume extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(24),
-      child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 22, sigmaY: 22),
-        child: Container(
-          padding: const EdgeInsets.symmetric(
-            horizontal: 14,
-            vertical: 8,
-          ),
-          decoration: BoxDecoration(
-            color: Colors.white.withOpacity(0.16),
-            borderRadius: BorderRadius.circular(24),
-            border: Border.all(
-              color: Colors.white.withOpacity(0.22),
-            ),
-          ),
-          child: Row(
+    return Vidro(
+      raio: 24,
+      sigma: 22,
+      cor: Colors.white.withOpacity(0.16),
+      borda: Colors.white.withOpacity(0.22),
+      child: Container(
+        padding: const EdgeInsets.symmetric(
+          horizontal: 14,
+          vertical: 8,
+        ),
+        child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
               const Icon(
@@ -89,7 +82,6 @@ class PainelVolume extends StatelessWidget {
             ],
           ),
         ),
-      ),
     );
   }
 }
@@ -102,6 +94,10 @@ class BarraReproducao extends StatelessWidget {
   final bool audioMudo;
   final VoidCallback aoClicarVolume;
 
+  // Shuffle: toque = álbum atual, segure = biblioteca.
+  final VoidCallback aoShuffleAlbum;
+  final VoidCallback aoShuffleGlobal;
+
   // Toca no mini-player: centraliza a música que está
   // tocando no carrossel (quando estiver vendo as músicas).
   final VoidCallback? aoCentralizarMusica;
@@ -111,34 +107,32 @@ class BarraReproducao extends StatelessWidget {
     required this.controller,
     required this.audioMudo,
     required this.aoClicarVolume,
+    required this.aoShuffleAlbum,
+    required this.aoShuffleGlobal,
     this.aoCentralizarMusica,
   });
 
   @override
   Widget build(BuildContext context) {
     final bool tocando = controller.estaTocando;
-    final bool shuffleAtivo =
-        controller.modoShuffle != 'Desativado';
+    final String modoShuffle = controller.modoShuffle;
+    final bool shufGlobal = modoShuffle == 'Geral';
+    final bool shufAlbum =
+        modoShuffle != 'Desativado' && !shufGlobal;
 
     return Stack(
       clipBehavior: Clip.none,
       children: [
         // ---------- A BARRA ----------
-        ClipRRect(
-          borderRadius: BorderRadius.circular(32),
-          child: BackdropFilter(
-            filter: ImageFilter.blur(sigmaX: 26, sigmaY: 26),
-            child: Container(
-              height: 64,
-              padding: const EdgeInsets.symmetric(horizontal: 8),
-              decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.13),
-                borderRadius: BorderRadius.circular(32),
-                border: Border.all(
-                  color: Colors.white.withOpacity(0.18),
-                ),
-              ),
-              child: Row(
+        Vidro(
+          raio: 32,
+          sigma: 26,
+          cor: Colors.white.withOpacity(0.13),
+          borda: Colors.white.withOpacity(0.18),
+          child: Container(
+            height: 64,
+            padding: const EdgeInsets.symmetric(horizontal: 8),
+            child: Row(
                 children: [
                   // Anterior
                   IconButton(
@@ -206,7 +200,7 @@ class BarraReproducao extends StatelessWidget {
 
                   const SizedBox(width: 4),
 
-                  // Shuffle
+                  // Shuffle: toque = álbum, segure = biblioteca
                   IconButton(
                     constraints: const BoxConstraints(
                       minWidth: 38,
@@ -215,20 +209,23 @@ class BarraReproducao extends StatelessWidget {
                     padding: EdgeInsets.zero,
                     onPressed: () {
                       HapticFeedback.lightImpact();
-                      controller.ativarsuffleGeral();
+                      aoShuffleAlbum();
                     },
                     onLongPress: () {
                       HapticFeedback.mediumImpact();
-                      controller.activarShuffleArtista();
+                      aoShuffleGlobal();
                     },
                     icon: Icon(
                       Icons.shuffle_rounded,
                       size: 22,
-                      color: shuffleAtivo
-                          ? const Color(0xFF7DDCFF)
-                          : Colors.white54,
+                      color: shufGlobal
+                          ? const Color(0xFF4C8DFF)
+                          : shufAlbum
+                              ? const Color(0xFF7DDCFF)
+                              : Colors.white54,
                     ),
-                    tooltip: 'Shuffle',
+                    tooltip:
+                        'Aleatório (toque: álbum, segure: biblioteca)',
                   ),
 
                   // Volume
@@ -256,7 +253,6 @@ class BarraReproducao extends StatelessWidget {
                 ],
               ),
             ),
-          ),
         ),
       ],
     );

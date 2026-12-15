@@ -5,6 +5,8 @@ import 'dart:ui' show ImageFilter;
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
+import 'package:meu_ipod_app/servicos/config_app.dart';
+
 // Item de uma posição do carrossel.
 class ItemCarrossel {
   final String capa;
@@ -82,7 +84,7 @@ class _CarrosselCapasState extends State<CarrosselCapas>
 
     _anim = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 260),
+      duration: Efeitos.duracaoCarrossel,
     );
 
     // Reconstrói a cada frame da animação.
@@ -122,6 +124,9 @@ class _CarrosselCapasState extends State<CarrosselCapas>
   @override
   void didUpdateWidget(covariant CarrosselCapas old) {
     super.didUpdateWidget(old);
+
+    // O modo de animação pode ter mudado nas configurações.
+    _anim.duration = Efeitos.duracaoCarrossel;
 
     // Trocou de nível ou de lista: centraliza na hora.
     if (old.chave != widget.chave ||
@@ -342,7 +347,12 @@ class _CarrosselCapasState extends State<CarrosselCapas>
         child: Stack(
           fit: StackFit.expand,
           children: [
-            _construirCapa(item.capa),
+            // Recorte extra: garante que a capa fica100%
+            // dentro do quadrado (cantos e laterais).
+            ClipRRect(
+              borderRadius: BorderRadius.circular(17),
+              child: _construirCapa(item.capa),
+            ),
 
             // Faixa de vidro com o nome (igual referência).
             Positioned(

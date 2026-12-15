@@ -79,6 +79,37 @@ class GerenteShuffle {
   }
 
   // ==========================================================
+  // SHUFFLE DO ÁLBUM (clique normal no botão)
+  // ==========================================================
+
+  void configurarShuffleAlbum(
+    List<Musica> musicasDoAlbum,
+    Musica? musicaAtiva,
+  ) {
+    if (musicasDoAlbum.isEmpty) {
+      limparShuffle();
+      return;
+    }
+
+    // Copia e embaralha só as faixas deste álbum.
+    filaReproducao = List<Musica>.from(musicasDoAlbum);
+    filaReproducao.shuffle(Random());
+
+    // A música atual fica em primeiro.
+    if (musicaAtiva != null) {
+      _travarMusicaNoTopo(musicaAtiva);
+    }
+
+    indiceFilaAtual = 0;
+    modoShuffle = "Album";
+
+    print(
+      "🔀 Shuffle do álbum ativado "
+      "(${filaReproducao.length} músicas).",
+    );
+  }
+
+  // ==========================================================
   // COLOCAR MÚSICA ATUAL NO TOPO
   // ==========================================================
 

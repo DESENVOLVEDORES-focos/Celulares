@@ -10,6 +10,10 @@ import 'package:meu_ipod_app/controle/controlador_ipod.dart';
 import 'package:meu_ipod_app/interface/escolher_pasta.dart';
 import 'package:meu_ipod_app/interface/ipod/widgets/barra_reproducao.dart';
 import 'package:meu_ipod_app/interface/ipod/widgets/carrossel_capas.dart';
+import 'package:meu_ipod_app/interface/ipod/widgets/aviso_temporario.dart';
+import 'package:meu_ipod_app/interface/ipod/widgets/menu_inicial.dart';
+import 'package:meu_ipod_app/interface/ipod/widgets/pagina_configuracoes.dart';
+import 'package:meu_ipod_app/servicos/config_app.dart';
 import 'package:meu_ipod_app/servicos/cor_ambiente.dart';
 
 // ==========================================================
@@ -32,6 +36,22 @@ class TelaIpodCompleto extends StatefulWidget {
 class _TelaIpodCompletoState extends State<TelaIpodCompleto> {
   bool _volumeAberto = false;
   String _corSolicitada = '';
+
+  // Página atual: menu inicial, biblioteca ou ajustes.
+  // A estrutura visual é a mesma; só o conteúdo muda.
+  String _pagina = 'inicio';
+
+  // Aviso temporário (mensagens do shuffle etc.).
+  String? _avisoTexto;
+  Timer? _timerAviso;
+
+  void _mostrarAviso(String texto) {
+    _timerAviso?.cancel();
+    setState(() => _avisoTexto = texto);
+    _timerAviso = Timer(const Duration(seconds: 3), () {
+      if (mounted) setState(() => _avisoTexto = null);
+    });
+  }
 
   // Fecha a barra de volume sozinha depois de parar de
   // usá-la. Ajuste aqui o tempo (em segundos).
@@ -60,6 +80,7 @@ class _TelaIpodCompletoState extends State<TelaIpodCompleto> {
   @override
   void dispose() {
     _timerVolume?.cancel();
+    _timerAviso?.cancel();
     super.dispose();
   }
 
@@ -141,6 +162,20 @@ class _TelaIpodCompletoState extends State<TelaIpodCompleto> {
   void _voltar(ControladorIpod c) {
     _fecharVolumeAgora();
 
+    // Configurações → menu inicial.
+    if (_pagina == 'configuracoes') {
+      setState(() => _pagina = 'inicio');
+      return;
+    }
+
+    if (_pagina != 'biblioteca') return;
+
+    // Biblioteca na raiz (artistas) → menu inicial.
+    if (c.estadoAtual == TelaEstado.listaArtistas) {
+      setState(() => _pagina = 'inicio');
+      return;
+    }
+
     if (c.estadoAtual == TelaEstado.tocandoPlayer) {
       // Tocando: a tela já está nas músicas — volta
       // direto pro nível dos álbuns.
@@ -187,6 +222,19 @@ class _TelaIpodCompletoState extends State<TelaIpodCompleto> {
     }
   }
 
+  // -------------------------------------------------------
+  // SHUFFLE (com aviso temporário de3 segundos)
+  // -------------------------------------------------------
+  Future<void> _shuffleAlbum(ControladorIpod c) async {
+    final String msg = await c.ativarShuffleAlbum();
+    if (msg.isNotEmpty) _mostrarAviso(msg);
+  }
+
+  Future<void> _shuffleGlobal(ControladorIpod c) async {
+    final String msg = await c.ativarsuffleGeral();
+    if (msg.isNotEmpty) _mostrarAviso(msg);
+  }
+
   void _centralizarMusicaTocando(ControladorIpod c) {
     final musica = c.musicaAtiva;
     if (musica == null) return;
@@ -210,6 +258,10 @@ class _TelaIpodCompletoState extends State<TelaIpodCompleto> {
   Widget build(BuildContext context) {
     final ControladorIpod c =
         Provider.of<ControladorIpod>(context);
+
+    // Escuta as configurações (modo de animação) para
+    // reconstruir a tela quando o usuário mudar.
+    context.watch<ConfigApp>();
 
     // Escolher pasta (primeira vez).
     if (c.precisaEscolherPasta) {
@@ -268,8 +320,7 @@ class _TelaIpodCompletoState extends State<TelaIpodCompleto> {
 
     final Color corMeio = Color.lerp(corViva, corEscura, 0.55)!;
 
-    final bool podeVoltar =
-        c.estadoAtual != TelaEstado.listaArtistas;
+    final bool podeVoltar = _pagina != 'inicio';
 
     return Scaffold(
       body: Container(
@@ -286,7 +337,9 @@ class _TelaIpodCompletoState extends State<TelaIpodCompleto> {
         child: SafeArea(
           child: Stack(
             children: [
-              // ---------- CARROSSEL ----------
+              // ---------- CONTEÚDO CENTRAL ----------
+              // Mesma estrutura em todas as páginas: só o
+              // conteúdo muda (menu, biblioteca, ajustes).
               Positioned.fill(
                 child: Padding(
                   padding: const EdgeInsets.only(
@@ -294,15 +347,26 @@ class _TelaIpodCompletoState extends State<TelaIpodCompleto> {
                     bottom: 108,
                   ),
                   child: Center(
-                    child: CarrosselCapas(
-                      itens: nivel.itens,
-                      indexSelecionado: nivel.indice,
-                      chave: nivel.chave,
-                      aoSelecionarLado: (i) =>
-                          _selecionarLado(c, i),
-                      aoTocarCentro: (i) =>
-                          _tocarCentro(c, i),
-                    ),
+                    child: _pagina == 'biblioteca'
+                        ? CarrosselCapas(
+                            itens: nivel.itens,
+                            indexSelecionado: nivel.indice,
+                            chave: nivel.chave,
+                            aoSelecionarLado: (i) =>
+                                _selecionarLado(c, i),
+                            aoTocarCentro: (i) =>
+                                _tocarCentro(c, i),
+                          )
+                        : _pagina == 'configuracoes'
+                            ? const PaginaConfiguracoes()
+                            : MenuInicial(
+                                onBiblioteca: () =>
+                                    setState(() =>
+                                        _pagina = 'biblioteca'),
+                                onConfiguracoes: () =>
+                                    setState(() =>
+                                        _pagina = 'configuracoes'),
+                              ),
                   ),
                 ),
               ),
@@ -361,6 +425,24 @@ class _TelaIpodCompletoState extends State<TelaIpodCompleto> {
                   ),
                 ),
 
+              // ---------- AVISO TEMPORÁRIO ----------
+              if (_avisoTexto != null)
+                Positioned(
+                  left: 16,
+                  right: 16,
+                  bottom: 92,
+                  child: Center(
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(
+                        maxWidth: 340,
+                      ),
+                      child: AvisoTemporario(
+                        texto: _avisoTexto!,
+                      ),
+                    ),
+                  ),
+                ),
+
               // ---------- PAINEL DE VOLUME ----------
               // Direto na tela, ACIMA da barreira e da barra,
               // pra receber o toque do slider.
@@ -390,6 +472,10 @@ class _TelaIpodCompletoState extends State<TelaIpodCompleto> {
                       audioMudo: c.audioMudo,
                       aoClicarVolume: () =>
                           _cliqueVolume(c),
+                      aoShuffleAlbum: () =>
+                          _shuffleAlbum(c),
+                      aoShuffleGlobal: () =>
+                          _shuffleGlobal(c),
                       aoCentralizarMusica: () =>
                           _centralizarMusicaTocando(c),
                     ),
