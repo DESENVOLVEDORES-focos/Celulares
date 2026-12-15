@@ -68,6 +68,12 @@ class _CarrosselCapasState extends State<CarrosselCapas>
   static const double _alturaCartao = 272;
   static const double _sensibilidade = 150;
 
+  // ===== ESPAÇAMENTO HORIZONTAL DAS CAPAS =====
+  // Aumente esse número pra afastar mais as capas
+  // (padrão 200). Diminua pra juntar. Vale pra todos
+  // os níveis: artistas, álbuns e músicas.
+  static const double _espacamentoCapas = 200;
+
   @override
   void initState() {
     super.initState();
@@ -234,10 +240,13 @@ class _CarrosselCapasState extends State<CarrosselCapas>
           0.15 * _trecho(ad, 1, 2);
       if (d < 0) angulo = -angulo;
 
-      // Empurrão lateral.
-      final double empurrao = 132 * _trecho(ad, 0, 1) +
-          108 * _trecho(ad, 1, 2) +
-          90 * _trecho(ad, 2, 3);
+      // Empurrão lateral (controlado por _espacamentoCapas).
+      final double empurrao =
+          _espacamentoCapas * _trecho(ad, 0, 1) +
+              (_espacamentoCapas * 0.80) *
+                  _trecho(ad, 1, 2) +
+              (_espacamentoCapas * 0.65) *
+                  _trecho(ad, 2, 3);
       final double tx = d < 0 ? -empurrao : empurrao;
 
       // Profundidade (fica pra trás).
