@@ -319,10 +319,10 @@ class BarraReproducao extends StatelessWidget {
 }
 
 // ==========================================================
-// BARRA DE PROGRESSO DA MÚSICA — estilo streaming:
-// trilho + bolinha que anda com a música, clique e arraste
-// saltam pro ponto exato, tempo atual à esquerda e duração
-// à direita.
+// BARRA DE PROGRESSO DA MÚSICA — reconstruída do zero:
+// trilho medido em pixels (LayoutBuilder), bolinha que
+// anda com a música, clique/arraste saltam pro ponto exato
+// (seek no player), tempos atual e total.
 // ==========================================================
 
 class BarraProgresso extends StatefulWidget {
@@ -340,13 +340,16 @@ class BarraProgresso extends StatefulWidget {
 }
 
 class _BarraProgressoState extends State<BarraProgresso> {
-  // Azul = áudio ligado; cinza = mutado.
   static const Color _azulAudio = Color(0xFF4C8DFF);
 
-  // Arrasto manual: enquanto arrasta, a bolinha e o tempo
-  // acompanham o dedo/mouse; depois, voltam pro player.
+  // Chave do trilho: usamos a caixa REAL dele pra converter
+  // o toque em fração (0.0 = 0:00, 1.0 = fim da música).
+  final GlobalKey _chaveTrilho = GlobalKey();
+
+  // Estado do arrasto manual (durante o arraste a bolinha
+  // segue o dedo/mouse; fora disso, o player manda).
   bool _arrastando = false;
-  double _fracLocal = 0;
+  double _frac = 0;
 
   static String _fmt(Duration d) {
     final int m = d.inMinutes;
@@ -355,58 +358,73 @@ class _BarraProgressoState extends State<BarraProgresso> {
         '${s.toString().padLeft(2, '0')}';
   }
 
+  double get _durMs =>
+      widget.controller.durationTotal.inMilliseconds;
+
+  // Fração REAL da reprodução — fonte: o player.
+  // Zera sozinha ao trocar de música e avança sozinha
+  // conforme a posição chega do stream.
   double get _fracReal {
-    final int dur =
-        widget.controller.durationTotal.inMilliseconds;
-    if (dur <= 0) return 0;
-    return (widget.controller.posicaoAtual.inMilliseconds / dur)
+    if (_durMs <= 0) return 0;
+    return (widget.controller.posicaoAtual.inMilliseconds /
+            _durMs)
         .clamp(0.0, 1.0)
         .toDouble();
   }
 
-  // Fração a partir do toque — usa a caixa DO TRILHO
-  // (via Builder), não a da barra inteira.
-  double _fracDoToque(Offset global, BuildContext caixa) {
-    final RenderBox? box =
-        caixa.findRenderObject() as RenderBox?;
+  // Converte o toque (coordenada global) em fração0..1
+  // usando a largura EXATA do trilho.
+  double _fracDoToque(Offset global) {
+    final RenderBox? box = _chaveTrilho.currentContext
+        ?.findRenderObject() as RenderBox?;
     if (box == null || !box.hasSize || box.size.width <= 0) {
-      return _fracReal;
+      return -1;
     }
     return (box.globalToLocal(global).dx / box.size.width)
         .clamp(0.0, 1.0)
         .toDouble();
   }
 
+  // Pula o player pra fração selecionada:
+  //0.5 = metade da música,0.75 =3/4 etc.
   void _seek(double frac) {
-    final int dur =
-        widget.controller.durationTotal.inMilliseconds;
-    if (dur <= 0) return;
+    if (_durMs <= 0) return;
     widget.controller.posicionarEm(
-      Duration(milliseconds: (dur * frac).round()),
+      Duration(milliseconds: (_durMs * frac).round()),
     );
   }
 
-  String get _tempoAtual {
+  void _irPara(Offset global) {
+    final double f = _fracDoToque(global);
+    if (f < 0) return;
+    setState(() {
+      _arrastando = true;
+      _frac = f;
+    });
+    _seek(f);
+  }
+
+  void _soltar() {
     if (_arrastando) {
-      final int dur =
-          widget.controller.durationTotal.inMilliseconds;
-      return _fmt(
-        Duration(milliseconds: (dur * _fracLocal).round()),
-      );
+      setState(() => _arrastando = false);
     }
-    return _fmt(widget.controller.posicaoAtual);
   }
 
   @override
   Widget build(BuildContext context) {
-    final double frac = _arrastando ? _fracLocal : _fracReal;
+    final double frac = _arrastando ? _frac : _fracReal;
+
+    final Duration total = widget.controller.durationTotal;
+    final Duration atual = _arrastando
+        ? Duration(milliseconds: (_durMs * _frac).round())
+        : widget.controller.posicaoAtual;
 
     return Row(
       children: [
         SizedBox(
-          width: 38,
+          width: 40,
           child: Text(
-            _tempoAtual,
+            _fmt(atual),
             textAlign: TextAlign.right,
             style: const TextStyle(
               color: Colors.white70,
@@ -417,73 +435,53 @@ class _BarraProgressoState extends State<BarraProgresso> {
         ),
         const SizedBox(width: 6),
         Expanded(
-          child: Builder(
-            builder: (caixaTrilho) {
+          child: LayoutBuilder(
+            builder: (context, limites) {
+              final double largura = limites.maxWidth.isFinite
+                  ? limites.maxWidth
+                  : 0.0;
+              // Posição da bolinha em pixels.
+              final double x = largura * frac;
+
               return GestureDetector(
                 behavior: HitTestBehavior.opaque,
-                onTapDown: (d) {
-                  final f = _fracDoToque(
-                    d.globalPosition,
-                    caixaTrilho,
-                  );
-                  setState(() {
-                    _arrastando = false;
-                    _fracLocal = f;
-                  });
-                  _seek(f);
-                },
-                onHorizontalDragStart: (d) {
-                  final f = _fracDoToque(
-                    d.globalPosition,
-                    caixaTrilho,
-                  );
-                  setState(() {
-                    _arrastando = true;
-                    _fracLocal = f;
-                  });
-                  _seek(f);
-                },
-                onHorizontalDragUpdate: (d) {
-                  final f = _fracDoToque(
-                    d.globalPosition,
-                    caixaTrilho,
-                  );
-                  setState(() {
-                    _fracLocal = f;
-                  });
-                  _seek(f);
-                },
-                onHorizontalDragEnd: (_) {
-                  _seek(_fracLocal);
-                  setState(() => _arrastando = false);
-                },
-                onHorizontalDragCancel: () {
-                  setState(() => _arrastando = false);
-                },
-                child: Padding(
-                  padding:
-                      const EdgeInsets.symmetric(vertical: 3),
+                onTapDown: (d) => _irPara(d.globalPosition),
+                onTapUp: (_) => _soltar(),
+                onTapCancel: _soltar,
+                onHorizontalDragStart: (d) =>
+                    _irPara(d.globalPosition),
+                onHorizontalDragUpdate: (d) =>
+                    _irPara(d.globalPosition),
+                onHorizontalDragEnd: (_) => _soltar(),
+                onHorizontalDragCancel: _soltar,
+                child: SizedBox(
+                  key: _chaveTrilho,
+                  height: 16,
                   child: Stack(
-                    alignment: Alignment.center,
                     clipBehavior: Clip.none,
                     children: [
-                      // Trilho
-                      Container(
-                        height: 4,
-                        width: double.infinity,
-                        decoration: BoxDecoration(
-                          color: Colors.white24,
-                          borderRadius:
-                              BorderRadius.circular(2),
-                        ),
-                      ),
-                      // Preenchido até a posição atual
-                      FractionallySizedBox(
-                        alignment: Alignment.centerLeft,
-                        widthFactor: frac,
+                      // Trilho: da esquerda (0:00) à
+                      // direita (fim da música).
+                      Positioned(
+                        left: 0,
+                        right: 0,
+                        top: 6,
                         child: Container(
                           height: 4,
-                          width: double.infinity,
+                          decoration: BoxDecoration(
+                            color: Colors.white24,
+                            borderRadius:
+                                BorderRadius.circular(2),
+                          ),
+                        ),
+                      ),
+                      // Preenchido: de0 até a posição.
+                      Positioned(
+                        left: 0,
+                        width: x,
+                        top: 6,
+                        child: Container(
+                          height: 4,
                           decoration: BoxDecoration(
                             color: widget.audioMudo
                                 ? Colors.white38
@@ -493,25 +491,22 @@ class _BarraProgressoState extends State<BarraProgresso> {
                           ),
                         ),
                       ),
-                      // Bolinha indicadora (thumb)
-                      FractionallySizedBox(
-                        alignment: Alignment.centerLeft,
-                        widthFactor: frac,
-                        child: Align(
-                          alignment: Alignment.centerRight,
-                          child: Container(
-                            width: 10,
-                            height: 10,
-                            decoration: BoxDecoration(
-                              color: Colors.white,
-                              shape: BoxShape.circle,
-                              boxShadow: [
-                                BoxShadow(
-                                  color: Colors.black26,
-                                  blurRadius: 3,
-                                ),
-                              ],
-                            ),
+                      // Bolinha indicadora: centro em x.
+                      Positioned(
+                        left: x - 5,
+                        top: 3,
+                        child: Container(
+                          width: 10,
+                          height: 10,
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            shape: BoxShape.circle,
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.black26,
+                                blurRadius: 3,
+                              ),
+                            ],
                           ),
                         ),
                       ),
@@ -524,9 +519,9 @@ class _BarraProgressoState extends State<BarraProgresso> {
         ),
         const SizedBox(width: 6),
         SizedBox(
-          width: 38,
+          width: 40,
           child: Text(
-            _fmt(widget.controller.durationTotal),
+            _fmt(total),
             textAlign: TextAlign.left,
             style: const TextStyle(
               color: Colors.white70,
