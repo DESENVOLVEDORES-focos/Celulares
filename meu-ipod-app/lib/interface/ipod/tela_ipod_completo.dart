@@ -201,6 +201,39 @@ class _TelaIpodCompletoState extends State<TelaIpodCompleto> {
   }
 
   // -------------------------------------------------------
+  // LAYOUT DA BIBLIOTECA (Config. › Modo de navegação)
+  // -------------------------------------------------------
+  // Ponto Único de decisão: o id vem de
+  // ConfigApp.modoNavegacao (registro da opção em
+  // PaginaConfiguracoes.modosNavegacao). Novos modos
+  // entram neste switch — o resto do app não muda.
+  Widget _biblioteca(
+    ControladorIpod c,
+    ({
+      String chave,
+      List<ItemCarrossel> itens,
+      int indice,
+    }) nivel,
+  ) {
+    final String modo = ConfigApp.instancia.modoNavegacao;
+
+    switch (modo) {
+      // case 'carrossel_vertical':  ← entra aqui quando
+      // a referência visual do segundo launcher chegar.
+      default:
+        // 'carrossel_horizontal' (padrão) e qualquer modo
+        // ainda não implementado usam o carrossel atual.
+        return CarrosselCapas(
+          itens: nivel.itens,
+          indexSelecionado: nivel.indice,
+          chave: nivel.chave,
+          aoSelecionarLado: (i) => _selecionarLado(c, i),
+          aoTocarCentro: (i) => _tocarCentro(c, i),
+        );
+    }
+  }
+
+  // -------------------------------------------------------
   // VOLTAR (artistas → álbuns → músicas)
   // -------------------------------------------------------
   void _voltar(ControladorIpod c) {
@@ -396,15 +429,7 @@ class _TelaIpodCompletoState extends State<TelaIpodCompleto> {
                   ),
                   child: Center(
                     child: _pagina == 'biblioteca'
-                        ? CarrosselCapas(
-                            itens: nivel.itens,
-                            indexSelecionado: nivel.indice,
-                            chave: nivel.chave,
-                            aoSelecionarLado: (i) =>
-                                _selecionarLado(c, i),
-                            aoTocarCentro: (i) =>
-                                _tocarCentro(c, i),
-                          )
+                        ? _biblioteca(c, nivel)
                         : _pagina == 'configuracoes'
                             ? const PaginaConfiguracoes()
                             : MenuInicial(

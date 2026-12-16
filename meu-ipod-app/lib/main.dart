@@ -16,6 +16,9 @@ void main() async {
     DeviceOrientation.portraitUp,
   ]);
 
+  // ⚙️ Preferências salvas (modo de navegação da biblioteca...).
+  await ConfigApp.instancia.carregarModoNavegacao();
+
   runApp(
     MultiProvider(
       providers: [
