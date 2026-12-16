@@ -36,6 +36,7 @@ class SpotifyShell extends StatefulWidget {
     required this.aoShuffleGlobal,
     required this.aoHoverCor,
     required this.aoSelecaoCor,
+    required this.cicloCapas,
   });
 
   final ControladorIpod controller;
@@ -55,6 +56,10 @@ class SpotifyShell extends StatefulWidget {
   // Cores de fundo do Modelo padrão (ver cabeçalho).
   final ValueChanged<String?> aoHoverCor;
   final ValueChanged<String?> aoSelecaoCor;
+
+  // Contador do timer GLOBAL de alternância de capas
+  // (o mesmo dos launchers — sem timer próprio aqui).
+  final int cicloCapas;
 
   @override
   State<SpotifyShell> createState() => _SpotifyShellState();
@@ -695,13 +700,28 @@ class _SpotifyShellState extends State<SpotifyShell> {
   // CAPAS / CONTAGENS REAIS DA BIBLIOTECA
   // =========================================================
 
+  // Capas do artista em ordem, SEM REPETIR (dedup). A
+  // troca usa o MESMO contador global dos launchers
+  // (cicloCapas): todos os artistas atualizam juntos, no
+  // mesmo intervalo; artista com1 capa fica parado; capa
+  // de álbum novo entra sozinha (recalculado a cada build).
   String _capaArtista(String artista) {
+    final List<String> capas = <String>[];
+
     for (final m in _c.todasAsMusicas) {
-      if (m.artista == artista && m.caminhoCapa.isNotEmpty) {
-        return m.caminhoCapa;
+      if (m.artista == artista &&
+          m.caminhoCapa.isNotEmpty &&
+          !capas.contains(m.caminhoCapa)) {
+        capas.add(m.caminhoCapa);
       }
     }
-    return '';
+
+    if (capas.isEmpty) return '';
+
+    // Mesmo algoritmo do carrossel: índice = ciclo %
+    // total → nunca repete a capa seguida (se houver
+    // mais de uma).
+    return capas[widget.cicloCapas % capas.length];
   }
 
   String _capaAlbum(String album) {

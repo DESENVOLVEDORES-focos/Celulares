@@ -196,10 +196,24 @@ class _TelaIpodCompletoState extends State<TelaIpodCompleto> {
   }
 
   // Liga/desliga o timer conforme onde estamos: roda só
-  // enquanto a lista de artistas estiver na tela.
+  // enquanto a lista de artistas estiver na tela — nos
+  // launchers OU na Biblioteca do Modelo padrão (o MESMO
+  // timer/contador global, nunca um segundo timer).
   void _sincronizarAlternanciaCapas(ControladorIpod c) {
-    final bool deveRodar = _pagina == 'biblioteca' &&
+    // Launchers: lista de artistas no carrossel.
+    final bool noCarrossel = _pagina == 'biblioteca' &&
         c.estadoAtual == TelaEstado.listaArtistas;
+
+    // Modelo padrão: nível de artistas visível (as abas
+    // são internas ao shell; player aberto = sem lista).
+    final bool noModeloPadrao =
+        ConfigApp.instancia.modoNavegacao ==
+            'modelo_padrao' &&
+        _pagina == 'inicio' &&
+        !_spotifyPlayer &&
+        c.estadoAtual == TelaEstado.listaArtistas;
+
+    final bool deveRodar = noCarrossel || noModeloPadrao;
 
     if (deveRodar && _timerCapas == null) {
       _timerCapas = Timer.periodic(
@@ -535,6 +549,7 @@ class _TelaIpodCompletoState extends State<TelaIpodCompleto> {
                                         _spotifyAoHover,
                                     aoSelecaoCor:
                                         _spotifyAoSelecao,
+                                    cicloCapas: _cicloCapas,
                                   )
                                 : _pagina == 'biblioteca'
                                     ? _biblioteca(c, nivel)
