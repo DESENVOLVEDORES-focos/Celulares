@@ -20,9 +20,9 @@ class ConfigApp extends ChangeNotifier {
   String modoAnimacao = 'padrao';
 
   // Intervalo de troca das capas dos artistas (segundos).
-  // Padrão: 5 minutos. Futuramente vira opção na página
+  // Padrão: 3 minutos. Futuramente vira opção na página
   // de configurações.
-  static const int segundosAlternarCapas = 300;
+  static const int segundosAlternarCapas = 180;
 
   // ===== MODO DE NAVEGAÇÃO DA BIBLIOTECA =====
   // Ids: 'carrossel_horizontal' (padrão, o launcher
