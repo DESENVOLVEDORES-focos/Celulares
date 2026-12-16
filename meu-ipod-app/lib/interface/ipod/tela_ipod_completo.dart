@@ -14,6 +14,7 @@ import 'package:meu_ipod_app/interface/ipod/widgets/aviso_temporario.dart';
 import 'package:meu_ipod_app/interface/ipod/widgets/menu_inicial.dart';
 import 'package:meu_ipod_app/interface/ipod/widgets/pagina_configuracoes.dart';
 import 'package:meu_ipod_app/interface/ipod/widgets/pagina_modo_navegacao.dart';
+import 'package:meu_ipod_app/interface/spotify/spotify_shell.dart';
 import 'package:meu_ipod_app/servicos/config_app.dart';
 import 'package:meu_ipod_app/servicos/cor_ambiente.dart';
 
@@ -41,6 +42,11 @@ class _TelaIpodCompletoState extends State<TelaIpodCompleto> {
   // Página atual: menu inicial, biblioteca ou ajustes.
   // A estrutura visual é a mesma; só o conteúdo muda.
   String _pagina = 'inicio';
+
+  // Tela de reprodução do modo Modelo padrão (Spotify):
+  // aberta = a barra inferior some (controles próprios
+  // na tela dedicada).
+  bool _spotifyPlayer = false;
 
   // Alternância das capas dos artistas: UM timer/contador
   // único pra TODOS os cards (trocam juntos, mesmo intervalo).
@@ -329,9 +335,27 @@ class _TelaIpodCompletoState extends State<TelaIpodCompleto> {
     if (msg.isNotEmpty) _mostrarAviso(msg);
   }
 
+  // Fecha a tela de reprodução do modo Modelo padrão e
+  // volta pro nível das músicas.
+  void _fecharSpotifyPlayer(ControladorIpod c) {
+    setState(() => _spotifyPlayer = false);
+    if (c.estadoAtual == TelaEstado.tocandoPlayer) {
+      c.pressionarBotaoMenu();
+    }
+  }
+
   void _centralizarMusicaTocando(ControladorIpod c) {
     final musica = c.musicaAtiva;
     if (musica == null) return;
+
+    // No modo Modelo padrão, o mini-player abre a tela
+    // de reprodução dedicada.
+    if (ConfigApp.instancia.modoNavegacao ==
+        'modelo_padrao') {
+      setState(() => _spotifyPlayer = true);
+      return;
+    }
+
     if (c.estadoAtual != TelaEstado.listaFaixas &&
         c.estadoAtual != TelaEstado.tocandoPlayer) {
       return;
@@ -380,6 +404,12 @@ class _TelaIpodCompletoState extends State<TelaIpodCompleto> {
         ),
       );
     }
+
+    // Terceiro modo de navegação: Modelo padrão (estilo
+    // Spotify) — shell próprio com abas Início/Biblioteca,
+    // independente dos dois launchers.
+    final bool modoSpotify =
+        ConfigApp.instancia.modoNavegacao == 'modelo_padrao';
 
     final nivel = _nivel(c);
 
@@ -445,24 +475,44 @@ class _TelaIpodCompletoState extends State<TelaIpodCompleto> {
                     bottom: 108,
                   ),
                   child: Center(
-                    child: _pagina == 'biblioteca'
-                        ? _biblioteca(c, nivel)
-                        : _pagina == 'configuracoes'
-                            ? PaginaConfiguracoes(
-                                aoAbrirModos: () =>
-                                    setState(() =>
-                                        _pagina = 'modosNavegacao'),
-                              )
-                            : _pagina == 'modosNavegacao'
-                                ? const PaginaModoNavegacao()
-                                : MenuInicial(
-                                onBiblioteca: () =>
-                                    setState(() =>
-                                        _pagina = 'biblioteca'),
-                                onConfiguracoes: () =>
-                                    setState(() =>
-                                        _pagina = 'configuracoes'),
-                              ),
+                    child: _pagina == 'configuracoes'
+                        ? PaginaConfiguracoes(
+                            aoAbrirModos: () =>
+                                setState(() =>
+                                    _pagina = 'modosNavegacao'),
+                          )
+                        : _pagina == 'modosNavegacao'
+                            ? const PaginaModoNavegacao()
+                            : modoSpotify
+                                ? SpotifyShell(
+                                    controller: c,
+                                    audioMudo: c.audioMudo,
+                                    playerAberto: _spotifyPlayer,
+                                    aoAbrirPlayer: () =>
+                                        setState(() =>
+                                            _spotifyPlayer = true),
+                                    aoFecharPlayer: () =>
+                                        _fecharSpotifyPlayer(c),
+                                    aoConfiguracoes: () =>
+                                        setState(() =>
+                                            _pagina = 'configuracoes'),
+                                    aoClicarVolume: () =>
+                                        _cliqueVolume(c),
+                                    aoShuffleAlbum: () =>
+                                        _shuffleAlbum(c),
+                                    aoShuffleGlobal: () =>
+                                        _shuffleGlobal(c),
+                                  )
+                                : _pagina == 'biblioteca'
+                                    ? _biblioteca(c, nivel)
+                                    : MenuInicial(
+                                        onBiblioteca: () =>
+                                            setState(() =>
+                                                _pagina = 'biblioteca'),
+                                        onConfiguracoes: () =>
+                                            setState(() =>
+                                                _pagina = 'configuracoes'),
+                                      ),
                   ),
                 ),
               ),
@@ -554,10 +604,14 @@ class _TelaIpodCompletoState extends State<TelaIpodCompleto> {
                 ),
 
               // ---------- BARRA DE VIDRO ----------
-              Positioned(
-                left: 16,
-                right: 16,
-                bottom: 14,
+              // No modo Modelo padrão ela some enquanto a
+              // tela de reprodução dedicada está aberta
+              // (os controles estão lá em cima).
+              if (!(modoSpotify && _spotifyPlayer))
+                Positioned(
+                  left: 16,
+                  right: 16,
+                  bottom: 14,
                 child: Center(
                   child: ConstrainedBox(
                     constraints: const BoxConstraints(

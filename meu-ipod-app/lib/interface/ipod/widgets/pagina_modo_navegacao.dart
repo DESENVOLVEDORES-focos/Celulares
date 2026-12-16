@@ -28,6 +28,10 @@ class PaginaModoNavegacao extends StatelessWidget {
       id: 'carrossel_vertical',
       nome: 'Launcher de carrossel vertical',
     ),
+    (
+      id: 'modelo_padrao',
+      nome: 'Modelo padrão (estilo Spotify)',
+    ),
   ];
 
   /// Nome amigável do modo salvo (também usado pela
