@@ -112,6 +112,12 @@ class BarraReproducao extends StatelessWidget {
     this.aoCentralizarMusica,
   });
 
+  // Largura a partir da qual a barra fica em UMA linha
+  // (layout atual, inalterado). Abaixo disso ela usa
+  // DUAS linhas: controles em cima, progresso embaixo —
+  // priorizando o arraste em janelas estreitas (celular).
+  static const double _larguraMinimaLinhaUnica = 500;
+
   @override
   Widget build(BuildContext context) {
     final bool tocando = controller.estaTocando;
@@ -120,141 +126,237 @@ class BarraReproducao extends StatelessWidget {
     final bool shufAlbum =
         modoShuffle != 'Desativado' && !shufGlobal;
 
-    return Stack(
-      clipBehavior: Clip.none,
-      children: [
-        // ---------- A BARRA ----------
-        Vidro(
-          raio: 32,
-          sigma: 26,
-          cor: Colors.white.withOpacity(0.13),
-          borda: Colors.white.withOpacity(0.18),
-          child: Container(
-            height: 64,
-            padding: const EdgeInsets.symmetric(horizontal: 8),
-            child: Row(
-                children: [
-                  // Anterior
-                  IconButton(
-                    constraints: const BoxConstraints(
-                      minWidth: 40,
-                      minHeight: 44,
-                    ),
-                    padding: EdgeInsets.zero,
-                    onPressed: () {
-                      HapticFeedback.lightImpact();
-                      controller.tocarAnteriorDaFila();
-                    },
-                    icon: const Icon(
-                      Icons.skip_previous_rounded,
-                      color: Colors.white,
-                      size: 30,
-                    ),
-                    tooltip: 'Anterior',
-                  ),
+    return LayoutBuilder(
+      builder: (context, limites) {
+        // Janela estreita → duas linhas. Larga → atual.
+        final bool estreito = limites.maxWidth.isFinite &&
+            limites.maxWidth < _larguraMinimaLinhaUnica;
 
-                  // Play / pause
-                  IconButton(
-                    constraints: const BoxConstraints(
-                      minWidth: 44,
-                      minHeight: 44,
+        return Stack(
+          clipBehavior: Clip.none,
+          children: [
+            // ---------- A BARRA ----------
+            Vidro(
+              raio: estreito ? 24 : 32,
+              sigma: 26,
+              cor: Colors.white.withOpacity(0.13),
+              borda: Colors.white.withOpacity(0.18),
+              child: estreito
+                  ? _corpoEstreito(
+                      tocando, shufGlobal, shufAlbum)
+                  : _corpoLargo(
+                      context,
+                      tocando,
+                      shufGlobal,
+                      shufAlbum,
                     ),
-                    padding: EdgeInsets.zero,
-                    onPressed: () {
-                      HapticFeedback.mediumImpact();
-                      controller.alternarPlayPause();
-                    },
-                    icon: Icon(
-                      tocando
-                          ? Icons.pause_rounded
-                          : Icons.play_arrow_rounded,
-                      color: Colors.white,
-                      size: 34,
-                    ),
-                    tooltip: 'Tocar/pausar',
-                  ),
-
-                  // Próxima
-                  IconButton(
-                    constraints: const BoxConstraints(
-                      minWidth: 40,
-                      minHeight: 44,
-                    ),
-                    padding: EdgeInsets.zero,
-                    onPressed: () {
-                      HapticFeedback.lightImpact();
-                      controller.tocarProximaDaFila();
-                    },
-                    icon: const Icon(
-                      Icons.skip_next_rounded,
-                      color: Colors.white,
-                      size: 30,
-                    ),
-                    tooltip: 'Próxima',
-                  ),
-
-                  const SizedBox(width: 4),
-
-                  // Mini-player + progresso
-                  Expanded(child: _construirMini(context)),
-
-                  const SizedBox(width: 4),
-
-                  // Shuffle: toque = álbum, segure = biblioteca
-                  IconButton(
-                    constraints: const BoxConstraints(
-                      minWidth: 38,
-                      minHeight: 44,
-                    ),
-                    padding: EdgeInsets.zero,
-                    onPressed: () {
-                      HapticFeedback.lightImpact();
-                      aoShuffleAlbum();
-                    },
-                    onLongPress: () {
-                      HapticFeedback.mediumImpact();
-                      aoShuffleGlobal();
-                    },
-                    icon: Icon(
-                      Icons.shuffle_rounded,
-                      size: 22,
-                      color: shufGlobal
-                          ? const Color(0xFF4C8DFF)
-                          : shufAlbum
-                              ? const Color(0xFF7DDCFF)
-                              : Colors.white54,
-                    ),
-                    tooltip:
-                        'Aleatório (toque: álbum, segure: biblioteca)',
-                  ),
-
-                  // Volume
-                  IconButton(
-                    constraints: const BoxConstraints(
-                      minWidth: 38,
-                      minHeight: 44,
-                    ),
-                    padding: EdgeInsets.zero,
-                    onPressed: () {
-                      HapticFeedback.lightImpact();
-                      aoClicarVolume();
-                    },
-                    icon: Icon(
-                      audioMudo
-                          ? Icons.volume_off_rounded
-                          : Icons.volume_up_rounded,
-                      size: 22,
-                      color: audioMudo
-                          ? Colors.white38
-                          : _azulAudio,
-                    ),
-                    tooltip: 'Volume',
-                  ),
-                ],
-              ),
             ),
-        ),
-      ],
+          ],
+        );
+      },
+    );
+  }
+
+  // ----- LARGA (>=500): layout atual, intacto -----
+  Widget _corpoLargo(
+    BuildContext context,
+    bool tocando,
+    bool shufGlobal,
+    bool shufAlbum,
+  ) {
+    return Container(
+      height: 64,
+      padding: const EdgeInsets.symmetric(horizontal: 8),
+      child: Row(
+        children: [
+          _botaoAnterior(),
+          _botaoPlay(tocando),
+          _botaoProxima(),
+          const SizedBox(width: 4),
+
+          // Mini-player + progresso
+          Expanded(child: _construirMini(context)),
+
+          const SizedBox(width: 4),
+
+          _botaoShuffle(shufGlobal, shufAlbum),
+          _botaoVolume(),
+        ],
+      ),
+    );
+  }
+
+  // ----- ESTREITA (<500): DUAS LINHAS -----
+  // Linha1: capa + título + todos os botões (fixos, não
+  // espremem). Linha2: a barra de progresso COMPLETA em
+  // linha própria — espaço total pra tocar/arrastar e
+  // os dois tempos sem corte. A implementação da
+  // BarraProgresso não é tocada.
+  Widget _corpoEstreito(
+    bool tocando,
+    bool shufGlobal,
+    bool shufAlbum,
+  ) {
+    final musica = controller.musicaAtiva;
+
+    return Container(
+      padding: const EdgeInsets.fromLTRB(10, 5, 10, 5),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Row(
+            children: [
+              if (musica != null) ...[
+                CapaAlbum(
+                  caminhoCapa: musica.caminhoCapa,
+                  tamanho: 40,
+                ),
+                const SizedBox(width: 8),
+              ],
+              Expanded(
+                child: Text(
+                  musica?.titulo ?? 'Escolha uma música',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 12.5,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 4),
+              _botaoAnterior(),
+              _botaoPlay(tocando),
+              _botaoProxima(),
+              _botaoShuffle(shufGlobal, shufAlbum),
+              _botaoVolume(),
+            ],
+          ),
+          if (musica != null) ...[
+            const SizedBox(height: 4),
+            BarraProgresso(
+              controller: controller,
+              audioMudo: audioMudo,
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  // ----- BOTÕES (compartilhados pelos dois layouts) -----
+  // Mesmos tamanhos, mesmos toques/haptics de sempre.
+
+  Widget _botaoAnterior() {
+    return IconButton(
+      constraints: const BoxConstraints(
+        minWidth: 40,
+        minHeight: 44,
+      ),
+      padding: EdgeInsets.zero,
+      onPressed: () {
+        HapticFeedback.lightImpact();
+        controller.tocarAnteriorDaFila();
+      },
+      icon: const Icon(
+        Icons.skip_previous_rounded,
+        color: Colors.white,
+        size: 30,
+      ),
+      tooltip: 'Anterior',
+    );
+  }
+
+  Widget _botaoPlay(bool tocando) {
+    return IconButton(
+      constraints: const BoxConstraints(
+        minWidth: 44,
+        minHeight: 44,
+      ),
+      padding: EdgeInsets.zero,
+      onPressed: () {
+        HapticFeedback.mediumImpact();
+        controller.alternarPlayPause();
+      },
+      icon: Icon(
+        tocando
+            ? Icons.pause_rounded
+            : Icons.play_arrow_rounded,
+        color: Colors.white,
+        size: 34,
+      ),
+      tooltip: 'Tocar/pausar',
+    );
+  }
+
+  Widget _botaoProxima() {
+    return IconButton(
+      constraints: const BoxConstraints(
+        minWidth: 40,
+        minHeight: 44,
+      ),
+      padding: EdgeInsets.zero,
+      onPressed: () {
+        HapticFeedback.lightImpact();
+        controller.tocarProximaDaFila();
+      },
+      icon: const Icon(
+        Icons.skip_next_rounded,
+        color: Colors.white,
+        size: 30,
+      ),
+      tooltip: 'Próxima',
+    );
+  }
+
+  Widget _botaoShuffle(bool shufGlobal, bool shufAlbum) {
+    return IconButton(
+      constraints: const BoxConstraints(
+        minWidth: 38,
+        minHeight: 44,
+      ),
+      padding: EdgeInsets.zero,
+      onPressed: () {
+        HapticFeedback.lightImpact();
+        aoShuffleAlbum();
+      },
+      onLongPress: () {
+        HapticFeedback.mediumImpact();
+        aoShuffleGlobal();
+      },
+      icon: Icon(
+        Icons.shuffle_rounded,
+        size: 22,
+        color: shufGlobal
+            ? const Color(0xFF4C8DFF)
+            : shufAlbum
+                ? const Color(0xFF7DDCFF)
+                : Colors.white54,
+      ),
+      tooltip: 'Aleatório (toque: álbum, segure: biblioteca)',
+    );
+  }
+
+  Widget _botaoVolume() {
+    return IconButton(
+      constraints: const BoxConstraints(
+        minWidth: 38,
+        minHeight: 44,
+      ),
+      padding: EdgeInsets.zero,
+      onPressed: () {
+        HapticFeedback.lightImpact();
+        aoClicarVolume();
+      },
+      icon: Icon(
+        audioMudo
+            ? Icons.volume_off_rounded
+            : Icons.volume_up_rounded,
+        size: 22,
+        color: audioMudo ? Colors.white38 : _azulAudio,
+      ),
+      tooltip: 'Volume',
     );
   }
 
