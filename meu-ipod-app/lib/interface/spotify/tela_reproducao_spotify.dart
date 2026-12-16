@@ -7,15 +7,18 @@ import '../ipod/widgets/barra_reproducao.dart';
 import '../ipod/widgets/capa_album.dart';
 
 // ==========================================================
-// TELA DE REPRODUÇÃO DEDICADA (modo Modelo padrão —
-// estilo Spotify): capa em destaque, nome da música,
-// artista, álbum, play/pausa, anterior/próxima, barra de
-// progresso com tempos, volume e modo aleatório.
+// TELA DE REPRODUÇÃO DEDICADA (modo Modelo padrão):
+// capa em destaque, nome da música, artista, álbum,
+// barra de progresso com tempos, anterior/play/próxima,
+// volume e modo aleatório.
+//
+// FIXA — sem rolagem: a capa é dimensionada pelo espaço
+// disponível (largura e altura) e um FittedBox de
+// segurança evita qualquer corte em janelas extremas.
+// Tudo cabe na tela ao mesmo tempo.
 //
 // Tudo liga direto no MESMO player/controlador dos
-// launchers — reprodução, volume, progresso e shuffle
-// são os mesmos de sempre (BarraProgresso inclusive,
-// reutilizada aqui sem tocar na implementação).
+// launchers — a BarraProgresso é reutilizada intacta.
 // ==========================================================
 
 class TelaReproducaoSpotify extends StatelessWidget {
@@ -56,7 +59,7 @@ class TelaReproducaoSpotify extends StatelessWidget {
 
     return Column(
       children: [
-        // ---------- TOPO: FECHAR ----------
+        // ---------- TOPO: FECHAR (fixo) ----------
         Padding(
           padding: const EdgeInsets.fromLTRB(8, 0, 20, 0),
           child: Row(
@@ -95,202 +98,273 @@ class TelaReproducaoSpotify extends StatelessWidget {
           ),
         ),
 
-        // ---------- CONTEÚDO ----------
+        // ---------- CORPO FIXO (sem rolagem) ----------
         Expanded(
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 380),
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.fromLTRB(24, 8, 24, 16),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    // Capa em destaque.
-                    CapaAlbum(
-                      caminhoCapa: musica.caminhoCapa,
-                      tamanho: 260,
-                    ),
-                    const SizedBox(height: 24),
+          child: LayoutBuilder(
+            builder: (context, limites) {
+              final double larg = limites.maxWidth;
+              final double alt = limites.maxHeight;
 
-                    // Nome da música.
-                    Text(
-                      musica.titulo,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 21,
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                    const SizedBox(height: 6),
+              // Espaço fixo dos blocos abaixo da capa:
+              // textos + progresso + controles + espaços.
+              const double reserva = 208;
 
-                    // Artista.
-                    Text(
-                      musica.artista,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        color: Colors.white.withOpacity(0.75),
-                        fontSize: 14.5,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                    const SizedBox(height: 2),
+              // Capa dimensionada pelo espaço REAL:
+              // respeita largura e altura, com teto300.
+              // Se não couber, encolhe; em altura extrema
+              // some (nada é cortado, nada vira rolagem).
+              double capa = larg - 56;
+              if (capa > 300) capa = 300;
+              final double maxY = alt - reserva;
+              if (capa > maxY) capa = maxY;
+              if (capa < 40) capa = 0;
 
-                    // Álbum.
-                    Text(
-                      musica.album,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        color: Colors.white.withOpacity(0.55),
-                        fontSize: 12.5,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                    const SizedBox(height: 26),
+              // Altura curta: espaços menores e o nome do
+              // álbum sai (último recurso) pra NADA ficar
+              // cortado.
+              final bool compacto = alt < 240;
+              final bool mostrarAlbum = alt >= 190;
 
-                    // Progresso com tempo atual e total
-                    // (a MESMA barra de sempre, intacta).
-                    BarraProgresso(
-                      controller: c,
-                      audioMudo: audioMudo,
-                    ),
-                    const SizedBox(height: 22),
+              // Largura do bloco: estreita usa a largura
+              // toda; larga, teto de400 (centralizado).
+              final double largBloco =
+                  larg < 400 ? larg : 400;
 
-                    // ---------- CONTROLES ----------
-                    Row(
-                      mainAxisAlignment:
-                          MainAxisAlignment.spaceEvenly,
+              // Red de segurança: em janelas absurdas,
+              // escala o conjunto PRA DENTRO (nunca corta,
+              // nunca rola).
+              return Center(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: SizedBox(
+                    width: largBloco,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
                       children: [
-                        // Shuffle: toque = álbum,
-                        // segure = biblioteca.
-                        IconButton(
-                          constraints: const BoxConstraints(
-                            minWidth: 44,
-                            minHeight: 44,
+                        if (capa > 0) ...[
+                          CapaAlbum(
+                            caminhoCapa: musica.caminhoCapa,
+                            tamanho: capa,
                           ),
-                          onPressed: () {
-                            HapticFeedback.lightImpact();
-                            aoShuffleAlbum();
-                          },
-                          onLongPress: () {
-                            HapticFeedback.mediumImpact();
-                            aoShuffleGlobal();
-                          },
-                          icon: Icon(
-                            Icons.shuffle_rounded,
-                            size: 26,
-                            color: shufGlobal
-                                ? const Color(0xFF4C8DFF)
-                                : shufAlbum
-                                    ? const Color(0xFF7DDCFF)
-                                    : Colors.white54,
+                          SizedBox(
+                            height: compacto
+                                ? 8
+                                : (capa >= 200 ? 22 : 14),
                           ),
-                          tooltip:
-                              'Aleatório (toque: álbum, '
-                              'segure: biblioteca)',
-                        ),
+                        ],
 
-                        // Anterior.
-                        IconButton(
-                          constraints: const BoxConstraints(
-                            minWidth: 44,
-                            minHeight: 44,
-                          ),
-                          onPressed: () {
-                            HapticFeedback.lightImpact();
-                            c.tocarAnteriorDaFila();
-                          },
-                          icon: const Icon(
-                            Icons.skip_previous_rounded,
+                        // Nome da música.
+                        Text(
+                          musica.titulo,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
                             color: Colors.white,
-                            size: 40,
+                            fontSize: 21,
+                            fontWeight: FontWeight.w800,
                           ),
-                          tooltip: 'Anterior',
+                        ),
+                        const SizedBox(height: 5),
+
+                        // Artista.
+                        Text(
+                          musica.artista,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color:
+                                Colors.white.withOpacity(0.75),
+                            fontSize: 14.5,
+                            fontWeight: FontWeight.w600,
+                          ),
                         ),
 
-                        // Play / pausa — círculo branco.
-                        GestureDetector(
-                          behavior: HitTestBehavior.opaque,
-                          onTap: () {
-                            HapticFeedback.mediumImpact();
-                            c.alternarPlayPause();
-                          },
-                          child: Container(
-                            width: 68,
-                            height: 68,
-                            decoration: const BoxDecoration(
-                              color: Colors.white,
-                              shape: BoxShape.circle,
-                              boxShadow: [
-                                BoxShadow(
-                                  color: Colors.black38,
-                                  blurRadius: 18,
-                                  offset: Offset(0, 8),
+                        // Álbum.
+                        if (mostrarAlbum) ...[
+                          const SizedBox(height: 2),
+                          Text(
+                            musica.album,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              color: Colors.white
+                                  .withOpacity(0.55),
+                              fontSize: 12.5,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                        ],
+                        SizedBox(
+                          height: compacto ? 10 : 18,
+                        ),
+
+                        // Progresso em largura total do
+                        // bloco (a MESMA barra intacta).
+                        BarraProgresso(
+                          controller: c,
+                          audioMudo: audioMudo,
+                        ),
+                        SizedBox(
+                          height: compacto ? 10 : 16,
+                        ),
+
+                        // ---------- CONTROLES ----------
+                        // FittedBox: em janela estreita os
+                        // botões escalam juntos — nenhum
+                        // é cortado ou sobrepõe.
+                        FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              // Shuffle: toque = álbum,
+                              // segure = biblioteca.
+                              IconButton(
+                                constraints:
+                                    const BoxConstraints(
+                                  minWidth: 48,
+                                  minHeight: 44,
                                 ),
-                              ],
-                            ),
-                            child: Icon(
-                              tocando
-                                  ? Icons.pause_rounded
-                                  : Icons.play_arrow_rounded,
-                              color: const Color(0xFF0E0D0C),
-                              size: 40,
-                            ),
-                          ),
-                        ),
+                                onPressed: () {
+                                  HapticFeedback.lightImpact();
+                                  aoShuffleAlbum();
+                                },
+                                onLongPress: () {
+                                  HapticFeedback
+                                      .mediumImpact();
+                                  aoShuffleGlobal();
+                                },
+                                icon: Icon(
+                                  Icons.shuffle_rounded,
+                                  size: 26,
+                                  color: shufGlobal
+                                      ? const Color(
+                                          0xFF4C8DFF)
+                                      : shufAlbum
+                                          ? const Color(
+                                              0xFF7DDCFF)
+                                          : Colors.white54,
+                                ),
+                                tooltip:
+                                    'Aleatório (toque: '
+                                    'álbum, segure: '
+                                    'biblioteca)',
+                              ),
 
-                        // Próxima.
-                        IconButton(
-                          constraints: const BoxConstraints(
-                            minWidth: 44,
-                            minHeight: 44,
-                          ),
-                          onPressed: () {
-                            HapticFeedback.lightImpact();
-                            c.tocarProximaDaFila();
-                          },
-                          icon: const Icon(
-                            Icons.skip_next_rounded,
-                            color: Colors.white,
-                            size: 40,
-                          ),
-                          tooltip: 'Próxima',
-                        ),
+                              // Anterior.
+                              IconButton(
+                                constraints:
+                                    const BoxConstraints(
+                                  minWidth: 48,
+                                  minHeight: 44,
+                                ),
+                                onPressed: () {
+                                  HapticFeedback.lightImpact();
+                                  c.tocarAnteriorDaFila();
+                                },
+                                icon: const Icon(
+                                  Icons
+                                      .skip_previous_rounded,
+                                  color: Colors.white,
+                                  size: 40,
+                                ),
+                                tooltip: 'Anterior',
+                              ),
 
-                        // Volume (mesma máquina da tela
-                        // principal:3 passos + auto-fechar).
-                        IconButton(
-                          constraints: const BoxConstraints(
-                            minWidth: 44,
-                            minHeight: 44,
+                              // Play / pausa — círculo.
+                              GestureDetector(
+                                behavior:
+                                    HitTestBehavior.opaque,
+                                onTap: () {
+                                  HapticFeedback
+                                      .mediumImpact();
+                                  c.alternarPlayPause();
+                                },
+                                child: Container(
+                                  width: 68,
+                                  height: 68,
+                                  decoration:
+                                      const BoxDecoration(
+                                    color: Colors.white,
+                                    shape: BoxShape.circle,
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: Colors.black38,
+                                        blurRadius: 18,
+                                        offset:
+                                            Offset(0, 8),
+                                      ),
+                                    ],
+                                  ),
+                                  child: Icon(
+                                    tocando
+                                        ? Icons
+                                            .pause_rounded
+                                        : Icons
+                                            .play_arrow_rounded,
+                                    color: const Color(
+                                        0xFF0E0D0C),
+                                    size: 40,
+                                  ),
+                                ),
+                              ),
+
+                              // Próxima.
+                              IconButton(
+                                constraints:
+                                    const BoxConstraints(
+                                  minWidth: 48,
+                                  minHeight: 44,
+                                ),
+                                onPressed: () {
+                                  HapticFeedback.lightImpact();
+                                  c.tocarProximaDaFila();
+                                },
+                                icon: const Icon(
+                                  Icons.skip_next_rounded,
+                                  color: Colors.white,
+                                  size: 40,
+                                ),
+                                tooltip: 'Próxima',
+                              ),
+
+                              // Volume (mesma máquina da
+                              // tela principal).
+                              IconButton(
+                                constraints:
+                                    const BoxConstraints(
+                                  minWidth: 48,
+                                  minHeight: 44,
+                                ),
+                                onPressed: () {
+                                  HapticFeedback.lightImpact();
+                                  aoClicarVolume();
+                                },
+                                icon: Icon(
+                                  audioMudo
+                                      ? Icons
+                                          .volume_off_rounded
+                                      : Icons
+                                          .volume_up_rounded,
+                                  size: 26,
+                                  color: audioMudo
+                                      ? Colors.white38
+                                      : _azulAudio,
+                                ),
+                                tooltip: 'Volume',
+                              ),
+                            ],
                           ),
-                          onPressed: () {
-                            HapticFeedback.lightImpact();
-                            aoClicarVolume();
-                          },
-                          icon: Icon(
-                            audioMudo
-                                ? Icons.volume_off_rounded
-                                : Icons.volume_up_rounded,
-                            size: 26,
-                            color: audioMudo
-                                ? Colors.white38
-                                : _azulAudio,
-                          ),
-                          tooltip: 'Volume',
                         ),
                       ],
                     ),
-                  ],
+                  ),
                 ),
-              ),
-            ),
+              );
+            },
           ),
         ),
       ],

@@ -30,7 +30,7 @@ class PaginaModoNavegacao extends StatelessWidget {
     ),
     (
       id: 'modelo_padrao',
-      nome: 'Modelo padrão (estilo Spotify)',
+      nome: 'Modelo padrão',
     ),
   ];
 
