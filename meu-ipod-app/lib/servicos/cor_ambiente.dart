@@ -73,15 +73,21 @@ class CorAmbiente {
       b ~/= n;
 
       // Deixa a cor mais viva (fundo parece iluminado
-      // pela capa, igual a referência).
+      // pela capa) — MAS capas quase cinzas (ex.: Metallica
+      // preto/branco) NÃO ganham saturação: o aumento
+      // exagera o leve tom que existe e o fundo fica
+      // verdoso. Só intensifica cores que já existem.
       final HSLColor base = HSLColor.fromColor(
         Color.fromARGB(255, r, g, b),
       );
 
+      final double sat = base.saturation;
+      final double novaSat = sat < 0.10
+          ? sat * 0.2
+          : (sat * 1.8).clamp(0.0, 1.0).toDouble();
+
       final Color viva = base
-          .withSaturation(
-            (base.saturation * 1.8).clamp(0.0, 1.0).toDouble(),
-          )
+          .withSaturation(novaSat)
           .withLightness(
             (base.lightness * 0.55 + 0.30)
                 .clamp(0.0, 0.70)

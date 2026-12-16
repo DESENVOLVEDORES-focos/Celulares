@@ -16,6 +16,11 @@ class ConfigApp extends ChangeNotifier {
   // 'padrao' | 'leve' | futuros...
   String modoAnimacao = 'padrao';
 
+  // Intervalo de troca das capas dos artistas (segundos).
+  // Padrão: 5 minutos. Futuramente vira opção na página
+  // de configurações.
+  static const int segundosAlternarCapas = 300;
+
   void definirModo(String modo) {
     if (modo == modoAnimacao) return;
     modoAnimacao = modo;

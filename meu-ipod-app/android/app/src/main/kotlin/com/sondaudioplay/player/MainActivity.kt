@@ -1,4 +1,4 @@
-package com.example.meu_ipod_app
+package com.sondaudioplay.player
 
 import android.Manifest
 import android.content.pm.PackageManager
@@ -18,7 +18,7 @@ class MainActivity : FlutterActivity() {
         // Canal usado pelo Dart para pedir a permissão de áudio.
         MethodChannel(
             flutterEngine.dartExecutor.binaryMessenger,
-            "meu_ipod_app/permissao"
+            "sondaudioplay/permissao"
         ).setMethodCallHandler { call, result ->
             if (call.method == "solicitarAudio") {
                 solicitarPermissaoAudio(result)

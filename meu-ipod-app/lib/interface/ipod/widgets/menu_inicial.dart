@@ -25,8 +25,30 @@ class MenuInicial extends StatelessWidget {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
+        // Marca SAP (identidade SondAudioPlay).
+        Vidro(
+          raio: 18,
+          sigma: 16,
+          cor: Colors.white.withOpacity(0.14),
+          borda: Colors.white.withOpacity(0.28),
+          child: Container(
+            width: 72,
+            height: 72,
+            alignment: Alignment.center,
+            child: const Text(
+              'SAP',
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: 26,
+                fontWeight: FontWeight.w800,
+                letterSpacing: 3,
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(height: 14),
         const Text(
-          'Meu Player',
+          'SondAudioPlay',
           style: TextStyle(
             color: Colors.white,
             fontSize: 24,

@@ -12,7 +12,7 @@ import 'package:flutter/services.dart';
 
 class PermissaoArmazenamento {
   static const MethodChannel _canal =
-      MethodChannel('meu_ipod_app/permissao');
+      MethodChannel('sondaudioplay/permissao');
 
   static Future<bool> solicitarAudio() async {
     // Só o Android tem permissão de mídia. No Windows

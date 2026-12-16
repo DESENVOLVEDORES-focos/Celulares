@@ -41,6 +41,11 @@ class _TelaIpodCompletoState extends State<TelaIpodCompleto> {
   // A estrutura visual é a mesma; só o conteúdo muda.
   String _pagina = 'inicio';
 
+  // Alternância das capas dos artistas: UM timer/contador
+  // único pra TODOS os cards (trocam juntos, mesmo intervalo).
+  Timer? _timerCapas;
+  int _cicloCapas = 0;
+
   // Aviso temporário (mensagens do shuffle etc.).
   String? _avisoTexto;
   Timer? _timerAviso;
@@ -81,6 +86,7 @@ class _TelaIpodCompletoState extends State<TelaIpodCompleto> {
   void dispose() {
     _timerVolume?.cancel();
     _timerAviso?.cancel();
+    _timerCapas?.cancel();
     super.dispose();
   }
 
@@ -135,10 +141,21 @@ class _TelaIpodCompletoState extends State<TelaIpodCompleto> {
     }
 
     // ----- ARTISTAS (raiz) -----
-    final Map<String, String> capas = <String, String>{};
+    // Capas DE CADA artista (sem repetir) — o card alterna
+    // entre elas pelo contador único _cicloCapas. Recalculado
+    // a cada build: MP3s novos entram sozinhos.
+    final Map<String, List<String>> capas =
+        <String, List<String>>{};
     final Map<String, int> contagens = <String, int>{};
     for (final m in c.todasAsMusicas) {
-      capas.putIfAbsent(m.artista, () => m.caminhoCapa);
+      final List<String> lista = capas.putIfAbsent(
+        m.artista,
+        () => <String>[],
+      );
+      if (m.caminhoCapa.isNotEmpty &&
+          !lista.contains(m.caminhoCapa)) {
+        lista.add(m.caminhoCapa);
+      }
       contagens[m.artista] = (contagens[m.artista] ?? 0) + 1;
     }
 
@@ -147,13 +164,40 @@ class _TelaIpodCompletoState extends State<TelaIpodCompleto> {
       itens: [
         for (final a in c.artistas)
           ItemCarrossel(
-            capa: capas[a] ?? '',
+            capa: _capaDoArtista(capas[a], _cicloCapas),
             titulo: a,
             subtitulo: '${contagens[a] ?? 0} música(s)',
           ),
       ],
       indice: c.indexSelecionado,
     );
+  }
+
+  // Escolhe a capa do artista no ciclo atual. O MESMO
+  // contador vale pra todos (trocam simultaneamente);
+  // artista com1 capa cai sempre no0 (parado).
+  String _capaDoArtista(List<String>? lista, int ciclo) {
+    if (lista == null || lista.isEmpty) return '';
+    return lista[ciclo % lista.length];
+  }
+
+  // Liga/desliga o timer conforme onde estamos: roda só
+  // enquanto a lista de artistas estiver na tela.
+  void _sincronizarAlternanciaCapas(ControladorIpod c) {
+    final bool deveRodar = _pagina == 'biblioteca' &&
+        c.estadoAtual == TelaEstado.listaArtistas;
+
+    if (deveRodar && _timerCapas == null) {
+      _timerCapas = Timer.periodic(
+        Duration(seconds: ConfigApp.segundosAlternarCapas),
+        (_) {
+          if (mounted) setState(() => _cicloCapas++);
+        },
+      );
+    } else if (!deveRodar && _timerCapas != null) {
+      _timerCapas?.cancel();
+      _timerCapas = null;
+    }
   }
 
   // -------------------------------------------------------
@@ -262,6 +306,10 @@ class _TelaIpodCompletoState extends State<TelaIpodCompleto> {
     // Escuta as configurações (modo de animação) para
     // reconstruir a tela quando o usuário mudar.
     context.watch<ConfigApp>();
+
+    // Mantém o timer de troca de capas sincronizado com a
+    // página atual (UM contador pra todos os cards).
+    _sincronizarAlternanciaCapas(c);
 
     // Escolher pasta (primeira vez).
     if (c.precisaEscolherPasta) {

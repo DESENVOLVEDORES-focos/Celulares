@@ -25,6 +25,7 @@ void main() async {
       ],
       child: const AppLifecycleManager( // 🛡️ Envolvido em um gerenciador de ciclo de vida
         child: MaterialApp(
+          title: 'SAP Player',
           debugShowCheckedModeBanner: false,
           home: TelaIpodCompleto(),
         ),

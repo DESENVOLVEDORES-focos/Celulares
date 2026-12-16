@@ -1,5 +1,5 @@
 name: meu_ipod_app
-description: "iPod Virtual"
+description: "SondAudioPlay (SAP) — player de músicas MP3 offline"
 publish_to: 'none'
 version: 1.0.0+1
 
