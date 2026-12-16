@@ -6,7 +6,7 @@ import 'package:path_provider/path_provider.dart';
 // ==========================================================
 // CONFIGURAÇÕES DO APP — fonte única dos ajustes.
 // Para adicionar um modo de navegação futuro: registre o
-// id em PaginaConfiguracoes.modosNavegacao e trate o id
+// id em PaginaModoNavegacao.modosNavegacao e trate o id
 // no switch de tela_ipod_completo.dart (_biblioteca).
 // ==========================================================
 
@@ -28,7 +28,7 @@ class ConfigApp extends ChangeNotifier {
   // Ids: 'carrossel_horizontal' (padrão, o launcher
   // atual) e, no futuro, 'carrossel_vertical'.
   // As opções visíveis ficam em
-  // PaginaConfiguracoes.modosNavegacao.
+  // PaginaModoNavegacao.modosNavegacao.
   static const String modoNavegacaoPadrao =
       'carrossel_horizontal';
   String modoNavegacao = modoNavegacaoPadrao;

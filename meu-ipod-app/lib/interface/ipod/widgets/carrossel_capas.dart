@@ -40,6 +40,11 @@ class CarrosselCapas extends StatefulWidget {
   final void Function(int) aoSelecionarLado;
   final void Function(int) aoTocarCentro;
 
+  // Eixo do carrossel: Axis.horizontal (padrão — o
+  // launcher atual, intacto) ou Axis.vertical (Launcher
+  // de carrossel vertical: mesma matriz, eixo trocado).
+  final Axis eixo;
+
   const CarrosselCapas({
     super.key,
     required this.itens,
@@ -47,6 +52,7 @@ class CarrosselCapas extends StatefulWidget {
     required this.chave,
     required this.aoSelecionarLado,
     required this.aoTocarCentro,
+    this.eixo = Axis.horizontal,
   });
 
   @override
@@ -266,11 +272,25 @@ class _CarrosselCapasState extends State<CarrosselCapas>
         opacidade = ((2.9 - ad) / 0.5).clamp(0.0, 1.0).toDouble();
       }
 
+      // No vertical o empurrão e a rotação trocam de eixo;
+      // a escala/profundidade são idênticas.
+      final bool naVertical = widget.eixo == Axis.vertical;
+
       final Matrix4 m = Matrix4.identity()
         ..setEntry(3, 2, -0.0016)
-        ..translate(tx, 0.0, z)
-        ..rotateY(angulo)
-        ..scale(escala);
+        ..translate(
+          naVertical ? 0.0 : tx,
+          naVertical ? tx : 0.0,
+          z,
+        );
+      if (naVertical) {
+        // Espelho vertical: a borda de fora (longe do
+        // centro) recua pra trás, como no horizontal.
+        m.rotateX(-angulo);
+      } else {
+        m.rotateY(angulo);
+      }
+      m.scale(escala);
 
       cartoes.add(
         Opacity(
@@ -294,7 +314,9 @@ class _CarrosselCapasState extends State<CarrosselCapas>
     return GestureDetector(
       behavior: HitTestBehavior.deferToChild,
       onPanStart: (_) => _iniciarArrasto(),
-      onPanUpdate: (d) => _atualizarArrasto(d.delta.dx),
+      onPanUpdate: (d) => _atualizarArrasto(
+        widget.eixo == Axis.vertical ? d.delta.dy : d.delta.dx,
+      ),
       onPanEnd: (_) => _encerrarArrasto(),
       onPanCancel: () => _arrastando = false,
       child: Listener(

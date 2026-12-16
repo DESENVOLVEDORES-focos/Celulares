@@ -13,6 +13,7 @@ import 'package:meu_ipod_app/interface/ipod/widgets/carrossel_capas.dart';
 import 'package:meu_ipod_app/interface/ipod/widgets/aviso_temporario.dart';
 import 'package:meu_ipod_app/interface/ipod/widgets/menu_inicial.dart';
 import 'package:meu_ipod_app/interface/ipod/widgets/pagina_configuracoes.dart';
+import 'package:meu_ipod_app/interface/ipod/widgets/pagina_modo_navegacao.dart';
 import 'package:meu_ipod_app/servicos/config_app.dart';
 import 'package:meu_ipod_app/servicos/cor_ambiente.dart';
 
@@ -205,7 +206,7 @@ class _TelaIpodCompletoState extends State<TelaIpodCompleto> {
   // -------------------------------------------------------
   // Ponto Único de decisão: o id vem de
   // ConfigApp.modoNavegacao (registro da opção em
-  // PaginaConfiguracoes.modosNavegacao). Novos modos
+  // PaginaModoNavegacao.modosNavegacao). Novos modos
   // entram neste switch — o resto do app não muda.
   Widget _biblioteca(
     ControladorIpod c,
@@ -218,11 +219,21 @@ class _TelaIpodCompletoState extends State<TelaIpodCompleto> {
     final String modo = ConfigApp.instancia.modoNavegacao;
 
     switch (modo) {
-      // case 'carrossel_vertical':  ← entra aqui quando
-      // a referência visual do segundo launcher chegar.
+      // Mesmo carrossel, eixo trocado: artistas →
+      // álbuns → músicas, tudo igual ao horizontal.
+      case 'carrossel_vertical':
+        return CarrosselCapas(
+          eixo: Axis.vertical,
+          itens: nivel.itens,
+          indexSelecionado: nivel.indice,
+          chave: nivel.chave,
+          aoSelecionarLado: (i) => _selecionarLado(c, i),
+          aoTocarCentro: (i) => _tocarCentro(c, i),
+        );
+
+      // 'carrossel_horizontal' (padrão) e modos ainda
+      // não implementados usam o carrossel atual.
       default:
-        // 'carrossel_horizontal' (padrão) e qualquer modo
-        // ainda não implementado usam o carrossel atual.
         return CarrosselCapas(
           itens: nivel.itens,
           indexSelecionado: nivel.indice,
@@ -238,6 +249,12 @@ class _TelaIpodCompletoState extends State<TelaIpodCompleto> {
   // -------------------------------------------------------
   void _voltar(ControladorIpod c) {
     _fecharVolumeAgora();
+
+    // Modo de navegação → Configurações.
+    if (_pagina == 'modosNavegacao') {
+      setState(() => _pagina = 'configuracoes');
+      return;
+    }
 
     // Configurações → menu inicial.
     if (_pagina == 'configuracoes') {
@@ -431,8 +448,14 @@ class _TelaIpodCompletoState extends State<TelaIpodCompleto> {
                     child: _pagina == 'biblioteca'
                         ? _biblioteca(c, nivel)
                         : _pagina == 'configuracoes'
-                            ? const PaginaConfiguracoes()
-                            : MenuInicial(
+                            ? PaginaConfiguracoes(
+                                aoAbrirModos: () =>
+                                    setState(() =>
+                                        _pagina = 'modosNavegacao'),
+                              )
+                            : _pagina == 'modosNavegacao'
+                                ? const PaginaModoNavegacao()
+                                : MenuInicial(
                                 onBiblioteca: () =>
                                     setState(() =>
                                         _pagina = 'biblioteca'),
