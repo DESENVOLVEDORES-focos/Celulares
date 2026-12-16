@@ -1,5 +1,5 @@
 @echo off
-title iPod - Rodar App (Local)
+title SondAudioPlay - SAP Player
 cd /d "%~dp0"
 
 REM ==========================================================
@@ -62,6 +62,22 @@ if errorlevel 1 (
     pause
     exit /b 1
 )
+
+REM ==========================================================
+REM Build antigo (gerado com o nome anterior do executavel)?
+REM Limpa UMA vez pra CMake regenerar com SondAudioPlay.
+REM ==========================================================
+set "LIMPARBUILD="
+if exist "build\windows\x64\runner\Debug\meu_ipod_app.exe" set "LIMPARBUILD=1"
+if exist "build\windows\x64\flutter\flutter_assemble.vcxproj" (
+    findstr /c:"meu_ipod_app" "build\windows\x64\flutter\flutter_assemble.vcxproj" >nul 2>&1
+    if not errorlevel 1 set "LIMPARBUILD=1"
+)
+if not defined LIMPARBUILD goto BUILD_NOVO
+echo.
+echo Build antigo detectado - limpando build\windows...
+rmdir /s /q "build\windows"
+:BUILD_NOVO
 
 echo.
 echo Dispositivos disponiveis:
