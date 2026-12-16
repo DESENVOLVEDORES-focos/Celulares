@@ -2,24 +2,24 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'package:meu_ipod_app/controle/controlador_ipod.dart';
-import 'package:meu_ipod_app/modelos/musica.dart';
 
 import '../ipod/widgets/capa_album.dart';
 import 'tela_reproducao_spotify.dart';
 
 // ==========================================================
-// MODELO PADRÃO — shell de navegação com duas abas:
-// Início e Biblioteca. Listas reais: artistas → álbuns →
+// MODELO PADRÃO — a Biblioteca É a tela principal (sem
+// aba Início: o "Tocando agora" vive no mini-player
+// inferior). Navegação em listas: artistas → álbuns →
 // músicas → tela de reprodução dedicada.
 //
-// CORES DE FUNDO (só deste modo): o shell mantém dois
-// estados INDEPENDENTES reportados pra tela principal:
-//   • SELEÇÃO — o conteúdo em foco (aba, nível, música
-//     tocando); reportado a cada build.
-//   • HOVER — capa do elemento sob o mouse; enquanto
-//     existir, vence a seleção; ao sair, volta a seleção.
-// A extração/cache das cores continua no CorAmbiente
-// (intocado) — aqui só escolhemos QUAL capa manda.
+// Mini-player (parte inferior, compartilhado): toque na
+// capa/infos abre a tela Tocando agora — o roteamento é
+// da tela principal (só no Modelo padrão).
+//
+// CORES (só deste modo): dois estados INDEPENDENTES
+// reportados pra tela: SELEÇÃO (conteúdo em foco) e
+// HOVER (elemento sob o mouse; vence enquanto existir).
+// Extração/cache continuam no CorAmbiente (intocado).
 // ==========================================================
 
 class SpotifyShell extends StatefulWidget {
@@ -66,9 +66,6 @@ class SpotifyShell extends StatefulWidget {
 }
 
 class _SpotifyShellState extends State<SpotifyShell> {
-  // 'inicio' | 'biblioteca'.
-  String _aba = 'inicio';
-
   ControladorIpod get _c => widget.controller;
 
   @override
@@ -78,7 +75,7 @@ class _SpotifyShellState extends State<SpotifyShell> {
     // reportado pelos próprios elementos.
     _reportarSelecao();
 
-    // Tela de reprodução dedicada por cima das listas.
+    // Tela de reprodução dedicada por cima da Biblioteca.
     if (widget.playerAberto && _c.musicaAtiva != null) {
       return TelaReproducaoSpotify(
         controller: _c,
@@ -90,16 +87,8 @@ class _SpotifyShellState extends State<SpotifyShell> {
       );
     }
 
-    return Column(
-      children: [
-        Expanded(
-          child: _aba == 'inicio'
-              ? _construirInicio()
-              : _construirBiblioteca(),
-        ),
-        _barraAbas(),
-      ],
-    );
+    // Biblioteca = tela principal do Modelo padrão.
+    return _construirBiblioteca();
   }
 
   // =========================================================
@@ -115,19 +104,14 @@ class _SpotifyShellState extends State<SpotifyShell> {
   }
 
   // Qual capa representa o conteúdo que está na tela:
-  // player aberto → música tocando; Início → música
-  // tocando; Biblioteca → elemento em foco do nível
-  // atual (artista selecionado / artista do nível de
-  // álbuns / faixa selecionada = capa do álbum).
+  // player aberto → música tocando; senão, o elemento
+  // em foco do nível atual (artista selecionado / artista
+  // dono do nível de álbuns / faixa selecionada).
   String _capaSelecao() {
     final ControladorIpod c = _c;
 
     if (widget.playerAberto && c.musicaAtiva != null) {
       return c.musicaAtiva!.caminhoCapa;
-    }
-
-    if (_aba == 'inicio') {
-      return c.musicaAtiva?.caminhoCapa ?? '';
     }
 
     final TelaEstado estado = c.estadoAtual;
@@ -136,8 +120,8 @@ class _SpotifyShellState extends State<SpotifyShell> {
     if (estado == TelaEstado.listaArtistas) {
       if (c.artistas.isEmpty) return '';
       return _capaArtista(
-        c.artistas[_indiceSeguro(c.indexSelecionado,
-            c.artistas.length)],
+        c.artistas[_indiceSeguro(
+            c.indexSelecionado, c.artistas.length)],
       );
     }
 
@@ -165,235 +149,7 @@ class _SpotifyShellState extends State<SpotifyShell> {
   }
 
   // =========================================================
-  // ABA INÍCIO — identidade + "tocando agora" + atalho
-  // =========================================================
-
-  Widget _construirInicio() {
-    final musica = _c.musicaAtiva;
-
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(20, 4, 20, 16),
-      children: [
-        // Cabeçalho com acesso às Configurações.
-        Row(
-          children: [
-            const Expanded(
-              child: Text(
-                'SondAudioPlay',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 22,
-                  fontWeight: FontWeight.w800,
-                ),
-              ),
-            ),
-            IconButton(
-              constraints: const BoxConstraints(
-                minWidth: 44,
-                minHeight: 44,
-              ),
-              padding: EdgeInsets.zero,
-              onPressed: () {
-                HapticFeedback.lightImpact();
-                widget.aoConfiguracoes();
-              },
-              icon: Icon(
-                Icons.settings_rounded,
-                color: Colors.white.withOpacity(0.75),
-                size: 24,
-              ),
-              tooltip: 'Configurações',
-            ),
-          ],
-        ),
-        const SizedBox(height: 12),
-
-        _secao('Tocando agora'),
-        const SizedBox(height: 10),
-
-        if (musica == null)
-          _cartaoVazio('Escolha uma música na Biblioteca.')
-        else
-          _cartaoTocando(musica),
-
-        const SizedBox(height: 22),
-
-        _secao('Sua biblioteca'),
-        const SizedBox(height: 10),
-
-        // Atalho real: contagem da biblioteca de verdade.
-        _cartaoAtalhoBiblioteca(),
-      ],
-    );
-  }
-
-  Widget _secao(String texto) {
-    return Text(
-      texto,
-      style: TextStyle(
-        color: Colors.white.withOpacity(0.70),
-        fontSize: 13,
-        fontWeight: FontWeight.w700,
-        letterSpacing: 0.6,
-      ),
-    );
-  }
-
-  Widget _cartaoVazio(String texto) {
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: 16,
-        vertical: 18,
-      ),
-      decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.05),
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(
-          color: Colors.white.withOpacity(0.14),
-        ),
-      ),
-      child: Text(
-        texto,
-        style: TextStyle(
-          color: Colors.white.withOpacity(0.55),
-          fontSize: 13,
-        ),
-      ),
-    );
-  }
-
-  Widget _cartaoTocando(Musica musica) {
-    // Hover no cartão: fundo acompanha a capa tocando.
-    return MouseRegion(
-      onEnter: (_) => widget.aoHoverCor(musica.caminhoCapa),
-      onExit: (_) => widget.aoHoverCor(null),
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: () {
-          HapticFeedback.lightImpact();
-          widget.aoAbrirPlayer();
-        },
-        child: Container(
-          padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
-            color: Colors.white.withOpacity(0.10),
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(
-              color: Colors.white.withOpacity(0.20),
-            ),
-          ),
-          child: Row(
-            children: [
-              CapaAlbum(
-                caminhoCapa: musica.caminhoCapa,
-                tamanho: 56,
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment:
-                      CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      musica.titulo,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 14,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    const SizedBox(height: 3),
-                    Text(
-                      musica.artista,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        color:
-                            Colors.white.withOpacity(0.70),
-                        fontSize: 12.5,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(width: 8),
-              Icon(
-                Icons.play_circle_rounded,
-                color: Colors.white.withOpacity(0.90),
-                size: 34,
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _cartaoAtalhoBiblioteca() {
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: () {
-        HapticFeedback.lightImpact();
-        setState(() => _aba = 'biblioteca');
-      },
-      child: Container(
-        padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(
-          color: Colors.white.withOpacity(0.07),
-          borderRadius: BorderRadius.circular(14),
-          border: Border.all(
-            color: Colors.white.withOpacity(0.14),
-          ),
-        ),
-        child: Row(
-          children: [
-            const Icon(
-              Icons.library_music_rounded,
-              color: Colors.white,
-              size: 26,
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment:
-                    CrossAxisAlignment.start,
-                children: [
-                  const Text(
-                    'Biblioteca',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  const SizedBox(height: 3),
-                  Text(
-                    '${_c.artistas.length} artista(s) · '
-                    '${_c.todasAsMusicas.length} música(s)',
-                    style: TextStyle(
-                      color:
-                          Colors.white.withOpacity(0.60),
-                      fontSize: 12,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            Icon(
-              Icons.chevron_right,
-              color: Colors.white.withOpacity(0.55),
-              size: 22,
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  // =========================================================
-  // ABA BIBLIOTECA — artistas → álbuns → músicas
+  // BIBLIOTECA — artistas → álbuns → músicas
   // (mesma máquina de estados dos launchers)
   // =========================================================
 
@@ -414,9 +170,9 @@ class _SpotifyShellState extends State<SpotifyShell> {
 
     return Column(
       children: [
-        // Cabeçalho com voltar.
+        // Cabeçalho: voltar + título + Configurações.
         Padding(
-          padding: const EdgeInsets.fromLTRB(8, 0, 20, 6),
+          padding: const EdgeInsets.fromLTRB(8, 0, 12, 6),
           child: Row(
             children: [
               if (!naRaiz)
@@ -447,6 +203,23 @@ class _SpotifyShellState extends State<SpotifyShell> {
                     fontWeight: FontWeight.w800,
                   ),
                 ),
+              ),
+              IconButton(
+                constraints: const BoxConstraints(
+                  minWidth: 44,
+                  minHeight: 44,
+                ),
+                padding: EdgeInsets.zero,
+                onPressed: () {
+                  HapticFeedback.lightImpact();
+                  widget.aoConfiguracoes();
+                },
+                icon: Icon(
+                  Icons.settings_rounded,
+                  color: Colors.white.withOpacity(0.75),
+                  size: 24,
+                ),
+                tooltip: 'Configurações',
               ),
             ],
           ),
@@ -530,7 +303,7 @@ class _SpotifyShellState extends State<SpotifyShell> {
           selecionado: i == _c.indexSelecionado,
           aoTocar: () {
             HapticFeedback.lightImpact();
-            // Toca e abre a tela de reprodução dedicada.
+            // Toca e abre a tela Tocando agora.
             _c.tocarItem(i);
             widget.aoAbrirPlayer();
           },
@@ -617,77 +390,6 @@ class _SpotifyShellState extends State<SpotifyShell> {
                 Icons.chevron_right,
                 color: Colors.white.withOpacity(0.45),
                 size: 20,
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  // =========================================================
-  // BARRA DE ABAS (Início / Biblioteca)
-  // =========================================================
-
-  Widget _barraAbas() {
-    return Container(
-      decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.06),
-        border: Border(
-          top: BorderSide(
-            color: Colors.white.withOpacity(0.10),
-          ),
-        ),
-      ),
-      child: SafeArea(
-        top: false,
-        child: Row(
-          children: [
-            _abaItem('inicio', Icons.home_rounded, 'Início'),
-            _abaItem(
-              'biblioteca',
-              Icons.library_music_rounded,
-              'Biblioteca',
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _abaItem(String id, IconData icone, String rotulo) {
-    final bool ativa = _aba == id;
-
-    return Expanded(
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: () {
-          HapticFeedback.lightImpact();
-          setState(() => _aba = id);
-        },
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 9),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(
-                icone,
-                size: 23,
-                color: ativa
-                    ? Colors.white
-                    : Colors.white.withOpacity(0.55),
-              ),
-              const SizedBox(height: 3),
-              Text(
-                rotulo,
-                style: TextStyle(
-                  color: ativa
-                      ? Colors.white
-                      : Colors.white.withOpacity(0.55),
-                  fontSize: 11,
-                  fontWeight:
-                      ativa ? FontWeight.w700 : FontWeight.w600,
-                ),
               ),
             ],
           ),

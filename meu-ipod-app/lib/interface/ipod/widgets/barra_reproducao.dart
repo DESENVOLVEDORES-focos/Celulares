@@ -98,9 +98,14 @@ class BarraReproducao extends StatelessWidget {
   final VoidCallback aoShuffleAlbum;
   final VoidCallback aoShuffleGlobal;
 
-  // Toca no mini-player: centraliza a música que está
-  // tocando no carrossel (quando estiver vendo as músicas).
+  // Toca no mini-player: no Modelo padrão abre a tela
+  // Tocando agora; nos launchers, centraliza a música
+  // no carrossel (o roteamento fica na tela).
   final VoidCallback? aoCentralizarMusica;
+
+  // Modelo padrão: mostra o nome do artista embaixo do
+  // título no mini-player (nos launchers fica como está).
+  final bool mostrarArtista;
 
   const BarraReproducao({
     super.key,
@@ -110,6 +115,7 @@ class BarraReproducao extends StatelessWidget {
     required this.aoShuffleAlbum,
     required this.aoShuffleGlobal,
     this.aoCentralizarMusica,
+    this.mostrarArtista = false,
   });
 
   // Largura a partir da qual a barra fica em UMA linha
@@ -206,22 +212,65 @@ class BarraReproducao extends StatelessWidget {
         children: [
           Row(
             children: [
-              if (musica != null) ...[
-                CapaAlbum(
-                  caminhoCapa: musica.caminhoCapa,
-                  tamanho: 40,
+              // Capa e infos: toque abre a tela Tocando
+              // agora (Modelo padrão) — no launchers, o
+              // mesmo comportamento do mini-player largo.
+              if (musica != null)
+                GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () {
+                    HapticFeedback.lightImpact();
+                    aoCentralizarMusica?.call();
+                  },
+                  child: Padding(
+                    padding:
+                        const EdgeInsets.only(right: 8),
+                    child: CapaAlbum(
+                      caminhoCapa: musica.caminhoCapa,
+                      tamanho: 40,
+                    ),
+                  ),
                 ),
-                const SizedBox(width: 8),
-              ],
               Expanded(
-                child: Text(
-                  musica?.titulo ?? 'Escolha uma música',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 12.5,
-                    fontWeight: FontWeight.w700,
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () {
+                    HapticFeedback.lightImpact();
+                    aoCentralizarMusica?.call();
+                  },
+                  child: Column(
+                    crossAxisAlignment:
+                        CrossAxisAlignment.start,
+                    mainAxisAlignment:
+                        MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        musica?.titulo ??
+                            'Escolha uma música',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 12.5,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      if (musica != null &&
+                          mostrarArtista) ...[
+                        const SizedBox(height: 1),
+                        Text(
+                          musica!.artista,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            color: Colors.white
+                                .withOpacity(0.70),
+                            fontSize: 10.5,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      ],
+                    ],
                   ),
                 ),
               ),
@@ -396,6 +445,22 @@ class BarraReproducao extends StatelessWidget {
                       fontWeight: FontWeight.w700,
                     ),
                   ),
+
+                  // Artista (só no Modelo padrão).
+                  if (musica != null && mostrarArtista) ...[
+                    const SizedBox(height: 2),
+                    Text(
+                      musica!.artista,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: Colors.white.withOpacity(0.70),
+                        fontSize: 11,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ],
+
                   if (musica != null) ...[
                     const SizedBox(height: 4),
 

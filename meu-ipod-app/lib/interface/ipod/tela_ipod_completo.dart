@@ -668,6 +668,7 @@ class _TelaIpodCompletoState extends State<TelaIpodCompleto> {
                     child: BarraReproducao(
                       controller: c,
                       audioMudo: c.audioMudo,
+                      mostrarArtista: modoSpotify,
                       aoClicarVolume: () =>
                           _cliqueVolume(c),
                       aoShuffleAlbum: () =>
