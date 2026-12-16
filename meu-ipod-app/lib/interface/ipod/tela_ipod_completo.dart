@@ -48,6 +48,13 @@ class _TelaIpodCompletoState extends State<TelaIpodCompleto> {
   // na tela dedicada).
   bool _spotifyPlayer = false;
 
+  // ----- CORES DO MODELO PADRÃO -----
+  // Dois estados INDEPENDENTES: o hover (elemento sob o
+  // mouse) vence enquanto existir; ao sair, volta a
+  // seleção (conteúdo em foco). Reportados pelo shell.
+  String? _spotifyHoverCapa;
+  String? _spotifySelecaoCapa;
+
   // Alternância das capas dos artistas: UM timer/contador
   // único pra TODOS os cards (trocam juntos, mesmo intervalo).
   Timer? _timerCapas;
@@ -335,6 +342,20 @@ class _TelaIpodCompletoState extends State<TelaIpodCompleto> {
     if (msg.isNotEmpty) _mostrarAviso(msg);
   }
 
+  // Hover no Modelo padrão: fundo acompanha a capa do
+  // elemento sob o mouse (null = saiu, volta a seleção).
+  void _spotifyAoHover(String? capa) {
+    if (_spotifyHoverCapa == capa) return;
+    setState(() => _spotifyHoverCapa = capa);
+  }
+
+  // Seleção/conteúdo em foco no Modelo padrão (aba,
+  // nível, música tocando) — reportada pelo shell.
+  void _spotifyAoSelecao(String? capa) {
+    if (_spotifySelecaoCapa == capa) return;
+    setState(() => _spotifySelecaoCapa = capa);
+  }
+
   // Fecha a tela de reprodução do modo Modelo padrão e
   // volta pro nível das músicas.
   void _fecharSpotifyPlayer(ControladorIpod c) {
@@ -413,9 +434,17 @@ class _TelaIpodCompletoState extends State<TelaIpodCompleto> {
 
     final nivel = _nivel(c);
 
-    // ----- COR AMBIENTE (fundo = cor da capa do centro) -----
+    // ----- COR AMBIENTE (fundo = cor da capa em foco) -----
     String capaCentro = '';
-    if (nivel.itens.isNotEmpty) {
+    if (modoSpotify) {
+      // Modelo padrão: fonte própria — o HOVER (se
+      // houver) vence; senão, o conteúdo selecionado.
+      // Nunca fica a cor de um elemento que saiu de
+      // foco: ao navegar, a seleção muda e a cor volta.
+      capaCentro =
+          _spotifyHoverCapa ?? _spotifySelecaoCapa ?? '';
+    } else if (nivel.itens.isNotEmpty) {
+      // Launchers: capa do item central do carrossel.
       int i = nivel.indice;
       if (i < 0) i = 0;
       if (i >= nivel.itens.length) {
@@ -502,6 +531,10 @@ class _TelaIpodCompletoState extends State<TelaIpodCompleto> {
                                         _shuffleAlbum(c),
                                     aoShuffleGlobal: () =>
                                         _shuffleGlobal(c),
+                                    aoHoverCor:
+                                        _spotifyAoHover,
+                                    aoSelecaoCor:
+                                        _spotifyAoSelecao,
                                   )
                                 : _pagina == 'biblioteca'
                                     ? _biblioteca(c, nivel)

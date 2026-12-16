@@ -8,17 +8,21 @@ import '../ipod/widgets/capa_album.dart';
 import 'tela_reproducao_spotify.dart';
 
 // ==========================================================
-// MODELO PADRÃO (estilo SPOTIFY) — shell de navegação com
-// duas abas: Início e Biblioteca. A biblioteca percorre
-// listas reais: artistas → álbuns → músicas → tela de
-// reprodução dedicada.
+// MODELO PADRÃO — shell de navegação com duas abas:
+// Início e Biblioteca. Listas reais: artistas → álbuns →
+// músicas → tela de reprodução dedicada.
 //
-// Nada de dado fictício: tudo vem do MESMO controlador /
-// leitor de MP3 / player dos launchers. Os dois launchers
-// existentes não são tocados por este arquivo.
+// CORES DE FUNDO (só deste modo): o shell mantém dois
+// estados INDEPENDENTES reportados pra tela principal:
+//   • SELEÇÃO — o conteúdo em foco (aba, nível, música
+//     tocando); reportado a cada build.
+//   • HOVER — capa do elemento sob o mouse; enquanto
+//     existir, vence a seleção; ao sair, volta a seleção.
+// A extração/cache das cores continua no CorAmbiente
+// (intocado) — aqui só escolhemos QUAL capa manda.
 // ==========================================================
 
-class SpotifyShell extends StatelessWidget {
+class SpotifyShell extends StatefulWidget {
   const SpotifyShell({
     super.key,
     required this.controller,
@@ -30,6 +34,8 @@ class SpotifyShell extends StatelessWidget {
     required this.aoClicarVolume,
     required this.aoShuffleAlbum,
     required this.aoShuffleGlobal,
+    required this.aoHoverCor,
+    required this.aoSelecaoCor,
   });
 
   final ControladorIpod controller;
@@ -46,48 +52,15 @@ class SpotifyShell extends StatelessWidget {
   final VoidCallback aoShuffleAlbum;
   final VoidCallback aoShuffleGlobal;
 
-  @override
-  Widget build(BuildContext context) {
-    final ControladorIpod c = controller;
-
-    // Tela de reprodução dedicada por cima das listas.
-    if (playerAberto && c.musicaAtiva != null) {
-      return TelaReproducaoSpotify(
-        controller: c,
-        audioMudo: audioMudo,
-        aoFechar: aoFecharPlayer,
-        aoClicarVolume: aoClicarVolume,
-        aoShuffleAlbum: aoShuffleAlbum,
-        aoShuffleGlobal: aoShuffleGlobal,
-      );
-    }
-
-    return _AbaSpotify(
-      controller: c,
-      aoConfiguracoes: aoConfiguracoes,
-      aoAbrirPlayer: aoAbrirPlayer,
-    );
-  }
-}
-
-// Estado das abas (Início / Biblioteca) — só da navegação
-// interna do shell; player e configurações ficam fora.
-class _AbaSpotify extends StatefulWidget {
-  const _AbaSpotify({
-    required this.controller,
-    required this.aoConfiguracoes,
-    required this.aoAbrirPlayer,
-  });
-
-  final ControladorIpod controller;
-  final VoidCallback aoConfiguracoes;
-  final VoidCallback aoAbrirPlayer;
+  // Cores de fundo do Modelo padrão (ver cabeçalho).
+  final ValueChanged<String?> aoHoverCor;
+  final ValueChanged<String?> aoSelecaoCor;
 
   @override
-  State<_AbaSpotify> createState() => _AbaSpotifyState();
+  State<SpotifyShell> createState() => _SpotifyShellState();
 }
 
-class _AbaSpotifyState extends State<_AbaSpotify> {
+class _SpotifyShellState extends State<SpotifyShell> {
   // 'inicio' | 'biblioteca'.
   String _aba = 'inicio';
 
@@ -95,6 +68,23 @@ class _AbaSpotifyState extends State<_AbaSpotify> {
 
   @override
   Widget build(BuildContext context) {
+    // Reporta a SELEÇÃO atual (conteúdo em foco) depois
+    // do build; o hover continua independente e é
+    // reportado pelos próprios elementos.
+    _reportarSelecao();
+
+    // Tela de reprodução dedicada por cima das listas.
+    if (widget.playerAberto && _c.musicaAtiva != null) {
+      return TelaReproducaoSpotify(
+        controller: _c,
+        audioMudo: widget.audioMudo,
+        aoFechar: widget.aoFecharPlayer,
+        aoClicarVolume: widget.aoClicarVolume,
+        aoShuffleAlbum: widget.aoShuffleAlbum,
+        aoShuffleGlobal: widget.aoShuffleGlobal,
+      );
+    }
+
     return Column(
       children: [
         Expanded(
@@ -105,6 +95,68 @@ class _AbaSpotifyState extends State<_AbaSpotify> {
         _barraAbas(),
       ],
     );
+  }
+
+  // =========================================================
+  // CORES — SELEÇÃO (conteúdo em foco)
+  // =========================================================
+
+  void _reportarSelecao() {
+    final String capa = _capaSelecao();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      widget.aoSelecaoCor(capa);
+    });
+  }
+
+  // Qual capa representa o conteúdo que está na tela:
+  // player aberto → música tocando; Início → música
+  // tocando; Biblioteca → elemento em foco do nível
+  // atual (artista selecionado / artista do nível de
+  // álbuns / faixa selecionada = capa do álbum).
+  String _capaSelecao() {
+    final ControladorIpod c = _c;
+
+    if (widget.playerAberto && c.musicaAtiva != null) {
+      return c.musicaAtiva!.caminhoCapa;
+    }
+
+    if (_aba == 'inicio') {
+      return c.musicaAtiva?.caminhoCapa ?? '';
+    }
+
+    final TelaEstado estado = c.estadoAtual;
+
+    // Artistas: a linha selecionada (a destacada).
+    if (estado == TelaEstado.listaArtistas) {
+      if (c.artistas.isEmpty) return '';
+      return _capaArtista(
+        c.artistas[_indiceSeguro(c.indexSelecionado,
+            c.artistas.length)],
+      );
+    }
+
+    // Álbuns: o artista dono do nível (a cor dele
+    // permanece enquanto estivermos vendo os álbuns
+    // dele; o hover nos cards é independente).
+    if (estado == TelaEstado.listaAlbuns) {
+      if (c.artistaEscolhido.isEmpty) return '';
+      return _capaArtista(c.artistaEscolhido);
+    }
+
+    // Faixas (e tocando navegando): a faixa selecionada
+    // — a capa é a do álbum, então a cor fica certa.
+    final faixas = c.faixasFiltradas;
+    if (faixas.isEmpty) return '';
+    return faixas[_indiceSeguro(
+            c.indexSelecionado, faixas.length)]
+        .caminhoCapa;
+  }
+
+  int _indiceSeguro(int i, int total) {
+    if (i < 0) return 0;
+    if (i >= total) return total - 1;
+    return i;
   }
 
   // =========================================================
@@ -206,62 +258,69 @@ class _AbaSpotifyState extends State<_AbaSpotify> {
   }
 
   Widget _cartaoTocando(Musica musica) {
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: () {
-        HapticFeedback.lightImpact();
-        widget.aoAbrirPlayer();
-      },
-      child: Container(
-        padding: const EdgeInsets.all(12),
-        decoration: BoxDecoration(
-          color: Colors.white.withOpacity(0.10),
-          borderRadius: BorderRadius.circular(14),
-          border: Border.all(
-            color: Colors.white.withOpacity(0.20),
+    // Hover no cartão: fundo acompanha a capa tocando.
+    return MouseRegion(
+      onEnter: (_) => widget.aoHoverCor(musica.caminhoCapa),
+      onExit: (_) => widget.aoHoverCor(null),
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () {
+          HapticFeedback.lightImpact();
+          widget.aoAbrirPlayer();
+        },
+        child: Container(
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            color: Colors.white.withOpacity(0.10),
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(
+              color: Colors.white.withOpacity(0.20),
+            ),
           ),
-        ),
-        child: Row(
-          children: [
-            CapaAlbum(
-              caminhoCapa: musica.caminhoCapa,
-              tamanho: 56,
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    musica.titulo,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  const SizedBox(height: 3),
-                  Text(
-                    musica.artista,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      color: Colors.white.withOpacity(0.70),
-                      fontSize: 12.5,
-                    ),
-                  ),
-                ],
+          child: Row(
+            children: [
+              CapaAlbum(
+                caminhoCapa: musica.caminhoCapa,
+                tamanho: 56,
               ),
-            ),
-            const SizedBox(width: 8),
-            Icon(
-              Icons.play_circle_rounded,
-              color: Colors.white.withOpacity(0.90),
-              size: 34,
-            ),
-          ],
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment:
+                      CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      musica.titulo,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    const SizedBox(height: 3),
+                    Text(
+                      musica.artista,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color:
+                            Colors.white.withOpacity(0.70),
+                        fontSize: 12.5,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 8),
+              Icon(
+                Icons.play_circle_rounded,
+                color: Colors.white.withOpacity(0.90),
+                size: 34,
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -293,7 +352,8 @@ class _AbaSpotifyState extends State<_AbaSpotify> {
             const SizedBox(width: 12),
             Expanded(
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+                crossAxisAlignment:
+                    CrossAxisAlignment.start,
                 children: [
                   const Text(
                     'Biblioteca',
@@ -308,7 +368,8 @@ class _AbaSpotifyState extends State<_AbaSpotify> {
                     '${_c.artistas.length} artista(s) · '
                     '${_c.todasAsMusicas.length} música(s)',
                     style: TextStyle(
-                      color: Colors.white.withOpacity(0.60),
+                      color:
+                          Colors.white.withOpacity(0.60),
                       fontSize: 12,
                     ),
                   ),
@@ -485,8 +546,9 @@ class _AbaSpotifyState extends State<_AbaSpotify> {
     );
   }
 
-  // Linha de lista no padrão visual do app: capa
-  // quadrada, textos e seta — leve, sem inflar.
+  // Linha de lista no padrão visual do app. O MouseRegion
+  // dá o HOVER da cor: entra → fundo da capa desta linha;
+  // sai → volta pra seleção (estados independentes).
   Widget _linha({
     required String capa,
     required String titulo,
@@ -494,59 +556,65 @@ class _AbaSpotifyState extends State<_AbaSpotify> {
     required bool selecionado,
     required VoidCallback aoTocar,
   }) {
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: aoTocar,
-      child: Container(
-        margin: const EdgeInsets.only(bottom: 8),
-        padding: const EdgeInsets.all(10),
-        decoration: BoxDecoration(
-          color: Colors.white
-              .withOpacity(selecionado ? 0.12 : 0.05),
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(
-            color: selecionado
-                ? Colors.white.withOpacity(0.24)
-                : Colors.white.withOpacity(0.10),
+    return MouseRegion(
+      onEnter: (_) => widget.aoHoverCor(capa),
+      onExit: (_) => widget.aoHoverCor(null),
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: aoTocar,
+        child: Container(
+          margin: const EdgeInsets.only(bottom: 8),
+          padding: const EdgeInsets.all(10),
+          decoration: BoxDecoration(
+            color: Colors.white
+                .withOpacity(selecionado ? 0.12 : 0.05),
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(
+              color: selecionado
+                  ? Colors.white.withOpacity(0.24)
+                  : Colors.white.withOpacity(0.10),
+            ),
           ),
-        ),
-        child: Row(
-          children: [
-            CapaAlbum(caminhoCapa: capa, tamanho: 52),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    titulo,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w700,
+          child: Row(
+            children: [
+              CapaAlbum(caminhoCapa: capa, tamanho: 52),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment:
+                      CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      titulo,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 3),
-                  Text(
-                    subtitulo,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      color: Colors.white.withOpacity(0.62),
-                      fontSize: 12,
+                    const SizedBox(height: 3),
+                    Text(
+                      subtitulo,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color:
+                            Colors.white.withOpacity(0.62),
+                        fontSize: 12,
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
-            Icon(
-              Icons.chevron_right,
-              color: Colors.white.withOpacity(0.45),
-              size: 20,
-            ),
-          ],
+              Icon(
+                Icons.chevron_right,
+                color: Colors.white.withOpacity(0.45),
+                size: 20,
+              ),
+            ],
+          ),
         ),
       ),
     );
