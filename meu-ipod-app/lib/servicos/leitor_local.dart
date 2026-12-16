@@ -22,14 +22,15 @@ class LeitorLocal {
   static const int _profundidadeMaxima = 10;
 
   Future<List<Musica>> escanearPasta(String raiz) async {
-    final Directory inicio = Directory(raiz);
+    final String caminho = _normalizarRaiz(raiz);
+    final Directory inicio = Directory(caminho);
 
-    if (!await inicio.exists()) {
-      print('❌ [Local] Pasta não existe: $raiz');
+    if (!await _existeComNovaTentativa(inicio)) {
+      print('❌ [Local] Pasta não existe: $caminho');
       return [];
     }
 
-    print('🔎 [Local] Procurando MP3s em: $raiz');
+    print('🔎 [Local] Procurando MP3s em: $caminho');
 
     final List<File> arquivos = <File>[];
     await _coletar(inicio, arquivos, 0);
@@ -284,6 +285,24 @@ class LeitorLocal {
   // ==========================================================
   // UTILITÁRIOS
   // ==========================================================
+
+  // Raiz de disco: "D:" vira "D:\" (o Windows às vezes
+  // guarda sem a barra final) e remove espaços/aspas
+  // invisíveis que fazem a checagem falhar à toa.
+  String _normalizarRaiz(String raiz) {
+    String c = raiz.trim().replaceAll('"', '');
+    if (RegExp(r'^[A-Za-z]:$').hasMatch(c)) c = '$c\\';
+    return c;
+  }
+
+  // No início do app o disco pode demorar um instante pra
+  // responder (disco removível / acesso inicial): espera um
+  // pouco e tenta de novo antes de desistir.
+  Future<bool> _existeComNovaTentativa(Directory dir) async {
+    if (await dir.exists()) return true;
+    await Future<void>.delayed(const Duration(milliseconds: 800));
+    return dir.exists();
+  }
 
   String _ultimoSegmento(String caminho) {
     final int corte = caminho.lastIndexOf(RegExp(r'[/\\]'));
