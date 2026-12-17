@@ -1,0 +1,49 @@
+name: sap_animation_lab
+description: "SAP Animation Lab - laboratório de animações e navegações do SondAudioPlay (SAP)."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
+
+  fonts:
+    - family: SpaceGrotesk
+      fonts:
+        - asset: assets/fonts/SpaceGrotesk_400Regular.ttf
+        - asset: assets/fonts/SpaceGrotesk_500Medium.ttf
+          weight: 500
+        - asset: assets/fonts/SpaceGrotesk_700Bold.ttf
+          weight: 700
+    - family: Unbounded
+      fonts:
+        - asset: assets/fonts/Unbounded_500Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Unbounded_700Bold.ttf
+          weight: 700
+        - asset: assets/fonts/Unbounded_800ExtraBold.ttf
+          weight: 800
+    - family: BebasNeue
+      fonts:
+        - asset: assets/fonts/BebasNeue_400Regular.ttf
+    - family: PlayfairDisplay
+      fonts:
+        - asset: assets/fonts/PlayfairDisplay_700Bold.ttf
+          weight: 700
+        - asset: assets/fonts/PlayfairDisplay_400Regular_Italic.ttf
+          style: italic
+    - family: SpaceMono
+      fonts:
+        - asset: assets/fonts/SpaceMono_400Regular.ttf
+        - asset: assets/fonts/SpaceMono_700Bold.ttf
+          weight: 700
